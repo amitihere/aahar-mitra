@@ -1,0 +1,2052 @@
+[
+  {
+    "id": "rice_white",
+    "names": {
+      "en": "White Rice",
+      "hi": "चावल",
+      "te": "అన్నం",
+      "ta": "அரிசி",
+      "kn": "ಅಕ್ಕಿ ಅನ್ನ",
+      "bn": "সাদা ভাত",
+      "mr": "पांढरा भात"
+    },
+    "romanized": [
+      "anna",
+      "annam",
+      "rice",
+      "chawal",
+      "bhat",
+      "white rice"
+    ],
+    "category": "grain",
+    "glycemicCategory": "high",
+    "carbsPer100g": 28,
+    "sodiumMg": 1,
+    "saturatedFatG": 0.1,
+    "allergens": [],
+    "portion": "1 small katori (100g)",
+    "portionGrams": 100,
+    "alternatives": [
+      "rice_brown",
+      "ragi_roti",
+      "khichdi"
+    ],
+    "tags": [
+      "staple",
+      "gluten-free"
+    ]
+  },
+  {
+    "id": "rice_brown",
+    "names": {
+      "en": "Brown Rice",
+      "hi": "भूरा चावल",
+      "te": "బ్రౌన్ రైస్",
+      "ta": "பழுப்பு அரிசி",
+      "kn": "ಕಂದು ಅಕ್ಕಿ",
+      "bn": "বাদামী চাল",
+      "mr": "तपकिरी तांदूळ"
+    },
+    "romanized": [
+      "brown rice",
+      "bhoora chawal",
+      "brown chawal"
+    ],
+    "category": "grain",
+    "glycemicCategory": "medium",
+    "carbsPer100g": 23,
+    "sodiumMg": 5,
+    "saturatedFatG": 0.2,
+    "allergens": [],
+    "portion": "1 small katori (100g)",
+    "portionGrams": 100,
+    "alternatives": [
+      "rice_white",
+      "ragi_roti"
+    ],
+    "tags": [
+      "whole-grain",
+      "gluten-free",
+      "high-fiber"
+    ]
+  },
+  {
+    "id": "chapati",
+    "names": {
+      "en": "Chapati / Roti",
+      "hi": "चपाती / रोटी",
+      "te": "చపాతీ / రొట్టె",
+      "ta": "சப்பாத்தி",
+      "kn": "ಚಪಾತಿ",
+      "bn": "চাপাতি",
+      "mr": "चपाती / पोळी"
+    },
+    "romanized": [
+      "chapati",
+      "roti",
+      "phulka",
+      "poli",
+      "chapathi",
+      "chapatis",
+      "rotis",
+      "fulka"
+    ],
+    "category": "grain",
+    "glycemicCategory": "medium",
+    "carbsPer100g": 47,
+    "sodiumMg": 190,
+    "saturatedFatG": 0.5,
+    "allergens": [
+      "gluten",
+      "wheat"
+    ],
+    "portion": "1 medium chapati (40g)",
+    "portionGrams": 40,
+    "alternatives": [
+      "ragi_roti",
+      "rice_brown"
+    ],
+    "tags": [
+      "staple",
+      "whole-wheat"
+    ]
+  },
+  {
+    "id": "ragi_roti",
+    "names": {
+      "en": "Ragi Roti / Finger Millet Flatbread",
+      "hi": "रागी रोटी",
+      "te": "రాగి రొట్టె",
+      "ta": "கேழ்வரகு ரொட்டி",
+      "kn": "ರಾಗಿ ರೊಟ್ಟಿ",
+      "bn": "রাগি রুটি",
+      "mr": "नाचणी रोटी"
+    },
+    "romanized": [
+      "ragi roti",
+      "nachni roti",
+      "finger millet roti",
+      "ragi",
+      "kezhvaragu"
+    ],
+    "category": "grain",
+    "glycemicCategory": "low",
+    "carbsPer100g": 38,
+    "sodiumMg": 10,
+    "saturatedFatG": 0.3,
+    "allergens": [],
+    "portion": "1 medium roti (50g)",
+    "portionGrams": 50,
+    "alternatives": [
+      "chapati",
+      "rice_brown"
+    ],
+    "tags": [
+      "gluten-free",
+      "high-calcium",
+      "whole-grain",
+      "diabetic-friendly"
+    ]
+  },
+  {
+    "id": "idli",
+    "names": {
+      "en": "Idli",
+      "hi": "इडली",
+      "te": "ఇడ్లీ",
+      "ta": "இட்லி",
+      "kn": "ಇಡ್ಲಿ",
+      "bn": "ইডলি",
+      "mr": "इडली"
+    },
+    "romanized": [
+      "idli",
+      "idly",
+      "idlee"
+    ],
+    "category": "grain",
+    "glycemicCategory": "medium",
+    "carbsPer100g": 22,
+    "sodiumMg": 310,
+    "saturatedFatG": 0.1,
+    "allergens": [],
+    "portion": "2 medium idlis (100g)",
+    "portionGrams": 100,
+    "alternatives": [
+      "upma",
+      "poha"
+    ],
+    "tags": [
+      "steamed",
+      "fermented",
+      "gluten-free",
+      "low-fat"
+    ]
+  },
+  {
+    "id": "dosa",
+    "names": {
+      "en": "Dosa",
+      "hi": "डोसा",
+      "te": "దోసె",
+      "ta": "தோசை",
+      "kn": "ದೋಸೆ",
+      "bn": "ডোসা",
+      "mr": "डोसा"
+    },
+    "romanized": [
+      "dosa",
+      "dosai",
+      "dose",
+      "dosha"
+    ],
+    "category": "grain",
+    "glycemicCategory": "medium",
+    "carbsPer100g": 24,
+    "sodiumMg": 350,
+    "saturatedFatG": 0.9,
+    "allergens": [],
+    "portion": "1 plain dosa (100g)",
+    "portionGrams": 100,
+    "alternatives": [
+      "idli",
+      "upma"
+    ],
+    "tags": [
+      "fermented",
+      "gluten-free"
+    ]
+  },
+  {
+    "id": "upma",
+    "names": {
+      "en": "Upma",
+      "hi": "उपमा",
+      "te": "ఉప్మా",
+      "ta": "உப்மா",
+      "kn": "ಉಪ್ಮ",
+      "bn": "উপমা",
+      "mr": "उपमा"
+    },
+    "romanized": [
+      "upma",
+      "uppuma",
+      "uppittu",
+      "rava upma"
+    ],
+    "category": "grain",
+    "glycemicCategory": "medium",
+    "carbsPer100g": 26,
+    "sodiumMg": 400,
+    "saturatedFatG": 1.5,
+    "allergens": [
+      "gluten",
+      "wheat"
+    ],
+    "portion": "1 small plate (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "poha",
+      "idli"
+    ],
+    "tags": [
+      "breakfast",
+      "semolina"
+    ]
+  },
+  {
+    "id": "poha",
+    "names": {
+      "en": "Poha / Flattened Rice",
+      "hi": "पोहा",
+      "te": "అటుకులు",
+      "ta": "அவல்",
+      "kn": "ಅವಲಕ್ಕಿ",
+      "bn": "চিড়া",
+      "mr": "पोहे"
+    },
+    "romanized": [
+      "poha",
+      "aval",
+      "atukulu",
+      "avalakki",
+      "chira",
+      "flattened rice"
+    ],
+    "category": "grain",
+    "glycemicCategory": "medium",
+    "carbsPer100g": 24,
+    "sodiumMg": 250,
+    "saturatedFatG": 0.5,
+    "allergens": [],
+    "portion": "1 small plate (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "upma",
+      "idli"
+    ],
+    "tags": [
+      "breakfast",
+      "gluten-free",
+      "light"
+    ]
+  },
+  {
+    "id": "toor_dal",
+    "names": {
+      "en": "Toor Dal / Pigeon Pea Lentil",
+      "hi": "तूर दाल / अरहर दाल",
+      "te": "కందిపప్పు",
+      "ta": "துவரம் பருப்பு",
+      "kn": "ತೊಗರಿ ಬೇಳೆ",
+      "bn": "তুর ডাল",
+      "mr": "तूर डाळ"
+    },
+    "romanized": [
+      "toor dal",
+      "arhar dal",
+      "kandipappu",
+      "tuvaram paruppu",
+      "togari bele"
+    ],
+    "category": "legume",
+    "glycemicCategory": "low",
+    "carbsPer100g": 20,
+    "sodiumMg": 15,
+    "saturatedFatG": 0.2,
+    "allergens": [],
+    "portion": "1 katori cooked (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "moong_dal",
+      "masoor_dal"
+    ],
+    "tags": [
+      "protein-rich",
+      "gluten-free",
+      "high-fiber"
+    ]
+  },
+  {
+    "id": "moong_dal",
+    "names": {
+      "en": "Moong Dal / Green Gram Lentil",
+      "hi": "मूंग दाल",
+      "te": "పెసరపప్పు",
+      "ta": "பாசிப் பருப்பு",
+      "kn": "ಮೂಗ ಬೇಳೆ",
+      "bn": "মুগ ডাল",
+      "mr": "मूग डाळ"
+    },
+    "romanized": [
+      "moong dal",
+      "mung dal",
+      "pesarapappu",
+      "paasi paruppu",
+      "hesaru bele"
+    ],
+    "category": "legume",
+    "glycemicCategory": "low",
+    "carbsPer100g": 19,
+    "sodiumMg": 10,
+    "saturatedFatG": 0.2,
+    "allergens": [],
+    "portion": "1 katori cooked (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "toor_dal",
+      "masoor_dal"
+    ],
+    "tags": [
+      "protein-rich",
+      "gluten-free",
+      "easy-to-digest",
+      "diabetic-friendly"
+    ]
+  },
+  {
+    "id": "masoor_dal",
+    "names": {
+      "en": "Masoor Dal / Red Lentil",
+      "hi": "मसूर दाल",
+      "te": "మసూర్ పప్పు",
+      "ta": "சிவப்பு பருப்பு",
+      "kn": "ಮಸೂರ ಬೇಳೆ",
+      "bn": "মসুর ডাল",
+      "mr": "मसूर डाळ"
+    },
+    "romanized": [
+      "masoor dal",
+      "red lentil",
+      "lal dal",
+      "masur dal"
+    ],
+    "category": "legume",
+    "glycemicCategory": "low",
+    "carbsPer100g": 20,
+    "sodiumMg": 12,
+    "saturatedFatG": 0.1,
+    "allergens": [],
+    "portion": "1 katori cooked (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "toor_dal",
+      "moong_dal"
+    ],
+    "tags": [
+      "protein-rich",
+      "gluten-free",
+      "iron-rich"
+    ]
+  },
+  {
+    "id": "chana_dal",
+    "names": {
+      "en": "Chana Dal / Split Bengal Gram",
+      "hi": "चना दाल",
+      "te": "సెనగ పప్పు",
+      "ta": "கடலை பருப்பு",
+      "kn": "ಕಡಲೆ ಬೇಳೆ",
+      "bn": "ছোলার ডাল",
+      "mr": "चना डाळ"
+    },
+    "romanized": [
+      "chana dal",
+      "bengal gram dal",
+      "senaga pappu",
+      "kadalai paruppu"
+    ],
+    "category": "legume",
+    "glycemicCategory": "low",
+    "carbsPer100g": 21,
+    "sodiumMg": 14,
+    "saturatedFatG": 0.3,
+    "allergens": [],
+    "portion": "1 katori cooked (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "toor_dal",
+      "moong_dal"
+    ],
+    "tags": [
+      "protein-rich",
+      "gluten-free",
+      "low-GI"
+    ]
+  },
+  {
+    "id": "sambar",
+    "names": {
+      "en": "Sambar",
+      "hi": "सांभर",
+      "te": "సాంబార్",
+      "ta": "சாம்பார்",
+      "kn": "ಸಾಂಬಾರ್",
+      "bn": "সাম্বার",
+      "mr": "सांबार"
+    },
+    "romanized": [
+      "sambar",
+      "sambhar",
+      "saambhar"
+    ],
+    "category": "legume",
+    "glycemicCategory": "low",
+    "carbsPer100g": 8,
+    "sodiumMg": 300,
+    "saturatedFatG": 0.5,
+    "allergens": [],
+    "portion": "1 small bowl (200g)",
+    "portionGrams": 200,
+    "alternatives": [
+      "rasam",
+      "toor_dal"
+    ],
+    "tags": [
+      "protein-rich",
+      "gluten-free",
+      "vegetable-rich"
+    ]
+  },
+  {
+    "id": "rasam",
+    "names": {
+      "en": "Rasam",
+      "hi": "रसम",
+      "te": "చారు",
+      "ta": "ரசம்",
+      "kn": "ರಸಂ",
+      "bn": "রসম",
+      "mr": "रसम"
+    },
+    "romanized": [
+      "rasam",
+      "charu",
+      "saaru",
+      "pepper water"
+    ],
+    "category": "legume",
+    "glycemicCategory": "low",
+    "carbsPer100g": 5,
+    "sodiumMg": 350,
+    "saturatedFatG": 0.3,
+    "allergens": [],
+    "portion": "1 small bowl (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "sambar"
+    ],
+    "tags": [
+      "digestive",
+      "gluten-free",
+      "low-calorie"
+    ]
+  },
+  {
+    "id": "curd_plain",
+    "names": {
+      "en": "Plain Curd / Yogurt",
+      "hi": "दही",
+      "te": "పెరుగు",
+      "ta": "தயிர்",
+      "kn": "ಮೊಸರು",
+      "bn": "দই",
+      "mr": "दही"
+    },
+    "romanized": [
+      "dahi",
+      "curd",
+      "yogurt",
+      "perugu",
+      "tayir",
+      "mosaru"
+    ],
+    "category": "dairy",
+    "glycemicCategory": "low",
+    "carbsPer100g": 4,
+    "sodiumMg": 50,
+    "saturatedFatG": 1.5,
+    "allergens": [
+      "milk"
+    ],
+    "portion": "1 small katori (100g)",
+    "portionGrams": 100,
+    "alternatives": [
+      "buttermilk"
+    ],
+    "tags": [
+      "probiotic",
+      "calcium-rich",
+      "diabetic-friendly"
+    ]
+  },
+  {
+    "id": "buttermilk",
+    "names": {
+      "en": "Buttermilk / Chaas",
+      "hi": "छाछ / मट्ठा",
+      "te": "మజ్జిగ",
+      "ta": "மோர்",
+      "kn": "ಮಜ್ಜಿಗೆ",
+      "bn": "ঘোল",
+      "mr": "ताक"
+    },
+    "romanized": [
+      "chaas",
+      "chaach",
+      "buttermilk",
+      "majjiga",
+      "mor",
+      "majjige",
+      "tak"
+    ],
+    "category": "dairy",
+    "glycemicCategory": "low",
+    "carbsPer100g": 3,
+    "sodiumMg": 40,
+    "saturatedFatG": 0.3,
+    "allergens": [
+      "milk"
+    ],
+    "portion": "1 glass (200ml)",
+    "portionGrams": 200,
+    "alternatives": [
+      "curd_plain"
+    ],
+    "tags": [
+      "probiotic",
+      "low-fat",
+      "cooling",
+      "diabetic-friendly"
+    ]
+  },
+  {
+    "id": "mango",
+    "names": {
+      "en": "Mango",
+      "hi": "आम",
+      "te": "మామిడిపండు",
+      "ta": "மாம்பழம்",
+      "kn": "ಮಾವಿನ ಹಣ್ಣು",
+      "bn": "আম",
+      "mr": "आंबा"
+    },
+    "romanized": [
+      "mango",
+      "aam",
+      "mamiḍi",
+      "mambazham",
+      "mavina hannu",
+      "aamba",
+      "mamidi",
+      "mamidi pandu",
+      "maambazham",
+      "mangoes"
+    ],
+    "category": "fruit",
+    "glycemicCategory": "medium",
+    "carbsPer100g": 15,
+    "sodiumMg": 2,
+    "saturatedFatG": 0.1,
+    "allergens": [],
+    "portion": "1 small mango (120g)",
+    "portionGrams": 120,
+    "alternatives": [
+      "papaya",
+      "guava"
+    ],
+    "tags": [
+      "seasonal",
+      "vitamin-C",
+      "vitamin-A"
+    ]
+  },
+  {
+    "id": "banana",
+    "names": {
+      "en": "Banana",
+      "hi": "केला",
+      "te": "అరటిపండు",
+      "ta": "வாழைப்பழம்",
+      "kn": "ಬಾಳೆ ಹಣ್ಣು",
+      "bn": "কলা",
+      "mr": "केळ"
+    },
+    "romanized": [
+      "banana",
+      "kela",
+      "aratipandu",
+      "vazhaipazham",
+      "bale hannu",
+      "kela"
+    ],
+    "category": "fruit",
+    "glycemicCategory": "high",
+    "carbsPer100g": 23,
+    "sodiumMg": 1,
+    "saturatedFatG": 0.1,
+    "allergens": [],
+    "portion": "1 medium banana (120g)",
+    "portionGrams": 120,
+    "alternatives": [
+      "papaya",
+      "guava",
+      "apple"
+    ],
+    "tags": [
+      "potassium-rich",
+      "energy"
+    ]
+  },
+  {
+    "id": "papaya",
+    "names": {
+      "en": "Papaya",
+      "hi": "पपीता",
+      "te": "బొప్పాయి",
+      "ta": "பப்பாளி",
+      "kn": "ಪಪ್ಪಾಯ",
+      "bn": "পেঁপে",
+      "mr": "पपई"
+    },
+    "romanized": [
+      "papaya",
+      "papita",
+      "boppaayi",
+      "pappali",
+      "pepaya",
+      "papai"
+    ],
+    "category": "fruit",
+    "glycemicCategory": "medium",
+    "carbsPer100g": 11,
+    "sodiumMg": 8,
+    "saturatedFatG": 0,
+    "allergens": [],
+    "portion": "1 cup cubed (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "mango",
+      "guava"
+    ],
+    "tags": [
+      "digestive",
+      "vitamin-C",
+      "diabetic-friendly"
+    ]
+  },
+  {
+    "id": "guava",
+    "names": {
+      "en": "Guava",
+      "hi": "अमरूद",
+      "te": "జామపండు",
+      "ta": "கொய்யா",
+      "kn": "ಸೀಬೆ ಹಣ್ಣು",
+      "bn": "পেয়ারা",
+      "mr": "पेरू"
+    },
+    "romanized": [
+      "guava",
+      "amrud",
+      "jamapandu",
+      "koyyaa",
+      "seebe",
+      "peyara",
+      "peru"
+    ],
+    "category": "fruit",
+    "glycemicCategory": "low",
+    "carbsPer100g": 14,
+    "sodiumMg": 2,
+    "saturatedFatG": 0.3,
+    "allergens": [],
+    "portion": "1 medium guava (100g)",
+    "portionGrams": 100,
+    "alternatives": [
+      "apple",
+      "papaya"
+    ],
+    "tags": [
+      "vitamin-C",
+      "high-fiber",
+      "diabetic-friendly"
+    ]
+  },
+  {
+    "id": "apple",
+    "names": {
+      "en": "Apple",
+      "hi": "सेब",
+      "te": "యాపిల్",
+      "ta": "ஆப்பிள்",
+      "kn": "ಆಪಲ್",
+      "bn": "আপেল",
+      "mr": "सफरचंद"
+    },
+    "romanized": [
+      "apple",
+      "seb",
+      "yapil",
+      "aapil",
+      "safarchand"
+    ],
+    "category": "fruit",
+    "glycemicCategory": "low",
+    "carbsPer100g": 14,
+    "sodiumMg": 1,
+    "saturatedFatG": 0,
+    "allergens": [],
+    "portion": "1 medium apple (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "guava",
+      "papaya"
+    ],
+    "tags": [
+      "high-fiber",
+      "vitamin-C",
+      "diabetic-friendly"
+    ]
+  },
+  {
+    "id": "watermelon",
+    "names": {
+      "en": "Watermelon",
+      "hi": "तरबूज",
+      "te": "పుచ్చకాయ",
+      "ta": "தர்பூசணி",
+      "kn": "ಕಲ್ಲಂಗಡಿ",
+      "bn": "তরমুজ",
+      "mr": "टरबूज"
+    },
+    "romanized": [
+      "watermelon",
+      "tarbooz",
+      "puchhakaaya",
+      "tarboosani",
+      "kallangadi",
+      "taramuja"
+    ],
+    "category": "fruit",
+    "glycemicCategory": "high",
+    "carbsPer100g": 8,
+    "sodiumMg": 2,
+    "saturatedFatG": 0,
+    "allergens": [],
+    "portion": "1 large slice (200g)",
+    "portionGrams": 200,
+    "alternatives": [
+      "papaya",
+      "guava"
+    ],
+    "tags": [
+      "hydrating",
+      "low-calorie",
+      "gluten-free"
+    ]
+  },
+  {
+    "id": "coconut_water",
+    "names": {
+      "en": "Coconut Water",
+      "hi": "नारियल पानी",
+      "te": "కొబ్బరి నీళ్ళు",
+      "ta": "இளநீர்",
+      "kn": "ತೆಂಗಿನ ನೀರು",
+      "bn": "ডাবের জল",
+      "mr": "नारळ पाणी"
+    },
+    "romanized": [
+      "coconut water",
+      "nariyal pani",
+      "kobbari neellu",
+      "ilaneer",
+      "tengina neeru",
+      "daaber jal"
+    ],
+    "category": "beverage",
+    "glycemicCategory": "low",
+    "carbsPer100g": 4,
+    "sodiumMg": 105,
+    "saturatedFatG": 0,
+    "allergens": [],
+    "portion": "1 medium coconut (240ml)",
+    "portionGrams": 240,
+    "alternatives": [
+      "buttermilk"
+    ],
+    "tags": [
+      "hydrating",
+      "electrolyte",
+      "gluten-free",
+      "natural"
+    ]
+  },
+  {
+    "id": "tea_no_sugar",
+    "names": {
+      "en": "Tea without Sugar",
+      "hi": "बिना चीनी की चाय",
+      "te": "చక్కెర లేని టీ",
+      "ta": "சர்க்கரை இல்லாத தேநீர்",
+      "kn": "ಸಕ್ಕರೆ ಇಲ್ಲದ ಚಹಾ",
+      "bn": "চিনি ছাড়া চা",
+      "mr": "साखर नसलेला चहा"
+    },
+    "romanized": [
+      "chai bina cheeni",
+      "sugarless tea",
+      "black tea",
+      "green tea"
+    ],
+    "category": "beverage",
+    "glycemicCategory": "low",
+    "carbsPer100g": 0,
+    "sodiumMg": 5,
+    "saturatedFatG": 0,
+    "allergens": [
+      "milk"
+    ],
+    "portion": "1 cup (150ml)",
+    "portionGrams": 150,
+    "alternatives": [
+      "coffee_no_sugar",
+      "coconut_water"
+    ],
+    "tags": [
+      "low-calorie",
+      "antioxidant"
+    ]
+  },
+  {
+    "id": "tea_with_sugar",
+    "names": {
+      "en": "Tea with Sugar",
+      "hi": "चीनी वाली चाय",
+      "te": "చక్కెర తో టీ",
+      "ta": "சர்க்கரை தேநீர்",
+      "kn": "ಸಕ್ಕರೆ ಹಾಕಿದ ಚಹಾ",
+      "bn": "চিনি দিয়ে চা",
+      "mr": "साखर घातलेला चहा"
+    },
+    "romanized": [
+      "chai",
+      "sweet tea",
+      "mithi chai",
+      "doodh chai"
+    ],
+    "category": "beverage",
+    "glycemicCategory": "high",
+    "carbsPer100g": 8,
+    "sodiumMg": 10,
+    "saturatedFatG": 0.5,
+    "allergens": [
+      "milk"
+    ],
+    "portion": "1 cup (150ml)",
+    "portionGrams": 150,
+    "alternatives": [
+      "tea_no_sugar",
+      "coffee_no_sugar"
+    ],
+    "tags": [
+      "sugary",
+      "breakfast"
+    ]
+  },
+  {
+    "id": "coffee_no_sugar",
+    "names": {
+      "en": "Coffee without Sugar",
+      "hi": "बिना चीनी की कॉफी",
+      "te": "చక్కెర లేని కాఫీ",
+      "ta": "சர்க்கரை இல்லாத காபி",
+      "kn": "ಸಕ್ಕರೆ ಇಲ್ಲದ ಕಾಫಿ",
+      "bn": "চিনি ছাড়া কফি",
+      "mr": "साखर नसलेली कॉफी"
+    },
+    "romanized": [
+      "black coffee",
+      "filter coffee no sugar",
+      "kaapi bina cheeni",
+      "coffee without sugar",
+      "sugarless coffee",
+      "unsweetened coffee",
+      "plain coffee"
+    ],
+    "category": "beverage",
+    "glycemicCategory": "low",
+    "carbsPer100g": 1,
+    "sodiumMg": 5,
+    "saturatedFatG": 0.1,
+    "allergens": [
+      "milk"
+    ],
+    "portion": "1 cup (150ml)",
+    "portionGrams": 150,
+    "alternatives": [
+      "tea_no_sugar"
+    ],
+    "tags": [
+      "low-calorie",
+      "antioxidant"
+    ]
+  },
+  {
+    "id": "coffee_with_sugar",
+    "names": {
+      "en": "Coffee with Sugar",
+      "hi": "चीनी वाली कॉफी",
+      "te": "చక్కెర తో కాఫీ",
+      "ta": "சர்க்கரை காபி",
+      "kn": "ಸಕ್ಕರೆ ಹಾಕಿದ ಕಾಫಿ",
+      "bn": "চিনি দিয়ে কফি",
+      "mr": "साखर घातलेली कॉफी"
+    },
+    "romanized": [
+      "coffee",
+      "kaapi",
+      "sweet coffee",
+      "filter coffee",
+      "coffee with sugar",
+      "sweetened coffee",
+      "sugar coffee",
+      "coffee sugar"
+    ],
+    "category": "beverage",
+    "glycemicCategory": "high",
+    "carbsPer100g": 9,
+    "sodiumMg": 10,
+    "saturatedFatG": 0.6,
+    "allergens": [
+      "milk"
+    ],
+    "portion": "1 cup (150ml)",
+    "portionGrams": 150,
+    "alternatives": [
+      "coffee_no_sugar",
+      "tea_no_sugar"
+    ],
+    "tags": [
+      "sugary"
+    ]
+  },
+  {
+    "id": "jaggery",
+    "names": {
+      "en": "Jaggery",
+      "hi": "गुड़",
+      "te": "బెల్లం",
+      "ta": "வெல்லம்",
+      "kn": "ಬೆಲ್ಲ",
+      "bn": "গুড়",
+      "mr": "गूळ"
+    },
+    "romanized": [
+      "jaggery",
+      "gur",
+      "bellam",
+      "vellam",
+      "bella",
+      "gul"
+    ],
+    "category": "sweetener",
+    "glycemicCategory": "high",
+    "carbsPer100g": 97,
+    "sodiumMg": 30,
+    "saturatedFatG": 0,
+    "allergens": [],
+    "portion": "1 small piece (10g)",
+    "portionGrams": 10,
+    "alternatives": [],
+    "tags": [
+      "natural-sweetener",
+      "iron-rich",
+      "avoid-diabetes"
+    ]
+  },
+  {
+    "id": "gulab_jamun",
+    "names": {
+      "en": "Gulab Jamun",
+      "hi": "गुलाब जामुन",
+      "te": "గులాబ్ జామ్",
+      "ta": "குலாப் ஜாமூன்",
+      "kn": "ಗುಲಾಬ್ ಜಾಮೂನ್",
+      "bn": "গোলাপ জামুন",
+      "mr": "गुलाब जामुन"
+    },
+    "romanized": [
+      "gulab jamun",
+      "gulabjamun",
+      "sweet balls"
+    ],
+    "category": "sweet",
+    "glycemicCategory": "high",
+    "carbsPer100g": 50,
+    "sodiumMg": 180,
+    "saturatedFatG": 7,
+    "allergens": [
+      "milk",
+      "gluten",
+      "wheat"
+    ],
+    "portion": "2 pieces (80g)",
+    "portionGrams": 80,
+    "alternatives": [],
+    "tags": [
+      "dessert",
+      "fried",
+      "sugar-syrup",
+      "avoid-diabetes"
+    ]
+  },
+  {
+    "id": "samosa",
+    "names": {
+      "en": "Samosa",
+      "hi": "समोसा",
+      "te": "సమోసా",
+      "ta": "சமோசா",
+      "kn": "ಸಮೋಸ",
+      "bn": "সমোসা",
+      "mr": "समोसा"
+    },
+    "romanized": [
+      "samosa",
+      "samoosa",
+      "singara"
+    ],
+    "category": "snack",
+    "glycemicCategory": "high",
+    "carbsPer100g": 32,
+    "sodiumMg": 450,
+    "saturatedFatG": 5,
+    "allergens": [
+      "gluten",
+      "wheat"
+    ],
+    "portion": "2 pieces (100g)",
+    "portionGrams": 100,
+    "alternatives": [
+      "groundnuts",
+      "poha"
+    ],
+    "tags": [
+      "fried",
+      "snack",
+      "high-fat"
+    ]
+  },
+  {
+    "id": "pakora",
+    "names": {
+      "en": "Pakora / Bhajiya",
+      "hi": "पकोड़ा / भजिया",
+      "te": "పకోడీ",
+      "ta": "பஜ்ஜி",
+      "kn": "ಪಕೋಡ",
+      "bn": "পকোড়া",
+      "mr": "भजी"
+    },
+    "romanized": [
+      "pakora",
+      "pakoda",
+      "bhajiya",
+      "bhajji",
+      "bonda"
+    ],
+    "category": "snack",
+    "glycemicCategory": "high",
+    "carbsPer100g": 30,
+    "sodiumMg": 400,
+    "saturatedFatG": 4.5,
+    "allergens": [],
+    "portion": "5 pieces (100g)",
+    "portionGrams": 100,
+    "alternatives": [
+      "groundnuts"
+    ],
+    "tags": [
+      "fried",
+      "snack",
+      "high-fat"
+    ]
+  },
+  {
+    "id": "pickle_mango",
+    "names": {
+      "en": "Mango Pickle / Aachar",
+      "hi": "आम का अचार",
+      "te": "మామిడికాయ పచ్చడి",
+      "ta": "மாவடு ஊறுகாய்",
+      "kn": "ಮಾವಿನ ಉಪ್ಪಿನಕಾಯಿ",
+      "bn": "আমের আচার",
+      "mr": "आंब्याचे लोणचे"
+    },
+    "romanized": [
+      "mango pickle",
+      "aam ka achar",
+      "maavadu",
+      "maavina uppinakayi",
+      "lonche"
+    ],
+    "category": "condiment",
+    "glycemicCategory": "low",
+    "carbsPer100g": 12,
+    "sodiumMg": 2000,
+    "saturatedFatG": 1.5,
+    "allergens": [],
+    "portion": "1 teaspoon (10g)",
+    "portionGrams": 10,
+    "alternatives": [],
+    "tags": [
+      "high-sodium",
+      "condiment",
+      "avoid-hypertension"
+    ]
+  },
+  {
+    "id": "papad",
+    "names": {
+      "en": "Papad / Poppadom",
+      "hi": "पापड़",
+      "te": "అప్పడం",
+      "ta": "அப்பளம்",
+      "kn": "ಹಪ್ಪಳ",
+      "bn": "পাপড়",
+      "mr": "पापड"
+    },
+    "romanized": [
+      "papad",
+      "papadum",
+      "appalam",
+      "appadam",
+      "happala"
+    ],
+    "category": "snack",
+    "glycemicCategory": "medium",
+    "carbsPer100g": 60,
+    "sodiumMg": 800,
+    "saturatedFatG": 0.5,
+    "allergens": [],
+    "portion": "1 piece roasted (10g)",
+    "portionGrams": 10,
+    "alternatives": [],
+    "tags": [
+      "high-sodium",
+      "snack",
+      "condiment"
+    ]
+  },
+  {
+    "id": "groundnuts",
+    "names": {
+      "en": "Groundnuts / Peanuts",
+      "hi": "मूंगफली",
+      "te": "వేరుశెనగలు",
+      "ta": "வேர்க்கடலை",
+      "kn": "ಕಡಲೆಕಾಯಿ",
+      "bn": "চিনাবাদাম",
+      "mr": "शेंगदाणे"
+    },
+    "romanized": [
+      "groundnuts",
+      "peanuts",
+      "moongphali",
+      "verushenagalu",
+      "verkadalai",
+      "kadalekayi",
+      "shengdane"
+    ],
+    "category": "nut",
+    "glycemicCategory": "low",
+    "carbsPer100g": 16,
+    "sodiumMg": 18,
+    "saturatedFatG": 7,
+    "allergens": [
+      "peanut"
+    ],
+    "portion": "1 small handful (30g)",
+    "portionGrams": 30,
+    "alternatives": [
+      "almonds"
+    ],
+    "tags": [
+      "protein-rich",
+      "healthy-fat",
+      "gluten-free"
+    ]
+  },
+  {
+    "id": "almonds",
+    "names": {
+      "en": "Almonds / Badam",
+      "hi": "बादाम",
+      "te": "బాదాం",
+      "ta": "பாதாம்",
+      "kn": "ಬಾದಾಮಿ",
+      "bn": "কাঠবাদাম",
+      "mr": "बदाम"
+    },
+    "romanized": [
+      "almonds",
+      "badam",
+      "badami",
+      "kathabadam"
+    ],
+    "category": "nut",
+    "glycemicCategory": "low",
+    "carbsPer100g": 22,
+    "sodiumMg": 1,
+    "saturatedFatG": 3.7,
+    "allergens": [
+      "tree-nuts"
+    ],
+    "portion": "10 pieces (15g)",
+    "portionGrams": 15,
+    "alternatives": [
+      "groundnuts"
+    ],
+    "tags": [
+      "vitamin-E",
+      "calcium",
+      "healthy-fat"
+    ]
+  },
+  {
+    "id": "paneer",
+    "names": {
+      "en": "Paneer / Cottage Cheese",
+      "hi": "पनीर",
+      "te": "పనీర్",
+      "ta": "பனீர்",
+      "kn": "ಪನ್ನೀರ್",
+      "bn": "পনির",
+      "mr": "पनीर"
+    },
+    "romanized": [
+      "paneer",
+      "cottage cheese",
+      "panir"
+    ],
+    "category": "dairy",
+    "glycemicCategory": "low",
+    "carbsPer100g": 3,
+    "sodiumMg": 30,
+    "saturatedFatG": 10,
+    "allergens": [
+      "milk"
+    ],
+    "portion": "50g",
+    "portionGrams": 50,
+    "alternatives": [
+      "curd_plain"
+    ],
+    "tags": [
+      "protein-rich",
+      "calcium-rich"
+    ]
+  },
+  {
+    "id": "egg_boiled",
+    "names": {
+      "en": "Boiled Egg",
+      "hi": "उबला अंडा",
+      "te": "ఉడికించిన గుడ్డు",
+      "ta": "வேகவைத்த முட்டை",
+      "kn": "ಬೇಯಿಸಿದ ಮೊಟ್ಟೆ",
+      "bn": "সেদ্ধ ডিম",
+      "mr": "उकडलेले अंडे"
+    },
+    "romanized": [
+      "boiled egg",
+      "ubla anda",
+      "egg",
+      "anda"
+    ],
+    "category": "protein",
+    "glycemicCategory": "low",
+    "carbsPer100g": 1,
+    "sodiumMg": 124,
+    "saturatedFatG": 3.1,
+    "allergens": [
+      "egg"
+    ],
+    "portion": "1 large egg (50g)",
+    "portionGrams": 50,
+    "alternatives": [
+      "paneer",
+      "moong_dal"
+    ],
+    "tags": [
+      "protein-rich",
+      "gluten-free",
+      "complete-protein"
+    ]
+  },
+  {
+    "id": "fish_curry",
+    "names": {
+      "en": "Fish Curry",
+      "hi": "मछली करी",
+      "te": "చేపల కూర",
+      "ta": "மீன் குழம்பு",
+      "kn": "ಮೀನು ಕರಿ",
+      "bn": "মাছের ঝোল",
+      "mr": "माशाचे कालवण"
+    },
+    "romanized": [
+      "fish curry",
+      "machli curry",
+      "chepa kura",
+      "meen kuzhambu",
+      "meenu curry",
+      "macher jhol"
+    ],
+    "category": "protein",
+    "glycemicCategory": "low",
+    "carbsPer100g": 4,
+    "sodiumMg": 450,
+    "saturatedFatG": 2.5,
+    "allergens": [
+      "fish"
+    ],
+    "portion": "1 small serving (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "chicken_curry",
+      "egg_boiled"
+    ],
+    "tags": [
+      "protein-rich",
+      "omega-3",
+      "gluten-free"
+    ]
+  },
+  {
+    "id": "chicken_curry",
+    "names": {
+      "en": "Chicken Curry",
+      "hi": "चिकन करी",
+      "te": "కోడి కూర",
+      "ta": "சிக்கன் குழம்பு",
+      "kn": "ಕೋಳಿ ಕರಿ",
+      "bn": "মুরগির ঝোল",
+      "mr": "चिकन करी"
+    },
+    "romanized": [
+      "chicken curry",
+      "murgh curry",
+      "kodi kura",
+      "chicken kuzhambu",
+      "koli saaru",
+      "murgi jhol"
+    ],
+    "category": "protein",
+    "glycemicCategory": "low",
+    "carbsPer100g": 5,
+    "sodiumMg": 400,
+    "saturatedFatG": 4,
+    "allergens": [],
+    "portion": "1 small serving (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "fish_curry",
+      "egg_boiled"
+    ],
+    "tags": [
+      "protein-rich",
+      "gluten-free"
+    ]
+  },
+  {
+    "id": "bhindi",
+    "names": {
+      "en": "Bhindi / Okra / Lady's Finger",
+      "hi": "भिंडी",
+      "te": "బెండకాయ",
+      "ta": "வெண்டைக்காய்",
+      "kn": "ಬೆಂಡೆಕಾಯಿ",
+      "bn": "ঢেঁড়স",
+      "mr": "भेंडी"
+    },
+    "romanized": [
+      "bhindi",
+      "okra",
+      "ladies finger",
+      "bendakaaya",
+      "vendaai",
+      "bhendi"
+    ],
+    "category": "vegetable",
+    "glycemicCategory": "low",
+    "carbsPer100g": 7,
+    "sodiumMg": 8,
+    "saturatedFatG": 0.1,
+    "allergens": [],
+    "portion": "1 cup cooked (100g)",
+    "portionGrams": 100,
+    "alternatives": [
+      "spinach",
+      "bitter_gourd"
+    ],
+    "tags": [
+      "high-fiber",
+      "gluten-free",
+      "diabetic-friendly",
+      "low-calorie"
+    ]
+  },
+  {
+    "id": "bitter_gourd",
+    "names": {
+      "en": "Bitter Gourd / Karela",
+      "hi": "करेला",
+      "te": "కాకరకాయ",
+      "ta": "பாகல்",
+      "kn": "ಹಾಗಲಕಾಯಿ",
+      "bn": "করলা",
+      "mr": "कारले"
+    },
+    "romanized": [
+      "karela",
+      "bitter gourd",
+      "bitter melon",
+      "kakarakaya",
+      "pagal",
+      "hagalakayi",
+      "karla"
+    ],
+    "category": "vegetable",
+    "glycemicCategory": "low",
+    "carbsPer100g": 4,
+    "sodiumMg": 5,
+    "saturatedFatG": 0.1,
+    "allergens": [],
+    "portion": "1 cup cooked (100g)",
+    "portionGrams": 100,
+    "alternatives": [
+      "bhindi",
+      "spinach"
+    ],
+    "tags": [
+      "anti-diabetic",
+      "gluten-free",
+      "bitter",
+      "diabetic-friendly"
+    ]
+  },
+  {
+    "id": "spinach",
+    "names": {
+      "en": "Spinach / Palak",
+      "hi": "पालक",
+      "te": "పాలకూర",
+      "ta": "கீரை",
+      "kn": "ಪಾಲಕ್ ಸೊಪ್ಪು",
+      "bn": "পালং শাক",
+      "mr": "पालक"
+    },
+    "romanized": [
+      "palak",
+      "spinach",
+      "palakura",
+      "keerai",
+      "palak soppu",
+      "paalang shaak"
+    ],
+    "category": "vegetable",
+    "glycemicCategory": "low",
+    "carbsPer100g": 4,
+    "sodiumMg": 65,
+    "saturatedFatG": 0.1,
+    "allergens": [],
+    "portion": "1 cup cooked (100g)",
+    "portionGrams": 100,
+    "alternatives": [
+      "bhindi",
+      "bitter_gourd"
+    ],
+    "tags": [
+      "iron-rich",
+      "folate",
+      "gluten-free",
+      "low-calorie",
+      "diabetic-friendly"
+    ]
+  },
+  {
+    "id": "potato",
+    "names": {
+      "en": "Potato / Aloo",
+      "hi": "आलू",
+      "te": "బంగాళాదుంప",
+      "ta": "உருளைக்கிழங்கு",
+      "kn": "ಆಲೂ ಗಡ್ಡೆ",
+      "bn": "আলু",
+      "mr": "बटाटा"
+    },
+    "romanized": [
+      "aloo",
+      "potato",
+      "bangaladumpa",
+      "urulaikizhangu",
+      "aalu gadde",
+      "batata"
+    ],
+    "category": "vegetable",
+    "glycemicCategory": "high",
+    "carbsPer100g": 17,
+    "sodiumMg": 6,
+    "saturatedFatG": 0,
+    "allergens": [],
+    "portion": "1 medium potato (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "sweet_potato"
+    ],
+    "tags": [
+      "starchy",
+      "gluten-free"
+    ]
+  },
+  {
+    "id": "sweet_potato",
+    "names": {
+      "en": "Sweet Potato",
+      "hi": "शकरकंद",
+      "te": "చిలకడ దుంప",
+      "ta": "சர்க்கரைவள்ளிக்கிழங்கு",
+      "kn": "ಸಿಹಿ ಗೆಣಸು",
+      "bn": "মিষ্টি আলু",
+      "mr": "रताळे"
+    },
+    "romanized": [
+      "sweet potato",
+      "shakarkand",
+      "chilakada dumpa",
+      "sakkaravalli",
+      "sihi genasu",
+      "ratale"
+    ],
+    "category": "vegetable",
+    "glycemicCategory": "medium",
+    "carbsPer100g": 20,
+    "sodiumMg": 55,
+    "saturatedFatG": 0,
+    "allergens": [],
+    "portion": "1 medium (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "potato"
+    ],
+    "tags": [
+      "beta-carotene",
+      "gluten-free",
+      "high-fiber"
+    ]
+  },
+  {
+    "id": "rajma",
+    "names": {
+      "en": "Rajma / Red Kidney Beans",
+      "hi": "राजमा",
+      "te": "రాజ్మా",
+      "ta": "ராஜ்மா",
+      "kn": "ರಾಜ್ಮ",
+      "bn": "রাজমা",
+      "mr": "राजमा"
+    },
+    "romanized": [
+      "rajma",
+      "kidney beans",
+      "red beans",
+      "rajmah"
+    ],
+    "category": "legume",
+    "glycemicCategory": "low",
+    "carbsPer100g": 22,
+    "sodiumMg": 10,
+    "saturatedFatG": 0.3,
+    "allergens": [],
+    "portion": "1 katori cooked (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "chole",
+      "toor_dal"
+    ],
+    "tags": [
+      "protein-rich",
+      "high-fiber",
+      "gluten-free",
+      "diabetic-friendly"
+    ]
+  },
+  {
+    "id": "palak_paneer",
+    "names": {
+      "en": "Palak Paneer",
+      "hi": "पालक पनीर",
+      "te": "పాలక్ పనీర్",
+      "ta": "பாலக் பனீர்",
+      "kn": "ಪಾಲಕ್ ಪನ್ನೀರ್",
+      "bn": "পালং পনির",
+      "mr": "पालक पनीर"
+    },
+    "romanized": [
+      "palak paneer",
+      "spinach cottage cheese",
+      "palakura paneer"
+    ],
+    "category": "dairy",
+    "glycemicCategory": "low",
+    "carbsPer100g": 6,
+    "sodiumMg": 200,
+    "saturatedFatG": 6,
+    "allergens": [
+      "milk"
+    ],
+    "portion": "1 small serving (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "bhindi",
+      "spinach"
+    ],
+    "tags": [
+      "iron-rich",
+      "protein-rich",
+      "calcium-rich"
+    ]
+  },
+  {
+    "id": "aloo_paratha",
+    "names": {
+      "en": "Aloo Paratha",
+      "hi": "आलू परांठा",
+      "te": "ఆలూ పరాఠా",
+      "ta": "உருளை பரோட்டா",
+      "kn": "ಆಲೂ ಪರಾಟ",
+      "bn": "আলু পরোটা",
+      "mr": "आलू पराठा"
+    },
+    "romanized": [
+      "aloo paratha",
+      "potato paratha",
+      "stuffed flatbread",
+      "aaloo paratha"
+    ],
+    "category": "grain",
+    "glycemicCategory": "high",
+    "carbsPer100g": 40,
+    "sodiumMg": 350,
+    "saturatedFatG": 4,
+    "allergens": [
+      "gluten",
+      "wheat"
+    ],
+    "portion": "1 medium paratha (100g)",
+    "portionGrams": 100,
+    "alternatives": [
+      "chapati",
+      "ragi_roti"
+    ],
+    "tags": [
+      "breakfast",
+      "high-carb"
+    ]
+  },
+  {
+    "id": "mixed_dal",
+    "names": {
+      "en": "Mixed Dal",
+      "hi": "मिक्स दाल / पंचमेल दाल",
+      "te": "మిక్స్ పప్పు",
+      "ta": "கலவை பருப்பு",
+      "kn": "ಮಿಕ್ಸ್ ಬೇಳೆ",
+      "bn": "মিক্স ডাল",
+      "mr": "मिक्स डाळ"
+    },
+    "romanized": [
+      "mixed dal",
+      "panchmel dal",
+      "panchratan dal",
+      "mix dal"
+    ],
+    "category": "legume",
+    "glycemicCategory": "low",
+    "carbsPer100g": 20,
+    "sodiumMg": 20,
+    "saturatedFatG": 0.3,
+    "allergens": [],
+    "portion": "1 katori cooked (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "toor_dal",
+      "moong_dal"
+    ],
+    "tags": [
+      "protein-rich",
+      "high-fiber",
+      "gluten-free"
+    ]
+  },
+  {
+    "id": "khichdi",
+    "names": {
+      "en": "Khichdi",
+      "hi": "खिचड़ी",
+      "te": "పొంగలి / ఖిచిడీ",
+      "ta": "வெண் பொங்கல்",
+      "kn": "ಖಿಚಡಿ / ಹುಗ್ಗಿ",
+      "bn": "খিচুড়ি",
+      "mr": "खिचडी"
+    },
+    "romanized": [
+      "khichdi",
+      "khichri",
+      "pongal",
+      "huggi",
+      "khichuri"
+    ],
+    "category": "grain",
+    "glycemicCategory": "medium",
+    "carbsPer100g": 22,
+    "sodiumMg": 180,
+    "saturatedFatG": 1,
+    "allergens": [],
+    "portion": "1 small plate (200g)",
+    "portionGrams": 200,
+    "alternatives": [
+      "rice_brown",
+      "mixed_dal"
+    ],
+    "tags": [
+      "easy-to-digest",
+      "gluten-free",
+      "comfort-food",
+      "diabetic-friendly"
+    ]
+  },
+  {
+    "id": "chole",
+    "names": {
+      "en": "Chole / Chickpea Curry",
+      "hi": "छोले / चना मसाला",
+      "te": "సెనగల కూర",
+      "ta": "கொண்டக்கடலை குழம்பு",
+      "kn": "ಕಡ್ಲೆ ಕರಿ",
+      "bn": "ছোলার তরকারি",
+      "mr": "छोले / चणे मसाला"
+    },
+    "romanized": [
+      "chole",
+      "chana masala",
+      "chickpea curry",
+      "kabuli chana"
+    ],
+    "category": "legume",
+    "glycemicCategory": "low",
+    "carbsPer100g": 18,
+    "sodiumMg": 350,
+    "saturatedFatG": 0.5,
+    "allergens": [],
+    "portion": "1 katori (150g)",
+    "portionGrams": 150,
+    "alternatives": [
+      "rajma",
+      "toor_dal"
+    ],
+    "tags": [
+      "protein-rich",
+      "high-fiber",
+      "gluten-free"
+    ]
+  },
+  {
+    "id": "puri",
+    "names": {
+      "en": "Puri",
+      "hi": "पूरी",
+      "te": "పూరి",
+      "ta": "பூரி",
+      "kn": "ಪೂರಿ",
+      "bn": "লুচি",
+      "mr": "पुरी"
+    },
+    "romanized": [
+      "puri",
+      "poori",
+      "luchi"
+    ],
+    "category": "grain",
+    "glycemicCategory": "high",
+    "carbsPer100g": 44,
+    "sodiumMg": 250,
+    "saturatedFatG": 5,
+    "allergens": [
+      "gluten",
+      "wheat"
+    ],
+    "portion": "2 medium puris (60g)",
+    "portionGrams": 60,
+    "alternatives": [
+      "chapati",
+      "ragi_roti"
+    ],
+    "tags": [
+      "fried",
+      "high-fat",
+      "festive"
+    ]
+  },
+  {
+    "id": "bhatura",
+    "names": {
+      "en": "Bhatura",
+      "hi": "भटूरा",
+      "te": "భటూరా",
+      "ta": "பட்டூரா",
+      "kn": "ಭಟೂರ",
+      "bn": "ভাটুরা",
+      "mr": "भटुरा"
+    },
+    "romanized": [
+      "bhatura",
+      "bhatoora",
+      "bhature"
+    ],
+    "category": "grain",
+    "glycemicCategory": "high",
+    "carbsPer100g": 42,
+    "sodiumMg": 300,
+    "saturatedFatG": 6.5,
+    "allergens": [
+      "gluten",
+      "wheat",
+      "milk"
+    ],
+    "portion": "1 large bhatura (100g)",
+    "portionGrams": 100,
+    "alternatives": [
+      "chapati",
+      "puri"
+    ],
+    "tags": [
+      "fried",
+      "deep-fried",
+      "high-fat"
+    ]
+  },
+  {
+    "id": "halwa_suji",
+    "names": {
+      "en": "Suji Halwa / Semolina Pudding",
+      "hi": "सूजी हलवा",
+      "te": "రవ్వ హల్వా",
+      "ta": "ரவா அல்வா",
+      "kn": "ರವೆ ಹಲ್ವ",
+      "bn": "সুজির হালুয়া",
+      "mr": "रव्याचा शिरा"
+    },
+    "romanized": [
+      "suji halwa",
+      "sooji halwa",
+      "rava halwa",
+      "sheera",
+      "kesari"
+    ],
+    "category": "sweet",
+    "glycemicCategory": "high",
+    "carbsPer100g": 45,
+    "sodiumMg": 100,
+    "saturatedFatG": 8,
+    "allergens": [
+      "gluten",
+      "wheat",
+      "milk"
+    ],
+    "portion": "1 small serving (100g)",
+    "portionGrams": 100,
+    "alternatives": [],
+    "tags": [
+      "dessert",
+      "sugary",
+      "avoid-diabetes"
+    ]
+  },
+  {
+    "id": "lassi_sweet",
+    "names": {
+      "en": "Sweet Lassi",
+      "hi": "मीठी लस्सी",
+      "te": "తీపి లస్సీ",
+      "ta": "இனிப்பு லஸ்ஸி",
+      "kn": "ಸಿಹಿ ಲಸ್ಸಿ",
+      "bn": "মিষ্টি লাসি",
+      "mr": "गोड लस्सी"
+    },
+    "romanized": [
+      "sweet lassi",
+      "mithi lassi",
+      "lassi",
+      "dahi drink sweet"
+    ],
+    "category": "dairy",
+    "glycemicCategory": "high",
+    "carbsPer100g": 14,
+    "sodiumMg": 50,
+    "saturatedFatG": 1.5,
+    "allergens": [
+      "milk"
+    ],
+    "portion": "1 glass (250ml)",
+    "portionGrams": 250,
+    "alternatives": [
+      "lassi_salted",
+      "buttermilk"
+    ],
+    "tags": [
+      "sugary",
+      "dairy",
+      "probiotic"
+    ]
+  },
+  {
+    "id": "lassi_salted",
+    "names": {
+      "en": "Salted Lassi / Namkeen Lassi",
+      "hi": "नमकीन लस्सी",
+      "te": "ఉప్పు లస్సీ",
+      "ta": "உப்பு லஸ்ஸி",
+      "kn": "ಉಪ್ಪಿನ ಲಸ್ಸಿ",
+      "bn": "নোনা লাসি",
+      "mr": "खारी लस्सी"
+    },
+    "romanized": [
+      "salted lassi",
+      "namkeen lassi",
+      "chaas lassi",
+      "uppu lassi"
+    ],
+    "category": "dairy",
+    "glycemicCategory": "low",
+    "carbsPer100g": 5,
+    "sodiumMg": 200,
+    "saturatedFatG": 1.5,
+    "allergens": [
+      "milk"
+    ],
+    "portion": "1 glass (250ml)",
+    "portionGrams": 250,
+    "alternatives": [
+      "buttermilk"
+    ],
+    "tags": [
+      "probiotic",
+      "cooling",
+      "dairy"
+    ]
+  },
+  {
+    "id": "white_sugar",
+    "names": {
+      "en": "White Sugar",
+      "hi": "चीनी / शक्कर",
+      "te": "పంచదార / చక్కెర",
+      "ta": "சர்க்கரை",
+      "kn": "ಸಕ್ಕರೆ",
+      "bn": "চিনি",
+      "mr": "साखर"
+    },
+    "romanized": [
+      "sugar",
+      "white sugar",
+      "cheeni",
+      "chini",
+      "shakkar",
+      "panchadara",
+      "chakkera",
+      "sarkarai",
+      "sakkare",
+      "sakhar"
+    ],
+    "category": "sweetener",
+    "glycemicCategory": "high",
+    "carbsPer100g": 100,
+    "sodiumMg": 1,
+    "saturatedFatG": 0,
+    "allergens": [],
+    "portion": "1 teaspoon (5g)",
+    "portionGrams": 5,
+    "alternatives": [
+      "tea_no_sugar",
+      "coffee_no_sugar"
+    ],
+    "tags": [
+      "added-sugar",
+      "sweetener"
+    ]
+  }
+]

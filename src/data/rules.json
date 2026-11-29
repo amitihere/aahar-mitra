@@ -1,0 +1,43 @@
+{
+  "disclaimer": "Prototype rules – to be reviewed by a registered dietitian before clinical use",
+  "version": "0.1.0",
+  "conditions": {
+    "diabetes": {
+      "highGlycemic": "avoid",
+      "mediumGlycemic": "limit",
+      "lowGlycemic": "safe",
+      "hba1cThresholds": {
+        "strict": 8.0,
+        "comment": "If HbA1c >= strict, upgrade limit->avoid, safe->limit for high-carb items"
+      },
+      "maxCarbsPerMeal": 45,
+      "sugarFoods": "avoid"
+    },
+    "hypertension": {
+      "highSodiumThreshold": 400,
+      "lowSodiumThreshold": 140,
+      "highSodium": "avoid",
+      "mediumSodium": "limit",
+      "lowSodium": "safe"
+    },
+    "high_cholesterol": {
+      "highSatFatThreshold": 3.0,
+      "lowSatFatThreshold": 1.0,
+      "highSatFat": "avoid",
+      "mediumSatFat": "limit",
+      "lowSatFat": "safe"
+    }
+  },
+  "allergyOverride": "avoid",
+  "safetyKeywords": [
+    "chest pain",
+    "dizziness",
+    "blurred vision",
+    "numbness",
+    "sugar is very high",
+    "sugar is very low",
+    "BP is very high"
+  ],
+  "unknownFoodPhrase": "I don't have data for that food. Please describe the main ingredients.",
+  "conservativeDefault": "limit"
+}
