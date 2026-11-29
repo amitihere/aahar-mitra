@@ -9,6 +9,7 @@ import ConfirmFood from "@/components/ConfirmFood";
 import HistoryView, { HistoryItem } from "@/components/HistoryView";
 import TextInput from "@/components/TextInput";
 import OnboardingFlow from "@/components/OnboardingFlow";
+import TodayDiaryView from "@/components/TodayDiaryView";
 import { t, LANGUAGES, LangCode } from "@/i18n";
 import {
   loadProfile,
@@ -17,12 +18,19 @@ import {
   UserProfile,
   DEMO_PROFILES,
 } from "@/lib/profileStore";
+import {
+  CompanionData,
+  loadCompanionData,
+  saveCompanionData,
+  clearCompanionData,
+  getTodayKey,
+} from "@/lib/companionStore";
 import { runDietPipeline } from "@/lib/dietEngine";
 import { evaluateFood, RulesResult } from "@/lib/rulesEngine";
 import type { FoodEntry } from "@/lib/foodDb";
 import type { ConversationContextTurn } from "@/lib/providers/types";
 
-type Tab = "home" | "history" | "settings";
+type Tab = "home" | "today" | "history" | "settings";
 type UIState = "idle" | "listening" | "processing" | "result" | "confirm";
 
 interface ProviderStatus {
@@ -76,6 +84,11 @@ export default function HomePage() {
   const [currentQuestion, setCurrentQuestion] = useState("");
   const [confirmOptions, setConfirmOptions] = useState<[FoodEntry, FoodEntry] | null>(null);
   const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [companionData, setCompanionData] = useState<CompanionData>({
+    meals: [],
+    readings: [],
+    activities: [],
+  });
   const [replayText, setReplayText] = useState("");
 
   const [demoMode, setDemoMode] = useState(false);
@@ -96,8 +109,9 @@ export default function HomePage() {
   const bcp47 = LANGUAGES.find((l) => l.code === lang)?.bcp47 || "en-IN";
   const { speak, stop, speaking, voiceAvailable } = useTTS(bcp47);
 
-  // Load encrypted profile + provider status + offline listener
+  // Load encrypted profile + companion diary + provider status + offline listener
   useEffect(() => {
+    setCompanionData(loadCompanionData());
     loadProfile()
       .then((p) => {
         if (p) setProfile(p);
@@ -214,6 +228,67 @@ export default function HomePage() {
         setReplayText(response.spokenText);
         setUiState("result");
 
+        // Persist companion logs (meals, health readings, activities)
+        const now = Date.now();
+        const dateKey = getTodayKey();
+        if (response.kind === "meal_log" && response.mealLog) {
+          setCompanionData((prev) => {
+            const next: CompanionData = {
+              ...prev,
+              meals: [
+                ...prev.meals,
+                {
+                  id: String(now),
+                  timestamp: now,
+                  dateKey,
+                  slot: response.mealLog!.slot,
+                  items: response.mealLog!.items,
+                  rawText: text,
+                  balanceTip: response.mealLog!.balanceTip,
+                },
+              ],
+            };
+            saveCompanionData(next);
+            return next;
+          });
+        } else if (response.kind === "health_reading" && response.healthReading) {
+          setCompanionData((prev) => {
+            const next: CompanionData = {
+              ...prev,
+              readings: [
+                ...prev.readings,
+                {
+                  id: String(now),
+                  timestamp: now,
+                  dateKey,
+                  ...response.healthReading!,
+                  rawText: text,
+                },
+              ],
+            };
+            saveCompanionData(next);
+            return next;
+          });
+        } else if (response.kind === "activity_log" && response.activityLog) {
+          setCompanionData((prev) => {
+            const next: CompanionData = {
+              ...prev,
+              activities: [
+                ...prev.activities,
+                {
+                  id: String(now),
+                  timestamp: now,
+                  dateKey,
+                  ...response.activityLog!,
+                  rawText: text,
+                },
+              ],
+            };
+            saveCompanionData(next);
+            return next;
+          });
+        }
+
         // Save history & 5-turn context (skip context update on safety escalation)
         const item: HistoryItem = {
           id: String(Date.now()),
@@ -288,6 +363,7 @@ export default function HomePage() {
       setUiState("idle");
     } else {
       stop();
+      setCurrentQuestion("");
       setUiState("listening");
       startListening();
     }
@@ -338,6 +414,8 @@ export default function HomePage() {
 
   const handleDeleteData = async () => {
     await deleteProfile().catch(() => {});
+    clearCompanionData();
+    setCompanionData({ meals: [], readings: [], activities: [] });
     setProfile(null);
     setHistory([]);
     setCurrentResult(null);
@@ -445,23 +523,30 @@ export default function HomePage() {
 
       {/* Navigation Tabs */}
       <nav className="flex border-b border-gray-200 bg-white">
-        {(["home", "history", "settings"] as Tab[]).map((tabName) => (
-          <button
-            key={tabName}
-            onClick={() => setTab(tabName)}
-            className={`flex-1 py-3 text-sm font-bold transition-colors ${
-              tab === tabName
-                ? "border-b-2 border-brand text-brand"
-                : "text-gray-500 hover:text-gray-800"
-            }`}
-          >
-            {tabName === "home"
-              ? "🎙"
-              : tabName === "history"
-              ? `${t(lang, "history")} (${history.length})`
-              : t(lang, "settings")}
-          </button>
-        ))}
+        {(["home", "today", "history", "settings"] as Tab[]).map((tabName) => {
+          const todayCount = companionData.meals.filter(
+            (m) => m.dateKey === getTodayKey()
+          ).length;
+          return (
+            <button
+              key={tabName}
+              onClick={() => setTab(tabName)}
+              className={`flex-1 py-3 text-xs font-bold transition-colors ${
+                tab === tabName
+                  ? "border-b-2 border-brand text-brand"
+                  : "text-gray-500 hover:text-gray-800"
+              }`}
+            >
+              {tabName === "home"
+                ? "🎙 Voice"
+                : tabName === "today"
+                ? `🍽 Today (${todayCount})`
+                : tabName === "history"
+                ? `${t(lang, "history")} (${history.length})`
+                : t(lang, "settings")}
+            </button>
+          );
+        })}
       </nav>
 
       {/* Main Content */}
@@ -629,7 +714,58 @@ export default function HomePage() {
                 disabled={speechState.listening || uiState === "processing"}
               />
             </div>
+
+            {/* Voice-first example chips */}
+            {uiState === "idle" && (
+              <div className="w-full px-4 mt-3">
+                <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1.5">
+                  Try saying
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    "Can I eat mango?",
+                    "I had 3 idlis and sambar for breakfast",
+                    "My fasting sugar is 148",
+                    "I walked for 20 minutes",
+                    "What can I snack on?",
+                  ].map((prompt) => (
+                    <button
+                      key={prompt}
+                      onClick={() => processQuery(prompt, undefined, false)}
+                      className="text-xs px-2.5 py-1 rounded-full bg-white border border-gray-200 text-gray-700 hover:border-brand hover:bg-orange-50 transition-colors"
+                    >
+                      &ldquo;{prompt}&rdquo;
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
+        )}
+
+        {tab === "today" && (
+          <TodayDiaryView
+            data={companionData}
+            lang={lang}
+            onSpeakSummary={(txt) => {
+              stop();
+              speakWithOptionalReopen(txt, 0.85, false);
+            }}
+            onRemoveMeal={(id) => {
+              setCompanionData((prev) => {
+                const next: CompanionData = {
+                  ...prev,
+                  meals: prev.meals.filter((m) => m.id !== id),
+                };
+                saveCompanionData(next);
+                return next;
+              });
+            }}
+            onQuickPrompt={(prompt) => {
+              setTab("home");
+              processQuery(prompt, undefined, false);
+            }}
+          />
         )}
 
         {tab === "history" && (

@@ -55,4 +55,28 @@ describe("dietEngine end-to-end pipeline", () => {
     expect(res.kind).toBe("escalation");
     expect(res.result?.safetyEscalation).toBe(true);
   });
+
+  it("logs health readings, activities, meals, and suggests safe snacks", () => {
+    const reading = runDietPipeline("My fasting sugar is 148", ravi, "en");
+    expect(reading.kind).toBe("health_reading");
+    expect(reading.healthReading?.type).toBe("fasting_sugar");
+    expect(reading.healthReading?.numericValue).toBe(148);
+
+    const extremeReading = runDietPipeline("My fasting sugar is 350", ravi, "en");
+    expect(extremeReading.kind).toBe("escalation");
+    expect(extremeReading.result?.safetyEscalation).toBe(true);
+
+    const act = runDietPipeline("I walked for 20 minutes", ravi, "en");
+    expect(act.kind).toBe("activity_log");
+    expect(act.activityLog?.durationMin).toBe(20);
+
+    const meal = runDietPipeline("I had 3 idlis and sambar for breakfast", ravi, "en");
+    expect(meal.kind).toBe("meal_log");
+    expect(meal.mealLog?.slot).toBe("breakfast");
+    expect(meal.mealLog?.items.length).toBeGreaterThanOrEqual(1);
+
+    const snacks = runDietPipeline("What can I snack on?", ravi, "en");
+    expect(snacks.kind).toBe("verdict");
+    expect(snacks.result?.verdict).toBe("safe");
+  });
 });

@@ -89,6 +89,7 @@ const STOP_WORDS = new Set([
   "or", "the", "a", "an", "in", "with", "without", "what", "about", "small",
   "slice", "katori", "cup", "one", "two", "please", "tell", "give", "good",
   "bad", "safe", "ok", "okay", "will", "it", "this", "that",
+  "had", "ate", "took", "just", "breakfast", "lunch", "dinner", "snack", "meal",
   // Common Hindi/Hinglish/Telugu filler words
   "kya", "main", "aaj", "kal", "kha", "sakta", "sakti", "hoon", "hu", "pi",
   "ya", "mera", "mere", "liye", "kaun", "sa", "behtar", "hai", "kitna",

@@ -112,9 +112,21 @@ export default function OnboardingFlow({
   };
 
   const handleVoiceProfileEntry = () => {
+    interface SpeechRecEvent {
+      results: { [index: number]: { [index: number]: { transcript?: string } } };
+    }
+    interface SpeechRecInstance {
+      lang: string;
+      interimResults: boolean;
+      onresult: ((ev: SpeechRecEvent) => void) | null;
+      onerror: (() => void) | null;
+      onend: (() => void) | null;
+      start: () => void;
+    }
+    type SpeechRecCtor = new () => SpeechRecInstance;
     const win = window as unknown as {
-      SpeechRecognition?: typeof SpeechRecognition;
-      webkitSpeechRecognition?: typeof SpeechRecognition;
+      SpeechRecognition?: SpeechRecCtor;
+      webkitSpeechRecognition?: SpeechRecCtor;
     };
     const SR = win.SpeechRecognition || win.webkitSpeechRecognition;
     if (!SR) {
@@ -125,7 +137,7 @@ export default function OnboardingFlow({
     rec.lang = LANGUAGES.find((l) => l.code === lang)?.bcp47 || "en-IN";
     rec.interimResults = false;
     setVoiceListening(true);
-    rec.onresult = (ev: SpeechRecognitionEvent) => {
+    rec.onresult = (ev: SpeechRecEvent) => {
       const spoken = ev.results[0]?.[0]?.transcript || "";
       setVoiceTranscript(spoken);
       const draft = extractProfileLocally(spoken);

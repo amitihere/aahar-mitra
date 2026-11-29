@@ -328,6 +328,7 @@ export function compareFoods(
   const betterFood = aBetter ? foodA : foodB;
   const otherFood = aBetter ? foodB : foodA;
   const betterRes = aBetter ? resA : resB;
+  const otherRes = aBetter ? resB : resA;
   const betterName = betterFood.names[lang] || betterFood.names.en;
   const otherName = otherFood.names[lang] || otherFood.names.en;
 

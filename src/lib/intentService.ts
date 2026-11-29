@@ -10,6 +10,10 @@ export type Intent =
   | "language_switch"
   | "non_diet"
   | "safety_escalation"
+  | "health_reading"
+  | "activity_log"
+  | "meal_log"
+  | "snack_query"
   | "other";
 
 export interface IntentResult {
@@ -137,6 +141,38 @@ const ALTERNATIVE_PATTERNS: RegExp[] = [
   /బదులుగా/,
 ];
 
+const HEALTH_READING_PATTERNS: RegExp[] = [
+  /\b(my |today'?s )?(fasting|pp|post.?meal|blood)?\s*(sugar|glucose)\b.*\b\d{2,3}\b/i,
+  /\b(my |today'?s )?(bp|blood pressure)\b.*\b\d{2,3}\s*\/\s*\d{2,3}\b/i,
+  /\b(my )?weight\b.*\b\d{2,3}(\.\d+)?\b/i,
+  /(शुगर|ब्लड प्रेशर|बीपी|वजन).*\d{2,3}/,
+  /(షుగర్|బీపీ|బరువు).*\d{2,3}/,
+];
+
+const ACTIVITY_LOG_PATTERNS: RegExp[] = [
+  /\bi\s+(walked|did yoga|stretched|exercised|worked out)\b/i,
+  /\b(walked|walking|yoga|stretching|exercise)\b.*\b\d+\s*(min|mins|minutes|hr|hour|hours)\b/i,
+  /मैंने.*\d+.*(मिनट|घंटा).*(वॉक|चला|योग|व्यायाम)/,
+  /(वॉक|योग|నడిచాను|యోగా).*\d+/,
+  /నేను.*\d+.*నిమిషాలు.*నడిచా/,
+];
+
+const MEAL_LOG_PATTERNS: RegExp[] = [
+  /\bi\s+(had|ate|just had|just ate|took)\b/i,
+  /\blog\b.*\b(breakfast|lunch|dinner|snack|meal)\b/i,
+  /\bfor\s+(breakfast|lunch|dinner)\b.*\b(had|ate)\b/i,
+  /मैंने.*(खाया|खाई|पिया|लिया)/,
+  /నేను.*(తిన్నాను|తిన్నా|తాగాను|తాగా)/,
+];
+
+const SNACK_QUERY_PATTERNS: RegExp[] = [
+  /\b(healthy\s+)?snacks?\b/i,
+  /\bwhat\s+can\s+i\s+snack\b/i,
+  /\bevening\s+snack\b/i,
+  /स्नैक|नाश्ता.*हल्का/,
+  /స్నాక్|సాయంత్రం.*తినొచ్చు/,
+];
+
 const LANG_SWITCH_MAP: { lang: LangCode; patterns: RegExp[] }[] = [
   { lang: "hi", patterns: [/switch to hindi/i, /hindi mein/i, /speak hindi/i, /हिन्दी में/, /हिंदी में/] },
   { lang: "te", patterns: [/switch to telugu/i, /telugu lo/i, /telugulo/i, /speak telugu/i, /తెలుగులో/] },
@@ -192,6 +228,22 @@ export function classifyIntent(text: string, fallbackLang: LangCode = "en"): Int
 
   if (NON_DIET_PATTERNS.some((p) => p.test(lower))) {
     return { intent: "non_diet", rawText: text, confidence: 0.9, detectedLang };
+  }
+
+  if (HEALTH_READING_PATTERNS.some((p) => p.test(lower))) {
+    return { intent: "health_reading", rawText: text, confidence: 0.9, detectedLang };
+  }
+
+  if (ACTIVITY_LOG_PATTERNS.some((p) => p.test(lower))) {
+    return { intent: "activity_log", rawText: text, confidence: 0.9, detectedLang };
+  }
+
+  if (MEAL_LOG_PATTERNS.some((p) => p.test(lower))) {
+    return { intent: "meal_log", rawText: text, confidence: 0.88, detectedLang };
+  }
+
+  if (SNACK_QUERY_PATTERNS.some((p) => p.test(lower))) {
+    return { intent: "snack_query", rawText: text, confidence: 0.86, detectedLang };
   }
 
   if (COMPARISON_PATTERNS.some((p) => p.test(lower))) {

@@ -27,4 +27,12 @@ describe("intentService", () => {
     expect(detectUtteranceLanguage("Nenu ivvala mamidi pandu thinocha?", "en")).toBe("te");
     expect(detectUtteranceLanguage("क्या मैं आज आम खा सकता हूँ?", "en")).toBe("hi");
   });
+
+  it("classifies health readings, activity logs, meal logs, and snack queries", () => {
+    expect(classifyIntent("My fasting sugar is 148").intent).toBe("health_reading");
+    expect(classifyIntent("My BP is 130/85").intent).toBe("health_reading");
+    expect(classifyIntent("I walked for 20 minutes").intent).toBe("activity_log");
+    expect(classifyIntent("I had 3 idlis and sambar for breakfast").intent).toBe("meal_log");
+    expect(classifyIntent("What can I snack on?").intent).toBe("snack_query");
+  });
 });
