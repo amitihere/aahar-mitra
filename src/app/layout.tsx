@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   description: "Voice-first diet companion for adults in India managing chronic conditions",
   manifest: "/manifest.json",
   appleWebApp: { capable: true, statusBarStyle: "default", title: "Aahaar Mitra" },
+  other: {
+    "mobile-web-app-capable": "yes",
+  },
 };
 
 export const viewport: Viewport = {

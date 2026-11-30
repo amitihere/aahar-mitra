@@ -3,6 +3,49 @@ import type { SttProvider, SttResult, TtsProvider, TtsResult } from "./types";
 const SARVAM_STT_URL = "https://api.sarvam.ai/speech-to-text";
 const SARVAM_TTS_URL = "https://api.sarvam.ai/text-to-speech";
 
+const VALID_SARVAM_STT_LANGUAGES = new Set([
+  "unknown", "hi-IN", "bn-IN", "kn-IN", "ml-IN", "mr-IN", "od-IN", "pa-IN",
+  "ta-IN", "te-IN", "en-IN", "gu-IN", "as-IN", "ur-IN", "ne-IN", "kok-IN",
+  "ks-IN", "sd-IN", "sa-IN", "sat-IN", "mni-IN", "brx-IN", "mai-IN", "doi-IN"
+]);
+
+function normalizeSarvamSttLanguage(code?: string): string {
+  if (!code) return "unknown";
+  const trimmed = code.trim();
+  if (VALID_SARVAM_STT_LANGUAGES.has(trimmed)) return trimmed;
+  const prefix = trimmed.split(/[-_]/)[0].toLowerCase();
+  switch (prefix) {
+    case "te": return "te-IN";
+    case "hi": return "hi-IN";
+    case "ta": return "ta-IN";
+    case "kn": return "kn-IN";
+    case "bn": return "bn-IN";
+    case "mr": return "mr-IN";
+    case "ml": return "ml-IN";
+    case "gu": return "gu-IN";
+    case "pa": return "pa-IN";
+    case "en": return "en-IN";
+    default: return "unknown";
+  }
+}
+
+function normalizeSarvamTtsLanguage(code?: string): string {
+  if (!code) return "en-IN";
+  const prefix = code.split(/[-_]/)[0].toLowerCase();
+  switch (prefix) {
+    case "te": return "te-IN";
+    case "hi": return "hi-IN";
+    case "ta": return "ta-IN";
+    case "kn": return "kn-IN";
+    case "bn": return "bn-IN";
+    case "mr": return "mr-IN";
+    case "ml": return "ml-IN";
+    case "gu": return "gu-IN";
+    case "pa": return "pa-IN";
+    default: return "en-IN";
+  }
+}
+
 /**
  * Optional Sarvam AI STT provider (active only when SARVAM_API_KEY is configured).
  * Docs: POST https://api.sarvam.ai/speech-to-text (model: saaras:v4, mode: codemix)
@@ -21,13 +64,21 @@ export class SarvamSttProvider implements SttProvider {
       throw new Error("key_not_set: SARVAM_API_KEY is not configured");
     }
 
+    const targetLang = normalizeSarvamSttLanguage(languageCode);
+    const audioType = audio.type || "audio/webm";
+    const ext = audioType.includes("mp4")
+      ? "mp4"
+      : audioType.includes("ogg")
+      ? "ogg"
+      : audioType.includes("wav")
+      ? "wav"
+      : "webm";
+
     const form = new FormData();
-    form.append("file", audio, "recording.webm");
+    form.append("file", audio, `recording.${ext}`);
     form.append("model", "saaras:v4");
     form.append("mode", "codemix");
-    if (languageCode) {
-      form.append("language_code", languageCode);
-    }
+    form.append("language_code", targetLang);
 
     const res = await fetch(SARVAM_STT_URL, {
       method: "POST",
@@ -50,7 +101,7 @@ export class SarvamSttProvider implements SttProvider {
 
     return {
       transcript: data.transcript ?? "",
-      languageCode: data.language_code ?? languageCode,
+      languageCode: data.language_code ?? targetLang,
       confidence: data.language_probability ?? 0.9,
       provider: this.name,
     };
@@ -75,6 +126,8 @@ export class SarvamTtsProvider implements TtsProvider {
       throw new Error("key_not_set: SARVAM_API_KEY is not configured");
     }
 
+    const targetLang = normalizeSarvamTtsLanguage(languageCode);
+
     const res = await fetch(SARVAM_TTS_URL, {
       method: "POST",
       headers: {
@@ -83,7 +136,7 @@ export class SarvamTtsProvider implements TtsProvider {
       },
       body: JSON.stringify({
         text: text.slice(0, 2400),
-        language_code: languageCode,
+        language_code: targetLang,
         model: "bulbul:v3",
         speaker: "shubh",
         pace: Math.min(2.0, Math.max(0.5, pace)),

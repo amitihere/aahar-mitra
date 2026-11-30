@@ -221,15 +221,25 @@ export function useSpeech({
         }
 
         try {
+          const ext = (mimeType || "").includes("mp4")
+            ? "mp4"
+            : (mimeType || "").includes("ogg")
+            ? "ogg"
+            : "webm";
           const form = new FormData();
-          form.append("file", blob, "recording.webm");
-          form.append("languageCode", bcp47.replace("-", "_").toLowerCase() === "en_in" ? "en-IN" : bcp47);
+          form.append("file", blob, `recording.${ext}`);
+          form.append("languageCode", bcp47);
 
           const res = await fetch("/api/stt", { method: "POST", body: form });
-          const data = await res.json() as { transcript?: string; confidence?: number; error?: string };
+          const data = (await res.json()) as {
+            transcript?: string;
+            confidence?: number;
+            error?: string;
+            message?: string;
+          };
 
           if (!res.ok || data.error) {
-            throw new Error(data.error || "stt_error");
+            throw new Error(data.message || data.error || "stt_error");
           }
 
           const transcript = (data.transcript ?? "").trim();
@@ -256,8 +266,9 @@ export function useSpeech({
           }
         } catch (err) {
           const msg = err instanceof Error ? err.message : "stt_error";
+          console.warn("[STT] Sarvam STT failed; will use browser speech recognition on next attempt:", msg);
           setMode("idle");
-          setState((s) => ({ ...s, error: msg }));
+          setState((s) => ({ ...s, error: msg, sarvamAvailable: false }));
         }
       };
 

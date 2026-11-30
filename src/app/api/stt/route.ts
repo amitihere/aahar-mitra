@@ -25,8 +25,10 @@ export async function POST(req: NextRequest) {
     const result = await provider.transcribe(audio, languageCode);
     return NextResponse.json(result);
   } catch (err) {
+    const message = err instanceof Error ? err.message : "STT error";
+    console.error("[/api/stt error]", message);
     return NextResponse.json(
-      { error: "stt_error", message: err instanceof Error ? err.message : "STT error" },
+      { error: "stt_error", message },
       { status: 500 }
     );
   }
