@@ -32,9 +32,12 @@ function perPortion(nutrientPer100g: number, portionGrams: number): number {
   return nutrientPer100g * (portionGrams / 100);
 }
 
-/**
- * Map broad allergy terms (e.g. "nuts", "dairy", "gluten") to specific food allergens.
- */
+export function getLocalizedPortion(food: FoodEntry, lang: LangCode, halfPortion = false): string {
+  const base = food.portions?.[lang] || food.portion;
+  if (!halfPortion) return base;
+  return lang === "te" ? `సగం (${base})` : `Half (${base})`;
+}
+
 const ALLERGY_SYNONYMS: Record<string, string[]> = {
   nut: ["peanut", "peanuts", "tree-nuts", "almond", "almonds", "groundnut", "groundnuts", "cashew", "walnut", "nut"],
   nuts: ["peanut", "peanuts", "tree-nuts", "almond", "almonds", "groundnut", "groundnuts", "cashew", "walnut", "nut"],
@@ -96,6 +99,7 @@ function getSafeAlternativeNames(
 interface ConditionResult {
   verdict: Verdict;
   reason: string;
+  halfPortion?: boolean;
 }
 
 function evaluateDiabetes(
@@ -111,33 +115,37 @@ function evaluateDiabetes(
     (typeof fasting === "number" && fasting >= 140);
   const hba1cStr = typeof hba1c === "number" ? String(hba1c) : "high";
 
-  let verdict: Verdict;
-  let reason: string;
-
   if (food.glycemicCategory === "high") {
-    verdict = strictMode ? "avoid" : (dRules.highGlycemic as Verdict);
-    reason = strictMode
-      ? t(lang, "reasonHighGiStrict", { hba1c: hba1cStr })
-      : t(lang, "reasonHighGi");
-  } else if (food.glycemicCategory === "medium") {
-    verdict = strictMode ? "limit" : (dRules.mediumGlycemic as Verdict);
-    if (strictMode) {
-      reason = t(lang, "reasonMedGiStrict", { hba1c: hba1cStr });
-    } else {
-      reason = t(lang, "reasonMedGi");
-    }
-  } else {
-    verdict = dRules.lowGlycemic as Verdict;
-    reason = t(lang, "reasonLowGi");
+    return {
+      verdict: strictMode ? "avoid" : (dRules.highGlycemic as Verdict),
+      reason: strictMode
+        ? t(lang, "reasonHighGiStrict", { hba1c: hba1cStr })
+        : t(lang, "reasonHighGi"),
+    };
+  }
+
+  if (food.glycemicCategory === "medium") {
+    return {
+      verdict: dRules.mediumGlycemic as Verdict, // "limit" even in strict mode, with half portion
+      reason: strictMode
+        ? t(lang, "reasonMedGiStrict", { hba1c: hba1cStr })
+        : t(lang, "reasonMedGi"),
+      halfPortion: strictMode,
+    };
   }
 
   const carbsInPortion = perPortion(food.carbsPer100g, food.portionGrams);
-  if (carbsInPortion > dRules.maxCarbsPerMeal && verdict === "safe") {
-    verdict = "limit";
-    reason = t(lang, "reasonMedGi");
+  if (carbsInPortion > dRules.maxCarbsPerMeal) {
+    return {
+      verdict: "limit",
+      reason: t(lang, "reasonMedGi"),
+    };
   }
 
-  return { verdict, reason };
+  return {
+    verdict: dRules.lowGlycemic as Verdict,
+    reason: t(lang, "reasonLowGi"),
+  };
 }
 
 function evaluateHypertension(
@@ -192,15 +200,12 @@ function evaluateHighCholesterol(
   };
 }
 
-/**
- * Evaluate a food against the user's health profile using editable rules.json.
- */
 export function evaluateFood(
   foodId: string,
   profile: UserProfile | null,
   lang: LangCode | string = "en"
 ): RulesResult {
-  const safeLang = (lang || "en") as LangCode;
+  const safeLang: LangCode = lang === "te" ? "te" : "en";
   const rulesNotice = t(safeLang, "prototypeRulesNotice");
   const food = getFoodById(foodId);
 
@@ -217,7 +222,6 @@ export function evaluateFood(
     };
   }
 
-  // Missing or outdated profile (> 90 days) -> conservative advice
   const ninetyDaysMs = 90 * 24 * 60 * 60 * 1000;
   const isMissingOrStale =
     !profile ||
@@ -230,7 +234,7 @@ export function evaluateFood(
     return {
       verdict: conservativeVerdict,
       reason: t(safeLang, "reasonMissingProfile"),
-      portion: food.portion,
+      portion: getLocalizedPortion(food, safeLang),
       alternatives: food.alternatives
         .map((id) => getFoodById(id))
         .filter((f): f is FoodEntry => Boolean(f))
@@ -253,7 +257,7 @@ export function evaluateFood(
     return {
       verdict: rulesJson.allergyOverride as Verdict,
       reason: t(safeLang, "reasonAllergy", { allergen: matchedAllergens.join(", ") }),
-      portion: "0",
+      portion: t(safeLang, "none"),
       alternatives: safeAlts,
       allergyAlert: true,
       safetyEscalation: false,
@@ -266,6 +270,7 @@ export function evaluateFood(
   const conditions = profile.conditions ?? [];
   let finalVerdict: Verdict = "safe";
   const reasons: string[] = [];
+  let useHalfPortion = false;
 
   for (const condition of conditions) {
     let res: ConditionResult | null = null;
@@ -276,6 +281,7 @@ export function evaluateFood(
     if (res) {
       finalVerdict = worst(finalVerdict, res.verdict);
       reasons.push(res.reason);
+      if (res.halfPortion) useHalfPortion = true;
     }
   }
 
@@ -294,7 +300,7 @@ export function evaluateFood(
   return {
     verdict: finalVerdict,
     reason: reasons.join(" "),
-    portion: food.portion,
+    portion: getLocalizedPortion(food, safeLang, useHalfPortion),
     alternatives: safeAlts,
     allergyAlert: false,
     safetyEscalation: false,
@@ -304,9 +310,6 @@ export function evaluateFood(
   };
 }
 
-/**
- * Compare two foods for the user's profile and return a combined verdict + advice.
- */
 export function compareFoods(
   foodA: FoodEntry,
   foodB: FoodEntry,
@@ -328,13 +331,12 @@ export function compareFoods(
   const betterFood = aBetter ? foodA : foodB;
   const otherFood = aBetter ? foodB : foodA;
   const betterRes = aBetter ? resA : resB;
-  const otherRes = aBetter ? resB : resA;
   const betterName = betterFood.names[lang] || betterFood.names.en;
   const otherName = otherFood.names[lang] || otherFood.names.en;
 
   let summary: string;
   if (betterRes.verdict === "avoid") {
-    const alt = betterRes.alternatives[0] || otherRes.alternatives[0] || "ragi roti";
+    const alt = betterRes.alternatives[0] || resA.alternatives[0] || resB.alternatives[0] || "ragi roti";
     summary = t(lang, "comparisonBothAvoid", { alt });
   } else if (betterRes.verdict === "limit" && resA.verdict === resB.verdict) {
     summary = t(lang, "comparisonBothLimit", { better: betterName });
@@ -344,7 +346,7 @@ export function compareFoods(
 
   return {
     chosenFood: betterFood,
-    title: `${nameA} vs ${nameB}`,
+    title: `${nameA} ${t(lang, "or")} ${nameB}`,
     result: {
       ...betterRes,
       reason: `${summary} ${betterRes.reason}`.trim(),

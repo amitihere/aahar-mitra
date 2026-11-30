@@ -36,7 +36,7 @@ export class LlmReasoningProvider implements ReasoningProvider {
       "Reply in JSON: {\"verdict\":\"safe|limit|avoid\",\"foodName\":\"...\",\"portion\":\"...\",\"reason\":\"...\",\"alternatives\":[\"...\"],\"spokenText\":\"...\"}. " +
       "Keep spokenText to 2-3 short, clear sentences in the requested language (" +
       req.lang +
-      "). Never diagnose or prescribe. Allergies always force avoid.";
+      "). If structured rules-engine numbers/quantities/pairings are provided, you MUST preserve those exact numbers, verdicts, and pairings unchanged. Never diagnose or prescribe. Allergies always force avoid.";
 
     const res = await fetch(`${baseUrl}/chat/completions`, {
       method: "POST",
