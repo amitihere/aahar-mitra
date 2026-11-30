@@ -12,10 +12,10 @@ interface Props {
 type TrendMetricKey = "hba1c" | "fastingSugar" | "ldl" | "bp";
 
 const METRICS: Array<{ key: TrendMetricKey; label: string; unit: string; color: string }> = [
-  { key: "hba1c", label: "HbA1c", unit: "%", color: "#ea580c" },
-  { key: "fastingSugar", label: "Fasting Sugar", unit: "mg/dL", color: "#d97706" },
-  { key: "ldl", label: "LDL", unit: "mg/dL", color: "#0284c7" },
-  { key: "bp", label: "BP (Systolic)", unit: "mmHg", color: "#dc2626" },
+  { key: "hba1c", label: "HbA1c", unit: "%", color: "#145C43" },
+  { key: "fastingSugar", label: "Fasting Sugar", unit: "mg/dL", color: "#21865B" },
+  { key: "ldl", label: "LDL", unit: "mg/dL", color: "#4385B8" },
+  { key: "bp", label: "BP (Systolic)", unit: "mmHg", color: "#D9534F" },
 ];
 
 interface DataPoint {
@@ -75,9 +75,9 @@ export default function HealthTrendsChart({ documents, lang }: Props) {
   const padY = 20;
 
   return (
-    <section className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] space-y-3 shadow-sm">
+    <section className="hm-card p-4 space-y-3">
       <div className="flex items-center gap-2">
-        <TrendingUp className="w-5 h-5 text-[var(--brand)]" />
+        <TrendingUp className="w-5 h-5 text-[var(--brand)]" strokeWidth={2} />
         <h3 className="font-bold text-base text-[var(--text)]">{tHr(lang, "hrTrendsTitle")}</h3>
       </div>
 
@@ -92,7 +92,7 @@ export default function HealthTrendsChart({ documents, lang }: Props) {
               className={`min-h-[40px] px-3 py-1 rounded-full text-xs font-bold border transition ${
                 selectedMetric === m.key
                   ? "bg-[var(--brand)] text-white border-[var(--brand)]"
-                  : "bg-[var(--surface-2)] text-[var(--text)] border-[var(--border)]"
+                  : "bg-[var(--surface-2)] text-[var(--text)] border-[var(--border)] hover:border-[var(--brand-secondary)]"
               }`}
             >
               {m.label} ({count})
@@ -102,7 +102,7 @@ export default function HealthTrendsChart({ documents, lang }: Props) {
       </div>
 
       {points.length < 2 ? (
-        <div className="p-3 rounded-xl bg-[var(--surface-2)] text-xs text-[var(--muted)]">
+        <div className="p-3 hm-card-subtle text-xs text-[var(--muted)]">
           {points.length === 1
             ? `${metricMeta.label}: ${points[0].rawText} (${points[0].dateLabel}). ${tHr(lang, "hrTrendsNeedMore")}`
             : tHr(lang, "hrTrendsNeedMore")}
@@ -166,7 +166,7 @@ export default function HealthTrendsChart({ documents, lang }: Props) {
                       textAnchor="middle"
                       fontSize="9"
                       fill="currentColor"
-                      opacity={0.7}
+                      opacity={0.75}
                     >
                       {c.dateLabel}
                     </text>

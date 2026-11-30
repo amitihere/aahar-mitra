@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Clock, CheckCircle2, AlertTriangle, XOctagon } from "lucide-react";
+import { History, CircleCheck, TriangleAlert, XOctagon } from "lucide-react";
 import type { LangCode } from "@/i18n";
 import { t } from "@/i18n";
 import type { RulesResult } from "@/lib/rulesEngine";
@@ -20,17 +20,19 @@ interface Props {
 }
 
 const VERDICT_ICON = {
-  safe: { Icon: CheckCircle2, color: "text-emerald-600" },
-  limit: { Icon: AlertTriangle, color: "text-amber-600" },
-  avoid: { Icon: XOctagon, color: "text-red-600" },
+  safe: { Icon: CircleCheck, color: "text-[var(--safe)]" },
+  limit: { Icon: TriangleAlert, color: "text-[var(--limit)]" },
+  avoid: { Icon: XOctagon, color: "text-[var(--avoid)]" },
 };
 
 export default function HistoryView({ items, lang, onSelect }: Props) {
   if (!items.length) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 px-6 text-center text-[var(--muted)] gap-2">
-        <Clock className="w-10 h-10 opacity-50" />
-        <p className="text-lg">{t(lang, "noHistory")}</p>
+      <div className="flex flex-col items-center justify-center py-16 px-6 text-center text-[var(--muted)] gap-3">
+        <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
+          <History className="w-6 h-6 text-[var(--brand)]" strokeWidth={2} />
+        </div>
+        <p className="text-lg font-medium text-[var(--text)]">{t(lang, "noHistory")}</p>
       </div>
     );
   }
@@ -46,10 +48,10 @@ export default function HistoryView({ items, lang, onSelect }: Props) {
               key={item.id}
               type="button"
               onClick={() => onSelect(item)}
-              className="w-full min-h-[64px] text-left p-4 bg-[var(--surface)] rounded-2xl shadow-sm border border-[var(--border)] hover:border-[var(--brand)] transition"
+              className="w-full min-h-[64px] text-left p-4 hm-card hover:border-[var(--brand-secondary)] transition"
             >
               <div className="flex items-center gap-3">
-                <Icon className={`w-6 h-6 flex-shrink-0 ${color}`} />
+                <Icon className={`w-6 h-6 flex-shrink-0 ${color}`} strokeWidth={2} />
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-base text-[var(--text)] truncate">
                     {item.question}
@@ -58,7 +60,7 @@ export default function HistoryView({ items, lang, onSelect }: Props) {
                     {item.foodName} · {t(lang, item.result.verdict)}
                   </p>
                 </div>
-                <span className="text-xs text-[var(--muted)]">
+                <span className="text-xs font-medium text-[var(--text-muted)]">
                   {new Date(item.timestamp).toLocaleTimeString([], {
                     hour: "2-digit",
                     minute: "2-digit",

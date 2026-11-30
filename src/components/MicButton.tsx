@@ -18,40 +18,43 @@ export default function MicButton({ listening, speaking, onClick, disabled, labe
         onClick={onClick}
         disabled={disabled}
         aria-label={label}
-        className={`relative flex items-center justify-center w-[124px] h-[124px] rounded-full shadow-xl transition-transform duration-200 focus:outline-none focus:ring-4 focus:ring-orange-400/50
+        className={`relative flex items-center justify-center w-[118px] h-[118px] rounded-full shadow-md transition-colors duration-150 focus:outline-none focus:ring-4 focus:ring-[var(--brand-accent)]/40
           ${
             listening
-              ? "bg-gradient-to-br from-red-500 to-rose-600 scale-105"
-              : "bg-gradient-to-br from-orange-500 to-amber-600 hover:brightness-105 active:scale-95"
+              ? "bg-[var(--avoid)] text-white"
+              : "bg-[var(--brand)] hover:bg-[var(--brand-hover)] active:scale-[0.98] text-white"
           }
-          ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
+          ${disabled ? "opacity-45 cursor-not-allowed" : "cursor-pointer"}
         `}
       >
         {listening && (
-          <>
-            <span className="absolute inset-0 rounded-full bg-red-400/50 animate-ping" />
-            <span
-              className="absolute -inset-3 rounded-full border-2 border-red-400/60 animate-pulse"
-              aria-hidden="true"
-            />
-          </>
+          <span
+            className="absolute -inset-2.5 rounded-full border-2 border-[var(--avoid)]/60 animate-pulse"
+            aria-hidden="true"
+          />
+        )}
+        {!listening && speaking && (
+          <span
+            className="absolute -inset-2.5 rounded-full border-2 border-[var(--brand-accent)]/60 animate-pulse"
+            aria-hidden="true"
+          />
         )}
         {listening ? (
-          <Square className="w-11 h-11 text-white fill-white relative z-10" />
+          <Square className="w-10 h-10 text-white fill-white relative z-10" strokeWidth={2} />
         ) : (
-          <Mic className="w-12 h-12 text-white relative z-10" />
+          <Mic className="w-11 h-11 text-white relative z-10" strokeWidth={2} />
         )}
       </button>
 
       {speaking && (
         <div
-          className="mt-3 flex items-center gap-1.5 h-6"
+          className="mt-3 flex items-center gap-1.5 h-5"
           aria-hidden="true"
         >
-          {[0, 150, 300, 120, 240].map((delay, i) => (
+          {[0, 140, 280, 120, 240].map((delay, i) => (
             <span
               key={i}
-              className="w-1.5 h-5 rounded-full bg-[var(--brand)] wave-bar"
+              className="w-1.5 h-4 rounded-full bg-[var(--brand-secondary)] wave-bar"
               style={{ animationDelay: `${delay}ms` }}
             />
           ))}

@@ -3,12 +3,17 @@ import React, { useMemo, useState } from "react";
 import {
   Check,
   Pencil,
-  AlertTriangle,
+  TriangleAlert,
   Plus,
   Trash2,
   ChevronDown,
   ChevronUp,
-  CheckCircle2,
+  CircleCheck,
+  Activity,
+  HeartPulse,
+  Droplets,
+  Pill,
+  FileText,
 } from "lucide-react";
 import type { UserProfile } from "@/lib/profileStore";
 import {
@@ -113,23 +118,34 @@ export default function ReviewConfirmView({
   };
 
   const flagStyle = (flag?: LabFlag) => {
-    if (flag === "critical" || flag === "high") return "bg-red-600 text-white";
-    if (flag === "low") return "bg-amber-600 text-white";
-    return "bg-emerald-700 text-white";
+    if (flag === "critical" || flag === "high") return "bg-[var(--avoid)] text-white";
+    if (flag === "low") return "bg-[var(--limit)] text-white";
+    return "bg-[var(--safe)] text-white";
+  };
+
+  const getMetricIcon = (key: string) => {
+    if (key === "bp") return HeartPulse;
+    if (key === "ldl" || key === "hdl" || key === "totalCholesterol" || key === "triglycerides" || key === "vldl") {
+      return Droplets;
+    }
+    if (key === "hba1c" || key === "fastingSugar" || key === "ppSugar" || key === "randomSugar") {
+      return Activity;
+    }
+    return FileText;
   };
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-2xl bg-[var(--brand-soft)] border border-[var(--brand)]/35 space-y-1">
+      <div className="p-4 rounded-2xl bg-[var(--brand-soft)] border border-[var(--border)] space-y-1">
         <h3 className="font-bold text-lg text-[var(--text)]">{tHr(lang, "hrReviewTitle")}</h3>
         <p className="text-sm text-[var(--muted)]">{tHr(lang, "hrReviewSubtitle")}</p>
       </div>
 
       {initialExtraction.warnings.length > 0 && (
-        <div className="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/40 space-y-1">
+        <div className="p-3 rounded-2xl bg-[var(--limit)]/10 border border-[var(--limit)]/40 space-y-1">
           {initialExtraction.warnings.map((w, i) => (
             <p key={i} className="text-xs font-semibold text-[var(--text)] flex items-start gap-2">
-              <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+              <TriangleAlert className="w-4 h-4 text-[var(--limit)] flex-shrink-0 mt-0.5" strokeWidth={2} />
               <span>{w}</span>
             </p>
           ))}
@@ -137,7 +153,7 @@ export default function ReviewConfirmView({
       )}
 
       {/* Metadata */}
-      <div className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] space-y-3">
+      <div className="hm-card p-4 space-y-3">
         <div>
           <label className="block text-xs font-bold text-[var(--muted)] mb-1">
             {tHr(lang, "hrDocTitleLabel")}
@@ -146,10 +162,10 @@ export default function ReviewConfirmView({
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full min-h-[48px] px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-base font-semibold text-[var(--text)]"
+            className="w-full hm-input px-3 py-2 text-base font-semibold"
           />
         </div>
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label className="block text-xs font-bold text-[var(--muted)] mb-1">
               {tHr(lang, "hrDocDateLabel")}
@@ -158,7 +174,7 @@ export default function ReviewConfirmView({
               type="date"
               value={documentDate}
               onChange={(e) => setDocumentDate(e.target.value)}
-              className="w-full min-h-[48px] px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-sm font-semibold text-[var(--text)]"
+              className="w-full hm-input px-3 py-2 text-sm font-semibold"
             />
           </div>
           <div>
@@ -168,7 +184,7 @@ export default function ReviewConfirmView({
             <select
               value={documentType}
               onChange={(e) => setDocumentType(e.target.value as DocumentType)}
-              className="w-full min-h-[48px] px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-sm font-semibold text-[var(--text)]"
+              className="w-full hm-input px-3 py-2 text-sm font-semibold"
             >
               <option value="blood_test">{tHr(lang, "hrTypeBloodTest")}</option>
               <option value="prescription">{tHr(lang, "hrTypePrescription")}</option>
@@ -187,15 +203,15 @@ export default function ReviewConfirmView({
           <button
             type="button"
             onClick={addEmptyLab}
-            className="min-h-[40px] inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs font-bold text-[var(--brand)]"
+            className="min-h-[40px] inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[var(--brand-soft)] border border-[var(--border)] text-xs font-bold text-[var(--brand)]"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-3.5 h-3.5" strokeWidth={2} />
             <span>{tHr(lang, "hrAddRow")}</span>
           </button>
         </div>
 
         {labs.length === 0 && (
-          <p className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-sm text-[var(--muted)]">
+          <p className="p-3 hm-card text-sm text-[var(--muted)]">
             {tHr(lang, "hrNoLabsYet")}
           </p>
         )}
@@ -204,15 +220,16 @@ export default function ReviewConfirmView({
           const needsAttention = lab.plausible === false || lab.confidence === "low";
           const isEditing = editingRow === idx;
           const isSnippetOpen = Boolean(expandedSnippet[idx]);
+          const MetricIcon = getMetricIcon(lab.key);
 
           return (
             <div
               key={`${lab.key}-${idx}`}
-              className={`p-4 rounded-2xl bg-[var(--surface)] border-2 space-y-2.5 ${
+              className={`p-4 rounded-2xl bg-[var(--surface)] border-2 space-y-2.5 shadow-[var(--shadow)] ${
                 needsAttention && !lab.confirmed
-                  ? "border-amber-500 bg-amber-500/5"
+                  ? "border-[var(--limit)]"
                   : lab.confirmed
-                  ? "border-emerald-500/50"
+                  ? "border-[var(--safe)]/60"
                   : "border-[var(--border)]"
               }`}
             >
@@ -223,13 +240,13 @@ export default function ReviewConfirmView({
                       type="text"
                       value={lab.rawName}
                       onChange={(e) => updateLab(idx, { rawName: e.target.value })}
-                      className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-sm font-semibold text-[var(--text)]"
+                      className="hm-input min-h-[44px] px-3 py-1.5 text-sm font-semibold"
                       aria-label="Test name"
                     />
                     <select
                       value={lab.key}
                       onChange={(e) => updateLab(idx, { key: e.target.value })}
-                      className="min-h-[44px] px-2 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-sm text-[var(--text)]"
+                      className="hm-input min-h-[44px] px-2 py-1.5 text-sm"
                       aria-label="Canonical key"
                     >
                       <option value="hba1c">HbA1c</option>
@@ -255,20 +272,20 @@ export default function ReviewConfirmView({
                         const parsed = /^\d+(\.\d+)?$/.test(raw) ? parseFloat(raw) : raw;
                         updateLab(idx, { value: parsed, plausible: true });
                       }}
-                      className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-base font-bold text-[var(--text)]"
+                      className="hm-input min-h-[44px] px-3 py-1.5 text-base font-bold"
                       aria-label="Value"
                     />
                     <input
                       type="text"
                       value={lab.unit}
                       onChange={(e) => updateLab(idx, { unit: e.target.value })}
-                      className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-sm text-[var(--text)]"
+                      className="hm-input min-h-[44px] px-3 py-1.5 text-sm"
                       aria-label="Unit"
                     />
                     <select
                       value={lab.flag || "normal"}
                       onChange={(e) => updateLab(idx, { flag: e.target.value as LabFlag })}
-                      className="min-h-[44px] px-2 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-sm text-[var(--text)]"
+                      className="hm-input min-h-[44px] px-2 py-1.5 text-sm"
                       aria-label="Flag"
                     >
                       <option value="normal">Normal</option>
@@ -282,7 +299,7 @@ export default function ReviewConfirmView({
                     value={lab.referenceRange || ""}
                     placeholder="Reference range"
                     onChange={(e) => updateLab(idx, { referenceRange: e.target.value })}
-                    className="w-full min-h-[44px] px-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-sm text-[var(--text)]"
+                    className="w-full hm-input min-h-[44px] px-3 py-1.5 text-sm"
                   />
                   <div className="flex justify-between">
                     <button
@@ -291,9 +308,9 @@ export default function ReviewConfirmView({
                         setLabs((prev) => prev.filter((_, i) => i !== idx));
                         setEditingRow(null);
                       }}
-                      className="min-h-[44px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-red-600 text-xs font-bold"
+                      className="min-h-[44px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-[var(--avoid)] text-xs font-bold"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 className="w-4 h-4" strokeWidth={2} />
                       <span>Remove</span>
                     </button>
                     <button
@@ -302,9 +319,9 @@ export default function ReviewConfirmView({
                         updateLab(idx, { confirmed: true, confidence: "high", plausible: true });
                         setEditingRow(null);
                       }}
-                      className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-emerald-700 text-white text-sm font-bold"
+                      className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white text-sm font-bold transition"
                     >
-                      <Check className="w-4 h-4" />
+                      <Check className="w-4 h-4" strokeWidth={2} />
                       <span>{tHr(lang, "hrLooksRight")}</span>
                     </button>
                   </div>
@@ -313,7 +330,10 @@ export default function ReviewConfirmView({
                 <>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="font-bold text-base text-[var(--text)]">{lab.rawName}</p>
+                      <p className="font-bold text-base text-[var(--text)] flex items-center gap-1.5">
+                        <MetricIcon className="w-4 h-4 text-[var(--brand-secondary)] flex-shrink-0" strokeWidth={2} />
+                        <span>{lab.rawName}</span>
+                      </p>
                       <p className="text-2xl font-extrabold text-[var(--text)] mt-0.5">
                         {lab.value}{" "}
                         <span className="text-sm font-semibold text-[var(--muted)]">
@@ -334,7 +354,7 @@ export default function ReviewConfirmView({
                       >
                         {lab.flag || "normal"}
                       </span>
-                      <span className="text-[11px] font-semibold text-[var(--muted)]">
+                      <span className="text-xs font-semibold text-[var(--muted)]">
                         {lab.confidence === "high"
                           ? tHr(lang, "hrConfidenceHigh")
                           : lab.confidence === "medium"
@@ -345,8 +365,8 @@ export default function ReviewConfirmView({
                   </div>
 
                   {lab.plausible === false && (
-                    <p className="text-xs font-bold text-red-600 flex items-center gap-1">
-                      <AlertTriangle className="w-3.5 h-3.5" />
+                    <p className="text-xs font-bold text-[var(--avoid)] flex items-center gap-1">
+                      <TriangleAlert className="w-3.5 h-3.5" strokeWidth={2} />
                       <span>{tHr(lang, "hrImplausibleWarn")}</span>
                     </p>
                   )}
@@ -361,9 +381,9 @@ export default function ReviewConfirmView({
                       className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--muted)] hover:text-[var(--text)]"
                     >
                       {isSnippetOpen ? (
-                        <ChevronUp className="w-3.5 h-3.5" />
+                        <ChevronUp className="w-3.5 h-3.5" strokeWidth={2} />
                       ) : (
-                        <ChevronDown className="w-3.5 h-3.5" />
+                        <ChevronDown className="w-3.5 h-3.5" strokeWidth={2} />
                       )}
                       <span>{tHr(lang, "hrSourceSnippet")}</span>
                     </button>
@@ -381,11 +401,11 @@ export default function ReviewConfirmView({
                       onClick={() => updateLab(idx, { confirmed: true })}
                       className={`flex-1 min-h-[52px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl font-bold text-sm border transition ${
                         lab.confirmed
-                          ? "bg-emerald-700 text-white border-emerald-700"
-                          : "bg-emerald-500/15 border-emerald-600/40 text-[var(--text)]"
+                          ? "bg-[var(--safe)] text-white border-[var(--safe)]"
+                          : "bg-[var(--brand-soft)] border-[var(--border)] text-[var(--brand)] hover:border-[var(--brand-secondary)]"
                       }`}
                     >
-                      <CheckCircle2 className="w-4 h-4" />
+                      <CircleCheck className="w-4 h-4" strokeWidth={2} />
                       <span>
                         {lab.confirmed ? tHr(lang, "hrConfirmedTag") : tHr(lang, "hrLooksRight")}
                       </span>
@@ -395,7 +415,7 @@ export default function ReviewConfirmView({
                       onClick={() => setEditingRow(idx)}
                       className="min-h-[52px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] font-bold text-sm"
                     >
-                      <Pencil className="w-4 h-4" />
+                      <Pencil className="w-4 h-4" strokeWidth={2} />
                       <span>{tHr(lang, "hrFixValue")}</span>
                     </button>
                   </div>
@@ -408,28 +428,31 @@ export default function ReviewConfirmView({
 
       {/* Medications */}
       {medications.length > 0 && (
-        <div className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] space-y-2">
-          <h4 className="font-bold text-sm text-[var(--text)]">{tHr(lang, "hrMedsSection")}</h4>
+        <div className="hm-card p-4 space-y-2">
+          <h4 className="font-bold text-sm text-[var(--text)] flex items-center gap-1.5">
+            <Pill className="w-4 h-4 text-[var(--brand)]" strokeWidth={2} />
+            <span>{tHr(lang, "hrMedsSection")}</span>
+          </h4>
           {medications.map((m, idx) => (
             <div
               key={`${m.name}-${idx}`}
-              className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--surface-2)]"
+              className="flex items-center justify-between gap-2 p-2.5 hm-card-subtle"
             >
               <div className="min-w-0">
                 <p className="font-semibold text-sm text-[var(--text)]">
                   {m.name} {m.dose || ""} {m.frequency || ""} {m.duration ? `(${m.duration})` : ""}
                 </p>
-                <span className="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-[var(--brand-soft)] text-[11px] font-bold text-[var(--brand)]">
+                <span className="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-[var(--brand-soft)] text-xs font-bold text-[var(--brand)]">
                   {tHr(lang, "hrFromDocumentTag")}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setMedications((prev) => prev.filter((_, i) => i !== idx))}
-                className="min-w-[40px] min-h-[40px] flex items-center justify-center text-red-600"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center text-[var(--avoid)]"
                 aria-label="Remove medication"
               >
-                <Trash2 className="w-4 h-4" />
+                <Trash2 className="w-4 h-4" strokeWidth={2} />
               </button>
             </div>
           ))}
@@ -438,7 +461,7 @@ export default function ReviewConfirmView({
 
       {/* Diagnoses & Dietary instructions & Allergies */}
       {(diagnoses.length > 0 || dietaryInstructions.length > 0 || allergies.length > 0) && (
-        <div className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] space-y-3">
+        <div className="hm-card p-4 space-y-3">
           {diagnoses.length > 0 && (
             <div className="space-y-1.5">
               <h4 className="font-bold text-xs uppercase tracking-wide text-[var(--muted)]">
@@ -469,7 +492,7 @@ export default function ReviewConfirmView({
                 {dietaryInstructions.map((di, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-sm font-semibold text-[var(--text)]"
+                    className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--limit)]/10 border border-[var(--limit)]/40 text-sm font-semibold text-[var(--text)]"
                   >
                     <span>{di.text}</span>
                     <button
@@ -478,7 +501,7 @@ export default function ReviewConfirmView({
                         setDietaryInstructions((prev) => prev.filter((_, i) => i !== idx))
                       }
                       aria-label="Remove instruction"
-                      className="p-1 text-red-600"
+                      className="p-1 text-[var(--avoid)]"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -499,7 +522,7 @@ export default function ReviewConfirmView({
                     key={idx}
                     type="button"
                     onClick={() => setAllergies((prev) => prev.filter((_, i) => i !== idx))}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-500/15 border border-red-500/40 text-xs font-bold text-red-700 dark:text-red-300"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--avoid)]/10 border border-[var(--avoid)]/40 text-xs font-bold text-[var(--avoid)]"
                   >
                     <span>{a.name}</span>
                     <Trash2 className="w-3 h-3" />
@@ -513,7 +536,7 @@ export default function ReviewConfirmView({
 
       {/* Profile Conflicts */}
       {conflicts.length > 0 && (
-        <div className="p-4 rounded-2xl bg-amber-500/10 border-2 border-amber-500/40 space-y-2.5">
+        <div className="p-4 rounded-2xl bg-[var(--limit)]/10 border-2 border-[var(--limit)]/45 space-y-2.5">
           <h4 className="font-bold text-sm text-[var(--text)]">{tHr(lang, "hrConflictsTitle")}</h4>
           {conflicts.map((c) => {
             const choice = resolutions[c.field] ?? "report";
@@ -524,7 +547,7 @@ export default function ReviewConfirmView({
                   <button
                     type="button"
                     onClick={() => setResolutions((r) => ({ ...r, [c.field]: "report" }))}
-                    className={`min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold border ${
+                    className={`min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
                       choice === "report"
                         ? "bg-[var(--brand)] text-white border-[var(--brand)]"
                         : "bg-[var(--surface)] text-[var(--text)] border-[var(--border)]"
@@ -535,7 +558,7 @@ export default function ReviewConfirmView({
                   <button
                     type="button"
                     onClick={() => setResolutions((r) => ({ ...r, [c.field]: "existing" }))}
-                    className={`min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold border ${
+                    className={`min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
                       choice === "existing"
                         ? "bg-[var(--brand)] text-white border-[var(--brand)]"
                         : "bg-[var(--surface)] text-[var(--text)] border-[var(--border)]"
@@ -562,7 +585,7 @@ export default function ReviewConfirmView({
               resolutions,
             })
           }
-          className="w-full min-h-[56px] px-4 py-3 rounded-2xl bg-emerald-700 text-white font-bold text-base shadow-sm hover:opacity-95"
+          className="w-full hm-btn-primary px-4 py-3 text-base"
         >
           {confirmButtonLabel || tHr(lang, "hrConfirmAndSave")}
         </button>
@@ -570,7 +593,7 @@ export default function ReviewConfirmView({
           <button
             type="button"
             onClick={onCancel}
-            className="w-full min-h-[52px] px-4 py-2.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] font-semibold text-base"
+            className="w-full hm-btn-secondary px-4 py-2.5 text-base"
           >
             {tHr(lang, "hrConsentCancel")}
           </button>

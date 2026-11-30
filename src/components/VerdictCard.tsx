@@ -1,8 +1,8 @@
 "use client";
 import React from "react";
 import {
-  CheckCircle2,
-  AlertTriangle,
+  CircleCheck,
+  TriangleAlert,
   XOctagon,
   Utensils,
   Volume2,
@@ -33,21 +33,18 @@ interface Props {
 
 const VERDICT_CONFIG = {
   safe: {
-    border: "border-emerald-500/50",
-    bg: "bg-emerald-500/10",
-    badge: "bg-emerald-700 text-white",
-    Icon: CheckCircle2,
+    border: "border-[var(--safe)]/50",
+    badge: "bg-[var(--safe)] text-white",
+    Icon: CircleCheck,
   },
   limit: {
-    border: "border-amber-500/60",
-    bg: "bg-amber-500/10",
-    badge: "bg-amber-700 text-white",
-    Icon: AlertTriangle,
+    border: "border-[var(--limit)]/60",
+    badge: "bg-[var(--limit)] text-white",
+    Icon: TriangleAlert,
   },
   avoid: {
-    border: "border-red-500/60",
-    bg: "bg-red-500/10",
-    badge: "bg-red-700 text-white",
+    border: "border-[var(--avoid)]/60",
+    badge: "bg-[var(--avoid)] text-white",
     Icon: XOctagon,
   },
 };
@@ -72,18 +69,19 @@ export default function VerdictCard({
 
   return (
     <div
-      className={`rounded-2xl border-2 ${cfg.border} ${cfg.bg} p-4 shadow-sm space-y-3 bg-[var(--surface)]`}
+      className={`rounded-2xl border-2 ${cfg.border} bg-[var(--surface)] p-4 sm:p-5 shadow-[var(--shadow)] space-y-3`}
     >
       {result.allergyAlert && (
-        <div className="flex items-center gap-2 p-3 bg-red-600/15 border border-red-600 rounded-xl text-red-700 dark:text-red-300 font-bold text-base">
-          <ShieldAlert className="w-5 h-5 flex-shrink-0" />
+        <div className="flex items-center gap-2.5 p-3 bg-[var(--avoid)]/10 border border-[var(--avoid)]/40 rounded-xl text-[var(--avoid)] font-bold text-base">
+          <ShieldAlert className="w-5 h-5 flex-shrink-0" strokeWidth={2} />
           <span>{t(lang, "allergyAlert")}</span>
         </div>
       )}
 
       {result.profileWarning && (
-        <div className="p-2.5 bg-amber-500/15 border border-amber-500/40 rounded-xl text-xs font-medium text-[var(--text)]">
-          {t(lang, "profileStaleNotice")}
+        <div className="flex items-center gap-2 p-2.5 bg-[var(--limit)]/10 border border-[var(--limit)]/40 rounded-xl text-xs font-semibold text-[var(--text)]">
+          <TriangleAlert className="w-4 h-4 text-[var(--limit)] flex-shrink-0" strokeWidth={2} />
+          <span>{t(lang, "profileStaleNotice")}</span>
         </div>
       )}
 
@@ -91,7 +89,7 @@ export default function VerdictCard({
         <span
           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full ${cfg.badge} font-bold text-base`}
         >
-          <BadgeIcon className="w-4 h-4" />
+          <BadgeIcon className="w-4 h-4" strokeWidth={2.2} />
           {t(lang, result.verdict)}
         </span>
         {foodName && (
@@ -102,8 +100,8 @@ export default function VerdictCard({
       </div>
 
       {result.portion && (
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-base font-semibold text-[var(--text)]">
-          <Utensils className="w-4 h-4 text-[var(--brand)] flex-shrink-0" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-base font-semibold text-[var(--text)]">
+          <Utensils className="w-4 h-4 text-[var(--brand)] flex-shrink-0" strokeWidth={2} />
           <span>
             {t(lang, "portion")}: {result.portion}
           </span>
@@ -116,9 +114,9 @@ export default function VerdictCard({
           <button
             type="button"
             onClick={() => onOpenDocument?.(result.sourceDocId!)}
-            className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-600/40 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:brightness-95 transition"
+            className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--brand-soft)] border border-[var(--border)] text-xs font-bold text-[var(--brand)] hover:border-[var(--brand-secondary)] transition"
           >
-            <FileCheck2 className="w-3.5 h-3.5" />
+            <FileCheck2 className="w-3.5 h-3.5" strokeWidth={2} />
             <span>
               {result.provenance?.measuredAt
                 ? t(lang, "hrBasedOnReportDate", { date: result.provenance.measuredAt })
@@ -132,9 +130,9 @@ export default function VerdictCard({
           <button
             type="button"
             onClick={() => onOpenRecords?.()}
-            className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--muted)] hover:border-[var(--brand)]"
+            className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--muted)] hover:border-[var(--brand)]"
           >
-            <FileCheck2 className="w-3.5 h-3.5" />
+            <FileCheck2 className="w-3.5 h-3.5 text-[var(--info)]" strokeWidth={2} />
             <span>{t(lang, "hrNoReportChip")}</span>
           </button>
         </div>
@@ -143,7 +141,7 @@ export default function VerdictCard({
       <p className="text-[19px] leading-relaxed text-[var(--text)]">{result.reason}</p>
 
       {showRomanized && romanizedText && (
-        <p className="text-sm italic text-[var(--muted)] border-t border-[var(--border)] pt-2">
+        <p className="text-sm italic text-[var(--muted)] border-t border-[var(--border-subtle)] pt-2">
           {romanizedText}
         </p>
       )}
@@ -159,7 +157,7 @@ export default function VerdictCard({
                 key={alt}
                 type="button"
                 onClick={() => onSelectAlternative?.(alt)}
-                className="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-sm font-semibold text-[var(--brand)] hover:brightness-95 transition"
+                className="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[var(--brand-soft)] border border-[var(--border)] text-sm font-semibold text-[var(--brand)] hover:border-[var(--brand-secondary)] transition"
               >
                 {alt}
               </button>
@@ -175,7 +173,7 @@ export default function VerdictCard({
               <button
                 type="button"
                 onClick={onAskQuantity}
-                className="min-h-[42px] px-3.5 py-1.5 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-xs font-bold text-[var(--text)] hover:border-[var(--brand)]"
+                className="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-xs font-bold text-[var(--text)] hover:border-[var(--brand)] transition"
               >
                 {t(lang, "chipHowMany")}
               </button>
@@ -184,7 +182,7 @@ export default function VerdictCard({
               <button
                 type="button"
                 onClick={onAskPairing}
-                className="min-h-[42px] px-3.5 py-1.5 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-xs font-bold text-[var(--text)] hover:border-[var(--brand)]"
+                className="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-xs font-bold text-[var(--text)] hover:border-[var(--brand)] transition"
               >
                 {t(lang, "chipWithWhat")}
               </button>
@@ -198,9 +196,9 @@ export default function VerdictCard({
             disabled={speaking}
             title={t(lang, "replay")}
             aria-label={t(lang, "replay")}
-            className="min-h-[48px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--brand)] text-white font-semibold text-sm hover:opacity-90 disabled:opacity-50"
+            className="min-h-[48px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-semibold text-sm disabled:opacity-45 transition"
           >
-            <Volume2 className="w-4 h-4" />
+            <Volume2 className="w-4 h-4" strokeWidth={2} />
             <span>{t(lang, "replay")}</span>
           </button>
           <button
@@ -209,15 +207,17 @@ export default function VerdictCard({
             disabled={speaking}
             title={t(lang, "slower")}
             aria-label={t(lang, "slower")}
-            className="min-h-[48px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] font-semibold text-sm hover:opacity-90 disabled:opacity-50"
+            className="min-h-[48px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] font-semibold text-sm hover:border-[var(--brand)] disabled:opacity-45 transition"
           >
-            <Gauge className="w-4 h-4" />
+            <Gauge className="w-4 h-4" strokeWidth={2} />
             <span>{t(lang, "slower")}</span>
           </button>
         </div>
       </div>
 
-      <p className="text-[11px] text-[var(--muted)]">{result.rulesNotice || t(lang, "prototypeRulesNotice")}</p>
+      <p className="text-xs text-[var(--text-muted)]">
+        {result.rulesNotice || t(lang, "prototypeRulesNotice")}
+      </p>
     </div>
   );
 }
