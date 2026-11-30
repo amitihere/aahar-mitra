@@ -1,6 +1,6 @@
-# Aahaar Mitra (आहार मित्र / ఆహార మిత్ర)
+# Aahaar Mitra (ఆహార మిత్ర)
 
-A voice-first, mobile-first PWA diet companion for adults in India (ages 40–75) managing **Type 2 Diabetes**, **Hypertension**, **High Cholesterol**, and **Food Allergies**. Works completely **keyless** out of the box using browser Web Speech + a deterministic local Indian food rules engine across 7 Indian languages (**Telugu, Hindi, Tamil, Kannada, Bengali, Marathi, English**).
+A voice-first, mobile-first PWA diet companion for adults in India (ages 40–75) managing **Type 2 Diabetes**, **Hypertension**, **High Cholesterol**, and **Food Allergies**. Works completely **keyless** out of the box using browser Web Speech + a deterministic local Indian food & meal-planning engine in **English** and **Telugu** (including romanized Telugu / Tanglish).
 
 ---
 
@@ -10,67 +10,35 @@ A voice-first, mobile-first PWA diet companion for adults in India (ages 40–75
 docker compose up --build
 ```
 
-Then open **http://localhost:3000** (Google Chrome on desktop or Android is recommended for full Web Speech API `SpeechRecognition` and `speechSynthesis` support across Indian locales).
+Open **http://localhost:3000** in **Google Chrome** (recommended for Web Speech API `SpeechRecognition` and `speechSynthesis`).
 
-To run locally without Docker:
+Local Node.js dev & tests:
 
 ```bash
-npm install
+npm install --legacy-peer-deps
+npm test
 npm run dev
 ```
 
-Run the unit test suite:
+---
 
-```bash
-npm test
-```
+## Key Features
+
+- **Language Model (`Auto | తెలుగు | English`):** Detects English (`en`), Telugu script (`te`), and Tanglish (`te-rom`) per message (`src/lib/languageDetector.ts`). Replies and speaks in the detected language, with a toggleable romanized English-letter line under Telugu replies.
+- **Conversation Memory & Follow-ups:** Tracks the last 5 turns (`lastFoods`, `lastMeal`, `lastOptions`) so elliptical follow-ups like *"how many?"*, *"with which curry?"*, *"next option"*, *"veg only"*, *"no rice"*, *"lighter"*, and *"I'll have this"* work naturally.
+- **Deterministic Meal Planner:** Builds 3 ranked complete plate options (`staple` + `protein` + `curry` + `side`) across 87 Indian/Andhra/Telangana foods (`src/data/foods.json`), filtered by allergies, doctor notes, medication interactions, Today's carb/sodium budget, and recently avoided foods.
+- **Quantity & Curry Pairing Engine:** Editable per-food, per-meal, per-tier quantities and pairings in `src/data/rules.json`, labelled *"Prototype defaults, to be reviewed by a dietitian"*.
+- **Today Diary & Budget Bars:** Logs meals via voice or one tap (*"I'll have this"*), tracks carbs & sodium vs daily budget, and lets families copy a daily summary.
 
 ---
 
 ## Keyless Default Path vs Optional Upgrades
 
-Aahaar Mitra starts and serves the main mic screen on port `3000` with **no `.env` file and no API keys**. Every optional integration sits behind a clean TypeScript interface (`SttProvider`, `TtsProvider`, `ReasoningProvider`, `ProfileExtractor` in `src/lib/providers/types.ts`). When a key is absent, the UI and `/api/status` explicitly report **"Key not set"** and fall back cleanly.
+Aahaar Mitra starts on port `3000` with **no `.env` file and no API keys**. Optional integrations sit behind swappable interfaces (`SttProvider`, `TtsProvider`, `ReasoningProvider`, `ProfileExtractor` in `src/lib/providers/types.ts`):
 
 | Capability | Keyless Default | Optional Env Var | Upgraded Provider |
 | --- | --- | --- | --- |
-| Speech-to-Text (STT) | Browser `SpeechRecognition` (`te-IN`, `hi-IN`, `en-IN`, etc.) | `SARVAM_API_KEY` | Sarvam AI `saaras:v4` (`codemix` mode) via `/api/stt` |
-| Text-to-Speech (TTS) | Browser `speechSynthesis` (with `0.7x` slower mode & text notice if no voice installed) | `SARVAM_API_KEY` | Sarvam AI Bulbul `bulbul:v3` via `/api/tts` |
-| Reasoning & Unknown Foods | Deterministic rules engine over 56 Indian foods + editable `rules.json` | `LLM_API_KEY` | OpenAI-compatible LLM reasoning via `/api/reason` |
-| Prescription / Lab Extraction | Local regex text/voice parser + manual form | `LLM_API_KEY` | Multimodal LLM extraction via `/api/extract-profile` |
-
-Copy `.env.example` to `.env` only if you want to enable optional keys.
-
----
-
-## Architecture
-
-```text
-  [Mic / Text / Demo Mode]
-            │
-            ▼
-  Speech Service (useSpeech: echoCancellation + noiseSuppression, 8s silence prompt)
-            │
-            ▼
-  Language & Intent Service (intentService.ts: safety, non-diet, comparison, follow-up, code-switching)
-            │
-            ▼
-  Food Matcher (matcher.ts: Unicode normalization + Fuse.js + Levenshtein across 7 scripts & romanized)
-            │
-            ├── Uncertain match? ──▶ 2-button ConfirmFood ("Did you say X or Y?")
-            │
-            ▼
-  Rules Engine (rulesEngine.ts + src/data/rules.json + src/data/foods.json)
-            │   + Encrypted Client Profile (profileStore.ts: WebCrypto AES-GCM in IndexedDB)
-            ▼
-  Verdict Card (Green/Amber/Red) + Spoken Output (useTTS: 2-3 short sentences, Replay & 0.7x Slower)
-```
-
----
-
-## Safety & Prototype Limitations
-
-- **Dietary guidance only, never medical diagnosis.** Symptoms (chest pain, dizziness, blurred vision, extreme blood sugar) and non-diet medicine questions immediately escalate with *"Please contact your doctor"* and stop.
-- **Allergies always override everything.** Nut, dairy, wheat/gluten, egg, and fish allergies force `Avoid` and filter unsafe alternatives.
-- **Rules are conservative prototype defaults** stored in `src/data/rules.json` and labelled *"Prototype rules, to be reviewed by a dietitian"*.
-- **Privacy:** Health profiles are stored **only on the user's device**, encrypted with WebCrypto AES-GCM in IndexedDB after explicit consent, with a one-tap **Delete My Data** button.
-- **Browser speech limitation:** Web Speech API (`SpeechRecognition`) works best in Chrome/Edge; Firefox/Safari users or devices without mic permission can use the visible fallback text input or **Demo Mode**.
+| Speech-to-Text (STT) | Browser `SpeechRecognition` (`te-IN` / `en-IN`) | `SARVAM_API_KEY` | Sarvam AI `saaras:v4` (`codemix`) via `/api/stt` |
+| Text-to-Speech (TTS) | Browser `speechSynthesis` (`te-IN` / `en-IN` + `0.7x` slower) | `SARVAM_API_KEY` | Sarvam AI Bulbul `bulbul:v3` via `/api/tts` |
+| Reasoning | Deterministic rules & meal-planner engine | `LLM_API_KEY` | OpenAI-compatible LLM via `/api/reason` (preserves rules numbers) |
+| Prescription / Lab Extraction | Local regex parser + manual form | `LLM_API_KEY` | Multimodal LLM extraction via `/api/extract-profile` |
