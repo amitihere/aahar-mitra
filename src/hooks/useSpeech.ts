@@ -177,7 +177,7 @@ export function useSpeech({
       if (final) {
         gotResultRef.current = true;
         const cleaned = final.trim();
-        if (cleaned.length < 2 || conf < 0.45) {
+        if (cleaned.length < 2 || conf < 0.5) {
           callbacksRef.current.onLowConfidence();
           return;
         }

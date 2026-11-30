@@ -1,5 +1,14 @@
 "use client";
 import React from "react";
+import {
+  CheckCircle2,
+  AlertTriangle,
+  XOctagon,
+  Utensils,
+  Volume2,
+  Gauge,
+  ShieldAlert,
+} from "lucide-react";
 import type { RulesResult } from "@/lib/rulesEngine";
 import type { LangCode } from "@/i18n";
 import { t } from "@/i18n";
@@ -8,94 +17,171 @@ interface Props {
   result: RulesResult;
   foodName: string;
   lang: LangCode;
+  romanizedText?: string;
+  showRomanized?: boolean;
   onReplay: () => void;
   onSlower: () => void;
+  onSelectAlternative?: (altName: string) => void;
+  onAskQuantity?: () => void;
+  onAskPairing?: () => void;
   speaking: boolean;
 }
 
-const VERDICT_STYLES = {
-  safe: { bg: "bg-green-50", border: "border-green-500", badge: "bg-green-600", text: "text-green-900" },
-  limit: { bg: "bg-amber-50", border: "border-amber-500", badge: "bg-amber-600", text: "text-amber-900" },
-  avoid: { bg: "bg-red-50", border: "border-red-500", badge: "bg-red-600", text: "text-red-900" },
+const VERDICT_CONFIG = {
+  safe: {
+    border: "border-emerald-500/50",
+    bg: "bg-emerald-500/10",
+    badge: "bg-emerald-700 text-white",
+    Icon: CheckCircle2,
+  },
+  limit: {
+    border: "border-amber-500/60",
+    bg: "bg-amber-500/10",
+    badge: "bg-amber-700 text-white",
+    Icon: AlertTriangle,
+  },
+  avoid: {
+    border: "border-red-500/60",
+    bg: "bg-red-500/10",
+    badge: "bg-red-700 text-white",
+    Icon: XOctagon,
+  },
 };
 
 export default function VerdictCard({
   result,
   foodName,
   lang,
+  romanizedText,
+  showRomanized,
   onReplay,
   onSlower,
+  onSelectAlternative,
+  onAskQuantity,
+  onAskPairing,
   speaking,
 }: Props) {
-  const styles = VERDICT_STYLES[result.verdict];
+  const cfg = VERDICT_CONFIG[result.verdict];
+  const BadgeIcon = cfg.Icon;
+
   return (
-    <div className={`mx-4 mt-4 rounded-2xl border-2 ${styles.border} ${styles.bg} p-5 shadow-lg`}>
+    <div
+      className={`rounded-2xl border-2 ${cfg.border} ${cfg.bg} p-4 shadow-sm space-y-3 bg-[var(--surface)]`}
+    >
       {result.allergyAlert && (
-        <div className="mb-3 p-3 bg-red-100 border-2 border-red-600 rounded-xl text-red-900 font-bold text-base">
-          {t(lang, "allergyAlert")}
+        <div className="flex items-center gap-2 p-3 bg-red-600/15 border border-red-600 rounded-xl text-red-700 dark:text-red-300 font-bold text-base">
+          <ShieldAlert className="w-5 h-5 flex-shrink-0" />
+          <span>{t(lang, "allergyAlert")}</span>
         </div>
       )}
 
       {result.profileWarning && (
-        <div className="mb-3 p-2.5 bg-amber-100 border border-amber-400 rounded-xl text-amber-900 text-xs font-medium">
+        <div className="p-2.5 bg-amber-500/15 border border-amber-500/40 rounded-xl text-xs font-medium text-[var(--text)]">
           {t(lang, "profileStaleNotice")}
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-3 mb-3">
-        <span className={`px-4 py-1.5 rounded-full ${styles.badge} text-white font-bold text-lg`}>
+      <div className="flex flex-wrap items-center gap-2.5">
+        <span
+          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full ${cfg.badge} font-bold text-base`}
+        >
+          <BadgeIcon className="w-4 h-4" />
           {t(lang, result.verdict)}
         </span>
-        {foodName && <span className="font-bold text-xl text-gray-900">{foodName}</span>}
+        {foodName && (
+          <h3 className="font-bold text-[21px] leading-snug text-[var(--text)]">
+            {foodName}
+          </h3>
+        )}
       </div>
 
       {result.portion && (
-        <div className="mb-2">
-          <span className="text-xs font-bold text-gray-600 uppercase tracking-wide">
-            {t(lang, "portion")}:{" "}
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-base font-semibold text-[var(--text)]">
+          <Utensils className="w-4 h-4 text-[var(--brand)] flex-shrink-0" />
+          <span>
+            {t(lang, "portion")}: {result.portion}
           </span>
-          <span className="text-lg font-semibold text-gray-900">{result.portion}</span>
         </div>
       )}
 
-      <div className="mb-3">
-        <span className="text-xs font-bold text-gray-600 uppercase tracking-wide">
-          {t(lang, "reason")}:{" "}
-        </span>
-        <span className={`text-lg leading-snug ${styles.text}`}>{result.reason}</span>
-      </div>
+      <p className="text-[19px] leading-relaxed text-[var(--text)]">{result.reason}</p>
+
+      {showRomanized && romanizedText && (
+        <p className="text-sm italic text-[var(--muted)] border-t border-[var(--border)] pt-2">
+          {romanizedText}
+        </p>
+      )}
 
       {result.alternatives.length > 0 && (
-        <div className="mb-4">
-          <span className="text-xs font-bold text-gray-600 uppercase tracking-wide">
-            {t(lang, "alternatives")}:{" "}
-          </span>
-          <span className="text-base font-medium text-gray-800">
-            {result.alternatives.join(", ")}
-          </span>
+        <div className="space-y-1.5">
+          <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+            {t(lang, "alternatives")}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {result.alternatives.map((alt) => (
+              <button
+                key={alt}
+                type="button"
+                onClick={() => onSelectAlternative?.(alt)}
+                className="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-sm font-semibold text-[var(--brand)] hover:brightness-95 transition"
+              >
+                {alt}
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
-      <div className="flex gap-3 mt-3">
-        <button
-          onClick={onReplay}
-          disabled={speaking}
-          className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand text-white font-bold text-base hover:bg-orange-600 disabled:opacity-50 transition-colors"
-        >
-          ▶ {t(lang, "replay")}
-        </button>
-        <button
-          onClick={onSlower}
-          disabled={speaking}
-          className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-gray-300 text-gray-900 font-bold text-base hover:bg-gray-100 disabled:opacity-50 transition-colors"
-        >
-          🐢 {t(lang, "slower")} (0.7x)
-        </button>
+      <div className="flex flex-wrap items-center gap-2 pt-1">
+        {(onAskQuantity || onAskPairing) && !result.safetyEscalation && (
+          <div className="flex flex-wrap gap-2 w-full pb-1">
+            {onAskQuantity && (
+              <button
+                type="button"
+                onClick={onAskQuantity}
+                className="min-h-[42px] px-3.5 py-1.5 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-xs font-bold text-[var(--text)] hover:border-[var(--brand)]"
+              >
+                {t(lang, "chipHowMany")}
+              </button>
+            )}
+            {onAskPairing && (
+              <button
+                type="button"
+                onClick={onAskPairing}
+                className="min-h-[42px] px-3.5 py-1.5 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-xs font-bold text-[var(--text)] hover:border-[var(--brand)]"
+              >
+                {t(lang, "chipWithWhat")}
+              </button>
+            )}
+          </div>
+        )}
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={onReplay}
+            disabled={speaking}
+            title={t(lang, "replay")}
+            aria-label={t(lang, "replay")}
+            className="min-h-[48px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--brand)] text-white font-semibold text-sm hover:opacity-90 disabled:opacity-50"
+          >
+            <Volume2 className="w-4 h-4" />
+            <span>{t(lang, "replay")}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onSlower}
+            disabled={speaking}
+            title={t(lang, "slower")}
+            aria-label={t(lang, "slower")}
+            className="min-h-[48px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] font-semibold text-sm hover:opacity-90 disabled:opacity-50"
+          >
+            <Gauge className="w-4 h-4" />
+            <span>{t(lang, "slower")}</span>
+          </button>
+        </div>
       </div>
 
-      <p className="mt-3 text-[11px] text-gray-500 text-center">
-        {result.rulesNotice || t(lang, "prototypeRulesNotice")}
-      </p>
+      <p className="text-[11px] text-[var(--muted)]">{result.rulesNotice || t(lang, "prototypeRulesNotice")}</p>
     </div>
   );
 }

@@ -1,11 +1,20 @@
 "use client";
 import React, { useState } from "react";
 import {
-  CompanionData,
-  MealSlot,
-  getTodayKey,
-} from "@/lib/companionStore";
-import type { LangCode } from "@/i18n";
+  Sunrise,
+  Sun,
+  Coffee,
+  Moon,
+  Volume2,
+  Copy,
+  Check,
+  Trash2,
+  Activity,
+  HeartPulse,
+} from "lucide-react";
+import rulesJson from "@/data/rules.json";
+import { CompanionData, MealSlot, getTodayKey } from "@/lib/companionStore";
+import { t, LangCode } from "@/i18n";
 
 interface Props {
   data: CompanionData;
@@ -15,22 +24,32 @@ interface Props {
   onQuickPrompt: (prompt: string) => void;
 }
 
-const SLOTS: { key: MealSlot; label: string; icon: string }[] = [
-  { key: "breakfast", label: "Breakfast", icon: "🌅" },
-  { key: "lunch", label: "Lunch", icon: "☀️" },
-  { key: "snack", label: "Evening Snack", icon: "☕" },
-  { key: "dinner", label: "Dinner", icon: "🌙" },
+const SLOTS: {
+  key: MealSlot;
+  labelKey: "slotBreakfast" | "slotLunch" | "slotSnack" | "slotDinner";
+  Icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { key: "breakfast", labelKey: "slotBreakfast", Icon: Sunrise },
+  { key: "lunch", labelKey: "slotLunch", Icon: Sun },
+  { key: "snack", labelKey: "slotSnack", Icon: Coffee },
+  { key: "dinner", labelKey: "slotDinner", Icon: Moon },
 ];
 
 export default function TodayDiaryView({
   data,
+  lang,
   onSpeakSummary,
   onRemoveMeal,
-  onQuickPrompt,
 }: Props) {
   const [copied, setCopied] = useState(false);
-  const today = getTodayKey();
+  const [didNotEat, setDidNotEat] = useState<Record<MealSlot, boolean>>({
+    breakfast: false,
+    lunch: false,
+    snack: false,
+    dinner: false,
+  });
 
+  const today = getTodayKey();
   const todayMeals = data.meals.filter((m) => m.dateKey === today);
   const todayReadings = data.readings.filter((r) => r.dateKey === today);
   const todayActivities = data.activities.filter((a) => a.dateKey === today);
@@ -43,22 +62,29 @@ export default function TodayDiaryView({
   const totalActivityMin = todayActivities.reduce((s, a) => s + a.durationMin, 0);
 
   const buildSummaryText = () => {
+    if (lang === "te") {
+      const mealPart =
+        todayMeals.length > 0
+          ? `ఈరోజు ${todayMeals.length} భోజనాలు నమోదయ్యాయి. సుమారు ${totalCarbs} గ్రా కార్బ్స్ మరియు ${totalProtein} గ్రా ప్రోటీన్.`
+          : "ఈరోజు ఇంకా భోజనాలు నమోదు కాలేదు.";
+      const actPart =
+        totalActivityMin > 0 ? ` వ్యాయామం: ${totalActivityMin} నిమిషాలు.` : "";
+      return `${mealPart}${actPart}`;
+    }
     const parts: string[] = [];
     if (todayMeals.length > 0) {
       const mealList = todayMeals
         .map((m) => `${m.slot}: ${m.items.map((i) => i.name).join(", ")}`)
         .join("; ");
       parts.push(
-        `Today you logged ${todayMeals.length} meal(s) (${mealList}). Estimated ${totalCarbs} grams carbs and ${totalProtein} grams protein.`
+        `Today you logged ${todayMeals.length} meal(s) (${mealList}). Estimated ${totalCarbs}g carbs and ${totalProtein}g protein.`
       );
     } else {
       parts.push("No meals logged yet today.");
     }
     if (todayReadings.length > 0) {
       const latest = todayReadings[todayReadings.length - 1];
-      parts.push(
-        `Latest reading: ${latest.type.replace("_", " ")} ${latest.valueText} ${latest.unit}.`
-      );
+      parts.push(`Latest reading: ${latest.valueText} ${latest.unit}.`);
     }
     if (totalActivityMin > 0) {
       parts.push(`Activity logged: ${totalActivityMin} minutes.`);
@@ -66,111 +92,152 @@ export default function TodayDiaryView({
     return parts.join(" ");
   };
 
-  const handleCopySummary = async () => {
-    const text = `Aahaar Mitra Daily Summary (${today})\n${buildSummaryText()}\n(Note: AI/food estimates; unlogged meals do not mean missed meals.)`;
+  const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(`${t(lang, "appName")} (${today})\n${buildSummaryText()}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // ignore clipboard errors
+      // ignore
     }
   };
 
   return (
     <div className="p-4 space-y-4">
-      {/* Header + Voice Recap */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm space-y-3">
-        <div className="flex items-center justify-between">
+      <div className="bg-[var(--surface)] rounded-2xl border border-[var(--border)] p-4 shadow-sm space-y-3">
+        <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="font-bold text-gray-900 text-base">Today&apos;s Companion Log</h2>
-            <p className="text-xs text-gray-500">{today} · Estimated values</p>
+            <h2 className="font-bold text-[var(--text)] text-lg">{t(lang, "todayTitle")}</h2>
+            <p className="text-xs text-[var(--muted)]">
+              {today} · {t(lang, "todayEst")}
+            </p>
           </div>
           <button
+            type="button"
             onClick={() => onSpeakSummary(buildSummaryText())}
-            className="px-3 py-1.5 rounded-xl bg-brand text-white text-xs font-bold hover:bg-orange-600"
+            className="min-h-[48px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--brand)] text-white text-sm font-bold hover:opacity-90"
           >
-            🔊 Speak Recap
+            <Volume2 className="w-4 h-4" />
+            <span>{t(lang, "speakRecap")}</span>
           </button>
         </div>
 
-        {/* Estimated Daily Nutrition */}
         <div className="grid grid-cols-4 gap-2 text-center">
-          <div className="p-2 rounded-xl bg-orange-50">
-            <div className="text-sm font-bold text-orange-900">{totalCalories}</div>
-            <div className="text-[10px] text-orange-700 font-medium">est. kcal</div>
+          <div className="p-2.5 rounded-xl bg-[var(--brand-soft)]">
+            <div className="text-base font-bold text-[var(--text)]">{totalCalories}</div>
+            <div className="text-[11px] text-[var(--muted)]">{t(lang, "calLabel")}</div>
           </div>
-          <div className="p-2 rounded-xl bg-amber-50">
-            <div className="text-sm font-bold text-amber-900">{totalCarbs}g</div>
-            <div className="text-[10px] text-amber-700 font-medium">Carbs</div>
+          <div className="p-2.5 rounded-xl bg-[var(--surface-2)]">
+            <div className="text-base font-bold text-[var(--text)]">{totalCarbs}g</div>
+            <div className="text-[11px] text-[var(--muted)]">{t(lang, "carbsLabel")}</div>
           </div>
-          <div className="p-2 rounded-xl bg-green-50">
-            <div className="text-sm font-bold text-green-900">{totalProtein}g</div>
-            <div className="text-[10px] text-green-700 font-medium">Protein</div>
+          <div className="p-2.5 rounded-xl bg-[var(--surface-2)]">
+            <div className="text-base font-bold text-[var(--text)]">{totalProtein}g</div>
+            <div className="text-[11px] text-[var(--muted)]">{t(lang, "proteinLabel")}</div>
           </div>
-          <div className="p-2 rounded-xl bg-blue-50">
-            <div className="text-sm font-bold text-blue-900">{totalSodium}mg</div>
-            <div className="text-[10px] text-blue-700 font-medium">Sodium</div>
+          <div className="p-2.5 rounded-xl bg-[var(--surface-2)]">
+            <div className="text-base font-bold text-[var(--text)]">{totalSodium}mg</div>
+            <div className="text-[11px] text-[var(--muted)]">{t(lang, "sodiumLabel")}</div>
           </div>
         </div>
 
-        {/* Quick voice prompts */}
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          <button
-            onClick={() => onQuickPrompt("I had 3 idlis and sambar for breakfast")}
-            className="text-[11px] px-2.5 py-1 rounded-full bg-gray-100 text-gray-800 hover:bg-orange-50 font-medium"
-          >
-            + Log sample breakfast
-          </button>
-          <button
-            onClick={() => onQuickPrompt("My fasting sugar is 138")}
-            className="text-[11px] px-2.5 py-1 rounded-full bg-gray-100 text-gray-800 hover:bg-orange-50 font-medium"
-          >
-            + Log fasting sugar
-          </button>
-          <button
-            onClick={() => onQuickPrompt("I walked for 20 minutes")}
-            className="text-[11px] px-2.5 py-1 rounded-full bg-gray-100 text-gray-800 hover:bg-orange-50 font-medium"
-          >
-            + Log 20m walk
-          </button>
-        </div>
+        {/* Daily Budget Progress Bars */}
+        {(() => {
+          const carbBudget = rulesJson.dailyBudgets?.carbsG ?? 150;
+          const sodBudget = rulesJson.dailyBudgets?.sodiumMg ?? 1500;
+          const carbPct = Math.min(100, Math.round((totalCarbs / carbBudget) * 100));
+          const sodPct = Math.min(100, Math.round((totalSodium / sodBudget) * 100));
+          return (
+            <div className="space-y-2 pt-1">
+              <div className="space-y-1">
+                <div className="flex justify-between text-xs font-semibold text-[var(--text)]">
+                  <span>
+                    {t(lang, "carbsBudgetLabel", {
+                      pct: String(carbPct),
+                      used: String(totalCarbs),
+                      budget: String(carbBudget),
+                    })}
+                  </span>
+                </div>
+                <div className="h-2.5 w-full rounded-full bg-[var(--surface-2)] overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all ${
+                      carbPct > 85 ? "bg-red-600" : carbPct > 60 ? "bg-amber-500" : "bg-emerald-600"
+                    }`}
+                    style={{ width: `${carbPct}%` }}
+                  />
+                </div>
+              </div>
+              <div className="space-y-1">
+                <div className="flex justify-between text-xs font-semibold text-[var(--text)]">
+                  <span>
+                    {t(lang, "sodiumBudgetLabel", {
+                      pct: String(sodPct),
+                      used: String(totalSodium),
+                      budget: String(sodBudget),
+                    })}
+                  </span>
+                </div>
+                <div className="h-2.5 w-full rounded-full bg-[var(--surface-2)] overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all ${
+                      sodPct > 85 ? "bg-red-600" : sodPct > 60 ? "bg-amber-500" : "bg-emerald-600"
+                    }`}
+                    style={{ width: `${sodPct}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        })()}
       </div>
 
-      {/* Meal Slots */}
+      {/* Meals by slot */}
       <div className="space-y-2.5">
-        {SLOTS.map((slot) => {
-          const slotMeals = todayMeals.filter((m) => m.slot === slot.key);
+        <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] px-1">
+          {t(lang, "mealsTitle")}
+        </h3>
+        {SLOTS.map(({ key, labelKey, Icon }) => {
+          const slotMeals = todayMeals.filter((m) => m.slot === key);
           return (
             <div
-              key={slot.key}
-              className="bg-white rounded-2xl border border-gray-200 p-3.5 shadow-sm"
+              key={key}
+              className="bg-[var(--surface)] rounded-2xl border border-[var(--border)] p-3.5 space-y-2"
             >
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="font-bold text-sm text-gray-900">
-                  {slot.icon} {slot.label}
-                </span>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 font-bold text-base text-[var(--text)]">
+                  <Icon className="w-5 h-5 text-[var(--brand)]" />
+                  <span>{t(lang, labelKey)}</span>
+                </div>
                 {slotMeals.length === 0 && (
-                  <span className="text-[11px] text-gray-400 italic">Not logged</span>
+                  <button
+                    type="button"
+                    onClick={() => setDidNotEat((p) => ({ ...p, [key]: !p[key] }))}
+                    className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--surface-2)] text-[var(--muted)]"
+                  >
+                    {didNotEat[key] ? t(lang, "didNotEat") : t(lang, "notLogged")}
+                  </button>
                 )}
               </div>
-              {slotMeals.map((meal) => (
+
+              {slotMeals.map((m) => (
                 <div
-                  key={meal.id}
-                  className="mt-2 pt-2 border-t border-gray-100 flex items-start justify-between gap-2"
+                  key={m.id}
+                  className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--surface-2)]"
                 >
-                  <div className="text-xs text-gray-800 space-y-0.5">
-                    <div className="font-semibold">
-                      {meal.items.map((i) => `${i.name} (${i.portion})`).join(", ")}
-                    </div>
-                    <div className="text-[11px] text-gray-500">{meal.balanceTip}</div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[var(--text)] truncate">
+                      {m.items.map((i) => i.name).join(", ")}
+                    </p>
+                    <p className="text-xs text-[var(--muted)]">{m.balanceTip}</p>
                   </div>
                   <button
-                    onClick={() => onRemoveMeal(meal.id)}
+                    type="button"
+                    onClick={() => onRemoveMeal(m.id)}
                     aria-label="Remove meal"
-                    className="text-xs text-gray-400 hover:text-red-600 px-1"
+                    className="p-2 text-[var(--muted)] hover:text-red-600"
                   >
-                    ✕
+                    <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               ))}
@@ -179,49 +246,42 @@ export default function TodayDiaryView({
         })}
       </div>
 
-      {/* Health Readings & Activity */}
-      <div className="grid grid-cols-2 gap-3">
-        <div className="bg-white rounded-2xl border border-gray-200 p-3.5 shadow-sm">
-          <div className="font-bold text-xs text-gray-700 mb-2">🩸 Health Readings</div>
+      {/* Health Readings & Movement */}
+      <div className="grid grid-cols-2 gap-2.5">
+        <div className="bg-[var(--surface)] rounded-2xl border border-[var(--border)] p-3.5 space-y-1">
+          <div className="flex items-center gap-1.5 text-sm font-bold text-[var(--text)]">
+            <HeartPulse className="w-4 h-4 text-[var(--brand)]" />
+            <span>{t(lang, "readingsTitle")}</span>
+          </div>
           {todayReadings.length === 0 ? (
-            <p className="text-[11px] text-gray-400">
-              Say &ldquo;My fasting sugar is 140&rdquo;
-            </p>
+            <p className="text-xs text-[var(--muted)]">{t(lang, "notLogged")}</p>
           ) : (
-            <ul className="space-y-1">
-              {todayReadings.map((r) => (
-                <li key={r.id} className="text-xs text-gray-900 font-semibold">
-                  {r.type.replace("_", " ")}: {r.valueText} {r.unit}
-                </li>
-              ))}
-            </ul>
+            todayReadings.slice(-2).map((r) => (
+              <p key={r.id} className="text-sm font-semibold text-[var(--text)]">
+                {r.valueText} {r.unit}
+              </p>
+            ))
           )}
         </div>
 
-        <div className="bg-white rounded-2xl border border-gray-200 p-3.5 shadow-sm">
-          <div className="font-bold text-xs text-gray-700 mb-2">🚶 Movement</div>
-          {todayActivities.length === 0 ? (
-            <p className="text-[11px] text-gray-400">
-              Say &ldquo;I walked for 20 minutes&rdquo;
-            </p>
-          ) : (
-            <ul className="space-y-1">
-              {todayActivities.map((a) => (
-                <li key={a.id} className="text-xs text-gray-900 font-semibold">
-                  {a.activityType}: {a.durationMin} min
-                </li>
-              ))}
-            </ul>
-          )}
+        <div className="bg-[var(--surface)] rounded-2xl border border-[var(--border)] p-3.5 space-y-1">
+          <div className="flex items-center gap-1.5 text-sm font-bold text-[var(--text)]">
+            <Activity className="w-4 h-4 text-[var(--brand)]" />
+            <span>{t(lang, "activityTitle")}</span>
+          </div>
+          <p className="text-sm font-semibold text-[var(--text)]">
+            {totalActivityMin > 0 ? `${totalActivityMin} min` : t(lang, "notLogged")}
+          </p>
         </div>
       </div>
 
-      {/* Consent-based caregiver share */}
       <button
-        onClick={handleCopySummary}
-        className="w-full py-2.5 rounded-2xl border border-brand text-brand font-bold text-xs hover:bg-orange-50 transition-colors"
+        type="button"
+        onClick={handleCopy}
+        className="w-full min-h-[56px] flex items-center justify-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] font-bold text-sm hover:border-[var(--brand)]"
       >
-        {copied ? "✓ Copied Caregiver Summary" : "📋 Copy Daily Summary for Family"}
+        {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+        <span>{copied ? t(lang, "copied") : t(lang, "copySummary")}</span>
       </button>
     </div>
   );

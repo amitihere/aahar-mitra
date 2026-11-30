@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { Send } from "lucide-react";
 import type { LangCode } from "@/i18n";
 import { t } from "@/i18n";
 
@@ -11,24 +12,31 @@ interface Props {
 
 export default function TextInput({ lang, onSubmit, disabled }: Props) {
   const [val, setVal] = useState("");
-  const submit = () => { if (val.trim()) { onSubmit(val.trim()); setVal(""); } };
+  const submit = () => {
+    if (val.trim()) {
+      onSubmit(val.trim());
+      setVal("");
+    }
+  };
   return (
-    <div className="mx-4 mt-3 flex gap-2">
+    <div className="flex gap-2 items-center">
       <input
         type="text"
         value={val}
-        onChange={e => setVal(e.target.value)}
-        onKeyDown={e => e.key === "Enter" && submit()}
+        onChange={(e) => setVal(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && submit()}
         disabled={disabled}
         placeholder={t(lang, "typeQuestion")}
-        className="flex-1 px-4 py-3 rounded-xl border border-gray-200 bg-white text-base focus:outline-none focus:ring-2 focus:ring-brand disabled:opacity-50"
+        className="flex-1 min-h-[56px] px-4 py-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-base text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand)] disabled:opacity-50"
       />
       <button
+        type="button"
         onClick={submit}
         disabled={disabled || !val.trim()}
-        className="px-5 py-3 rounded-xl bg-brand text-white font-bold hover:bg-orange-600 disabled:opacity-50 transition-colors"
+        aria-label={t(lang, "send")}
+        className="min-w-[56px] min-h-[56px] flex items-center justify-center rounded-2xl bg-[var(--brand)] text-white font-bold hover:opacity-90 disabled:opacity-40 transition"
       >
-        {t(lang, "send")}
+        <Send className="w-5 h-5" />
       </button>
     </div>
   );

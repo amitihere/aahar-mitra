@@ -1,10 +1,28 @@
 "use client";
 import React, { useState, useCallback, useEffect, useRef } from "react";
+import {
+  Mic,
+  CalendarDays,
+  History as HistoryIcon,
+  Settings as SettingsIcon,
+  UserCircle,
+  Play,
+  Square,
+  X,
+  Info,
+  WifiOff,
+  RotateCcw,
+  Sparkles,
+} from "lucide-react";
 import { useSpeech } from "@/hooks/useSpeech";
 import { useTTS } from "@/hooks/useTTS";
+import BrandLogo from "@/components/BrandLogo";
 import MicButton from "@/components/MicButton";
 import TranscriptDisplay from "@/components/TranscriptDisplay";
 import VerdictCard from "@/components/VerdictCard";
+import MealCard from "@/components/MealCard";
+import QuantityCard from "@/components/QuantityCard";
+import PairingCard from "@/components/PairingCard";
 import ConfirmFood from "@/components/ConfirmFood";
 import HistoryView, { HistoryItem } from "@/components/HistoryView";
 import TextInput from "@/components/TextInput";
@@ -20,55 +38,70 @@ import {
 } from "@/lib/profileStore";
 import {
   CompanionData,
+  MealSlot,
   loadCompanionData,
   saveCompanionData,
   clearCompanionData,
   getTodayKey,
 } from "@/lib/companionStore";
+import {
+  ConversationState,
+  createEmptyConversationState,
+  loadConversationState,
+  saveConversationState,
+  clearConversationState,
+} from "@/lib/conversationState";
 import { runDietPipeline } from "@/lib/dietEngine";
+import type { MealPlanResult, QuantityGuidance, PairingGuidance } from "@/lib/mealPlanner";
 import { evaluateFood, RulesResult } from "@/lib/rulesEngine";
 import type { FoodEntry } from "@/lib/foodDb";
 import type { ConversationContextTurn } from "@/lib/providers/types";
 
 type Tab = "home" | "today" | "history" | "settings";
-type UIState = "idle" | "listening" | "processing" | "result" | "confirm";
+type LangMode = "auto" | "te" | "en";
+
+interface ChatMessage {
+  id: string;
+  role: "user" | "assistant";
+  kind:
+    | "text"
+    | "verdict"
+    | "meal_plan"
+    | "quantity"
+    | "pairing"
+    | "meal_clarify"
+    | "chat"
+    | "clarify"
+    | "confirm";
+  lang: LangCode;
+  text: string;
+  romanizedText?: string;
+  foodName?: string;
+  result?: RulesResult;
+  mealPlan?: MealPlanResult;
+  activeOptionIndex?: number;
+  quantityGuidance?: QuantityGuidance;
+  pairingGuidance?: PairingGuidance;
+  mealClarifySlots?: MealSlot[];
+  suggestions?: FoodEntry[];
+  confirmOptions?: [FoodEntry, FoodEntry];
+  replayText?: string;
+}
 
 interface ProviderStatus {
   sarvamConfigured: boolean;
   llmConfigured: boolean;
-  providers?: Record<string, string>;
 }
 
 const DEMO_SCRIPT: Array<{
   label: string;
   text: string;
-  lang: LangCode;
 }> = [
-  {
-    label: "1. Telugu (Mango)",
-    text: "నేను ఈవేళ మామిడి పండు తినొచ్చా?",
-    lang: "te",
-  },
-  {
-    label: "2. Hindi (Rice vs Chapati)",
-    text: "चावल या चपाती – मेरे लिए कौन सा बेहतर है?",
-    lang: "hi",
-  },
-  {
-    label: "3. Uncertain Food (Confirm)",
-    text: "mamido",
-    lang: "te",
-  },
-  {
-    label: "4. Safety Escalation",
-    text: "मुझे सीने में दर्द है।",
-    lang: "hi",
-  },
-  {
-    label: "5. Unknown Food",
-    text: "क्या मैं सिंघाड़ा खा सकता हूँ?",
-    lang: "hi",
-  },
+  { label: "1. Meal (EN)", text: "what to eat for dinner" },
+  { label: "2. Quantity (EN)", text: "how many chapatis for dinner" },
+  { label: "3. Pairing (EN)", text: "with which curry?" },
+  { label: "4. Meal (Tanglish)", text: "dinner ki em tinali" },
+  { label: "5. Greeting (Tanglish)", text: "ela unnav" },
 ];
 
 export default function HomePage() {
@@ -76,24 +109,27 @@ export default function HomePage() {
   const [profileLoaded, setProfileLoaded] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
 
-  const [lang, setLang] = useState<LangCode>("en");
+  const [langMode, setLangMode] = useState<LangMode>("auto");
+  const [uiLang, setUiLang] = useState<LangCode>("en");
+  const [speechLang, setSpeechLang] = useState<LangCode>("en");
+  const [showTeRom, setShowTeRom] = useState(true);
+
   const [tab, setTab] = useState<Tab>("home");
-  const [uiState, setUiState] = useState<UIState>("idle");
-  const [currentResult, setCurrentResult] = useState<RulesResult | null>(null);
-  const [currentFoodName, setCurrentFoodName] = useState("");
-  const [currentQuestion, setCurrentQuestion] = useState("");
-  const [confirmOptions, setConfirmOptions] = useState<[FoodEntry, FoodEntry] | null>(null);
+  const [processing, setProcessing] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [companionData, setCompanionData] = useState<CompanionData>({
     meals: [],
     readings: [],
     activities: [],
   });
-  const [replayText, setReplayText] = useState("");
 
   const [demoMode, setDemoMode] = useState(false);
   const [demoRunning, setDemoRunning] = useState(false);
-  const [autoReopenMic, setAutoReopenMic] = useState(true);
+  const [autoReopenMic, setAutoReopenMic] = useState(false);
+  const [showDisclaimer, setShowDisclaimer] = useState(true);
+  const [showNoVoiceNotice, setShowNoVoiceNotice] = useState(true);
+  const [lowConfRetryLang, setLowConfRetryLang] = useState<LangCode | null>(null);
   const [isOffline, setIsOffline] = useState(false);
   const [statusNotice, setStatusNotice] = useState("");
   const [providerStatus, setProviderStatus] = useState<ProviderStatus>({
@@ -101,17 +137,20 @@ export default function HomePage() {
     llmConfigured: false,
   });
 
-  // Keep last 5 turns of context for follow-ups
   const contextRef = useRef<ConversationContextTurn[]>([]);
+  const convStateRef = useRef<ConversationState>(createEmptyConversationState("en"));
   const demoAbortRef = useRef(false);
   const startListeningRef = useRef<() => void>(() => {});
+  const threadEndRef = useRef<HTMLDivElement | null>(null);
 
-  const bcp47 = LANGUAGES.find((l) => l.code === lang)?.bcp47 || "en-IN";
-  const { speak, stop, speaking, voiceAvailable } = useTTS(bcp47);
+  const speechBcp47 = speechLang === "te" ? "te-IN" : "en-IN";
+  const uiBcp47 = uiLang === "te" ? "te-IN" : "en-IN";
 
-  // Load encrypted profile + companion diary + provider status + offline listener
+  const { speak, stop, speaking, voiceAvailable } = useTTS(uiBcp47);
+
   useEffect(() => {
     setCompanionData(loadCompanionData());
+    convStateRef.current = loadConversationState("en");
     loadProfile()
       .then((p) => {
         if (p) setProfile(p);
@@ -124,15 +163,7 @@ export default function HomePage() {
       .then((s: ProviderStatus) => setProviderStatus(s))
       .catch(() => {});
 
-    const updateOnline = () => {
-      const offline = !navigator.onLine;
-      setIsOffline(offline);
-      if (offline) {
-        setStatusNotice(t(lang, "offlineNotice"));
-      } else {
-        setStatusNotice("");
-      }
-    };
+    const updateOnline = () => setIsOffline(!navigator.onLine);
     updateOnline();
     window.addEventListener("online", updateOnline);
     window.addEventListener("offline", updateOnline);
@@ -142,38 +173,111 @@ export default function HomePage() {
     };
   }, []);
 
-  const speakWithOptionalReopen = useCallback(
-    (text: string, rate = 0.85, reopenAfter = false) => {
-      speak(text, rate, () => {
-        if (reopenAfter && autoReopenMic && !demoAbortRef.current && !demoMode) {
-          setTimeout(() => {
-            startListeningRef.current();
-          }, 350);
-        }
-      });
+  useEffect(() => {
+    threadEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, processing]);
+
+  const handleModeChange = (mode: LangMode) => {
+    setLangMode(mode);
+    if (mode !== "auto") {
+      setUiLang(mode);
+      setSpeechLang(mode);
+    }
+  };
+
+  const speakMessage = useCallback(
+    (text: string, targetLang: LangCode, rate = 0.85, reopenAfter = false) => {
+      const targetBcp47 = targetLang === "te" ? "te-IN" : "en-IN";
+      speak(
+        text,
+        rate,
+        () => {
+          if (reopenAfter && autoReopenMic && !demoAbortRef.current && !demoMode) {
+            setTimeout(() => {
+              startListeningRef.current();
+            }, 350);
+          }
+        },
+        targetBcp47
+      );
     },
     [speak, autoReopenMic, demoMode]
   );
 
   const processQuery = useCallback(
-    async (text: string, overrideLang?: LangCode, allowMicReopen = true) => {
-      const activeLang = overrideLang ?? lang;
-      setUiState("processing");
-      setCurrentQuestion(text);
-      setConfirmOptions(null);
+    async (text: string, allowMicReopen = true) => {
+      const cleaned = text.trim();
+      if (!cleaned) return;
 
-      let response = runDietPipeline(text, profile, activeLang, contextRef.current);
+      setProcessing(true);
+      setLowConfRetryLang(null);
+      setStatusNotice("");
 
-      // Optional LLM fallback for unknown foods when LLM_API_KEY is configured
+      const forcedLang = langMode === "auto" ? undefined : langMode;
+      const prevLang = uiLang;
+
+      // Append user bubble immediately
+      const userMsgId = `u-${Date.now()}`;
+      setMessages((prev) => [
+        ...prev,
+        { id: userMsgId, role: "user", kind: "text", lang: prevLang, text: cleaned },
+      ]);
+
+      const avoidedIds = new Set(
+        history.filter((h) => h.result.verdict === "avoid").map((h) => h.foodName.toLowerCase())
+      );
+
+      let response = runDietPipeline(
+        cleaned,
+        profile,
+        forcedLang ?? uiLang,
+        contextRef.current,
+        prevLang,
+        convStateRef.current,
+        companionData,
+        avoidedIds
+      );
+
+      // Force UI/reply language if user explicitly selected తెలుగు or English in header pill
+      if (forcedLang && response.kind !== "language_switch" && response.replyLang !== forcedLang) {
+        response = runDietPipeline(
+          cleaned,
+          profile,
+          forcedLang,
+          contextRef.current,
+          forcedLang,
+          convStateRef.current,
+          companionData,
+          avoidedIds
+        );
+      }
+
+      convStateRef.current = response.updatedState;
+      saveConversationState(response.updatedState);
+
+      const replyLang: LangCode =
+        response.kind === "language_switch" && response.switchToLang
+          ? response.switchToLang
+          : forcedLang ?? response.replyLang;
+
+      if (langMode === "auto") {
+        setUiLang(replyLang);
+        setSpeechLang(replyLang);
+      }
+      if (response.intent.detectedScript === "te-rom") {
+        setShowTeRom(true);
+      }
+
+      // Optional LLM fallback for unknown food when LLM_API_KEY is configured
       if (response.usedUnknownFood && providerStatus.llmConfigured && navigator.onLine) {
         try {
           const apiRes = await fetch("/api/reason", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              query: text,
+              query: cleaned,
               profile,
-              lang: activeLang,
+              lang: replyLang,
               context: contextRef.current,
             }),
           });
@@ -181,54 +285,185 @@ export default function HomePage() {
             const llmData = await apiRes.json();
             if (llmData.result && !llmData.keyNotSet) {
               response = {
+                ...response,
                 kind: "verdict",
-                intent: response.intent,
-                foodName: llmData.foodName || text.slice(0, 30),
+                foodName: llmData.foodName || cleaned.slice(0, 30),
                 result: llmData.result,
                 spokenText: llmData.spokenText || llmData.result.reason,
               };
             }
           }
         } catch {
-          // Keep deterministic unknown-food response
+          // keep deterministic clarification
         }
       }
 
+      setProcessing(false);
+      const assistantId = `a-${Date.now()}`;
+
       if (response.kind === "language_switch" && response.switchToLang) {
         const nextLang = response.switchToLang;
-        setLang(nextLang);
-        setCurrentFoodName(LANGUAGES.find((l) => l.code === nextLang)?.label || nextLang);
-        setCurrentResult({
-          verdict: "safe",
-          reason: response.spokenText,
-          portion: "",
-          alternatives: [],
-          allergyAlert: false,
-          safetyEscalation: false,
-          unknownFood: false,
-          rulesNotice: t(nextLang, "prototypeRulesNotice"),
-        });
-        setReplayText(response.spokenText);
-        setUiState("result");
-        speakWithOptionalReopen(response.spokenText, 0.85, false);
+        setLangMode(nextLang);
+        setUiLang(nextLang);
+        setSpeechLang(nextLang);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: assistantId,
+            role: "assistant",
+            kind: "chat",
+            lang: nextLang,
+            text: response.spokenText,
+            romanizedText: response.romanizedText,
+            replayText: response.spokenText,
+          },
+        ]);
+        speakMessage(response.spokenText, nextLang, 0.85, false);
+        return;
+      }
+
+      if (response.kind === "meal_plan" && response.mealPlan) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: assistantId,
+            role: "assistant",
+            kind: "meal_plan",
+            lang: replyLang,
+            text: response.spokenText,
+            romanizedText: response.romanizedText,
+            mealPlan: response.mealPlan,
+            activeOptionIndex: response.activeOptionIndex ?? 0,
+            replayText: response.spokenText,
+          },
+        ]);
+        speakMessage(response.spokenText, replyLang, 0.85, allowMicReopen);
+        return;
+      }
+
+      if (response.kind === "quantity" && response.quantityGuidance) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: assistantId,
+            role: "assistant",
+            kind: "quantity",
+            lang: replyLang,
+            text: response.spokenText,
+            romanizedText: response.romanizedText,
+            quantityGuidance: response.quantityGuidance,
+            replayText: response.spokenText,
+          },
+        ]);
+        speakMessage(response.spokenText, replyLang, 0.85, allowMicReopen);
+        return;
+      }
+
+      if (response.kind === "pairing" && response.pairingGuidance) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: assistantId,
+            role: "assistant",
+            kind: "pairing",
+            lang: replyLang,
+            text: response.spokenText,
+            romanizedText: response.romanizedText,
+            pairingGuidance: response.pairingGuidance,
+            replayText: response.spokenText,
+          },
+        ]);
+        speakMessage(response.spokenText, replyLang, 0.85, allowMicReopen);
+        return;
+      }
+
+      if (response.kind === "meal_clarify" && response.mealClarifySlots) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: assistantId,
+            role: "assistant",
+            kind: "meal_clarify",
+            lang: replyLang,
+            text: response.spokenText,
+            romanizedText: response.romanizedText,
+            mealClarifySlots: response.mealClarifySlots,
+            replayText: response.spokenText,
+          },
+        ]);
+        speakMessage(response.spokenText, replyLang, 0.85, false);
+        return;
+      }
+
+      if (response.kind === "chat") {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: assistantId,
+            role: "assistant",
+            kind: "chat",
+            lang: replyLang,
+            text: response.spokenText,
+            romanizedText: response.romanizedText,
+            replayText: response.spokenText,
+          },
+        ]);
+        speakMessage(response.spokenText, replyLang, 0.85, allowMicReopen);
+        return;
+      }
+
+      if (response.kind === "clarify") {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: assistantId,
+            role: "assistant",
+            kind: "clarify",
+            lang: replyLang,
+            text: response.spokenText,
+            romanizedText: response.romanizedText,
+            suggestions: response.clarifySuggestions,
+            replayText: response.spokenText,
+          },
+        ]);
+        speakMessage(response.spokenText, replyLang, 0.85, false);
         return;
       }
 
       if (response.kind === "confirm" && response.confirmOptions) {
-        setConfirmOptions(response.confirmOptions);
-        setReplayText(response.spokenText);
-        setUiState("confirm");
-        speakWithOptionalReopen(response.spokenText, 0.85, false);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: assistantId,
+            role: "assistant",
+            kind: "confirm",
+            lang: replyLang,
+            text: response.spokenText,
+            confirmOptions: response.confirmOptions,
+            replayText: response.spokenText,
+          },
+        ]);
+        speakMessage(response.spokenText, replyLang, 0.85, false);
         return;
       }
 
       if (response.result) {
-        setCurrentResult(response.result);
-        setCurrentFoodName(response.foodName);
-        setReplayText(response.spokenText);
-        setUiState("result");
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: assistantId,
+            role: "assistant",
+            kind: "verdict",
+            lang: replyLang,
+            text: response.spokenText,
+            romanizedText: response.romanizedText,
+            foodName: response.foodName,
+            result: response.result,
+            replayText: response.spokenText,
+          },
+        ]);
 
-        // Persist companion logs (meals, health readings, activities)
+        // Persist companion logs
         const now = Date.now();
         const dateKey = getTodayKey();
         if (response.kind === "meal_log" && response.mealLog) {
@@ -243,7 +478,7 @@ export default function HomePage() {
                   dateKey,
                   slot: response.mealLog!.slot,
                   items: response.mealLog!.items,
-                  rawText: text,
+                  rawText: cleaned,
                   balanceTip: response.mealLog!.balanceTip,
                 },
               ],
@@ -262,7 +497,7 @@ export default function HomePage() {
                   timestamp: now,
                   dateKey,
                   ...response.healthReading!,
-                  rawText: text,
+                  rawText: cleaned,
                 },
               ],
             };
@@ -280,7 +515,7 @@ export default function HomePage() {
                   timestamp: now,
                   dateKey,
                   ...response.activityLog!,
-                  rawText: text,
+                  rawText: cleaned,
                 },
               ],
             };
@@ -289,13 +524,12 @@ export default function HomePage() {
           });
         }
 
-        // Save history & 5-turn context (skip context update on safety escalation)
         const item: HistoryItem = {
-          id: String(Date.now()),
-          question: text,
-          foodName: response.foodName || t(activeLang, "safetyEscalation"),
+          id: String(now),
+          question: cleaned,
+          foodName: response.foodName || t(replyLang, "safetyEscalation"),
           result: response.result,
-          timestamp: Date.now(),
+          timestamp: now,
         };
         setHistory((h) => [...h.slice(-49), item]);
 
@@ -303,7 +537,7 @@ export default function HomePage() {
           contextRef.current = [
             ...contextRef.current.slice(-4),
             {
-              question: text,
+              question: cleaned,
               foodName: response.foodName,
               verdict: response.result.verdict,
               portion: response.result.portion,
@@ -312,34 +546,31 @@ export default function HomePage() {
         }
 
         const shouldReopen =
-          allowMicReopen &&
-          !response.result.safetyEscalation &&
-          autoReopenMic &&
-          !demoMode;
-        speakWithOptionalReopen(response.spokenText, 0.85, shouldReopen);
+          allowMicReopen && !response.result.safetyEscalation && autoReopenMic && !demoMode;
+        speakMessage(response.spokenText, replyLang, 0.85, shouldReopen);
       }
     },
-    [lang, profile, providerStatus.llmConfigured, speakWithOptionalReopen, autoReopenMic, demoMode]
+    [langMode, uiLang, profile, providerStatus.llmConfigured, speakMessage, autoReopenMic, demoMode]
   );
 
   const handleLowConfidence = useCallback(() => {
-    const msg = t(lang, "lowConfidence");
-    setStatusNotice(msg);
-    setUiState("idle");
-    speakWithOptionalReopen(msg, 0.85, true);
-  }, [lang, speakWithOptionalReopen]);
+    const other: LangCode = speechLang === "te" ? "en" : "te";
+    setLowConfRetryLang(other);
+    setStatusNotice(t(uiLang, "lowConfidence"));
+  }, [speechLang, uiLang]);
 
   const handleSilencePrompt = useCallback(() => {
-    const msg = t(lang, "silencePrompt");
+    const msg = t(uiLang, "silencePrompt");
     setStatusNotice(msg);
-    speak(msg, 0.85);
-  }, [lang, speak]);
+    speakMessage(msg, uiLang, 0.85, false);
+  }, [uiLang, speakMessage]);
 
   const { state: speechState, startListening, stopListening } = useSpeech({
-    bcp47,
+    bcp47: speechBcp47,
     onFinalTranscript: (text) => {
       setStatusNotice("");
-      processQuery(text, undefined, true);
+      setLowConfRetryLang(null);
+      processQuery(text, true);
     },
     onLowConfidence: handleLowConfidence,
     onSilencePrompt: handleSilencePrompt,
@@ -347,62 +578,74 @@ export default function HomePage() {
 
   startListeningRef.current = startListening;
 
-  // Speak error notices clearly when mic is denied
   useEffect(() => {
     if (speechState.error === "mic_denied") {
-      const msg = t(lang, "micDenied");
+      const msg = t(uiLang, "micDenied");
       setStatusNotice(msg);
-      speak(msg, 0.85);
+      speakMessage(msg, uiLang, 0.85, false);
     }
-  }, [speechState.error, lang, speak]);
+  }, [speechState.error, uiLang, speakMessage]);
 
   const handleMicClick = () => {
     setStatusNotice("");
+    setLowConfRetryLang(null);
     if (speechState.listening) {
       stopListening();
-      setUiState("idle");
     } else {
       stop();
-      setCurrentQuestion("");
-      setUiState("listening");
       startListening();
     }
   };
 
-  const handleConfirmFood = (food: FoodEntry) => {
-    setConfirmOptions(null);
-    const result = evaluateFood(food.id, profile, lang);
-    const foodName = food.names[lang] || food.names.en;
-    const spoken = t(lang, "speakAnswer", {
+  const handleRetryOtherLang = () => {
+    if (!lowConfRetryLang) return;
+    setSpeechLang(lowConfRetryLang);
+    setLowConfRetryLang(null);
+    setStatusNotice("");
+    setTimeout(() => startListeningRef.current(), 100);
+  };
+
+  const handleConfirmFood = (msgId: string, food: FoodEntry) => {
+    const result = evaluateFood(food.id, profile, uiLang);
+    const foodName = food.names[uiLang] || food.names.en;
+    const spoken = t(uiLang, "speakAnswer", {
       food: foodName,
-      verdict: t(lang, result.verdict),
+      verdict: t(uiLang, result.verdict),
       reason: result.reason,
       portion: result.portion,
     });
-    setCurrentResult(result);
-    setCurrentFoodName(foodName);
-    setReplayText(spoken);
-    setUiState("result");
+
+    setMessages((prev) =>
+      prev.map((m) =>
+        m.id === msgId
+          ? {
+              ...m,
+              kind: "verdict",
+              foodName,
+              result,
+              text: spoken,
+              replayText: spoken,
+              confirmOptions: undefined,
+            }
+          : m
+      )
+    );
+
+    const now = Date.now();
     setHistory((h) => [
       ...h.slice(-49),
-      {
-        id: String(Date.now()),
-        question: currentQuestion || foodName,
-        foodName,
-        result,
-        timestamp: Date.now(),
-      },
+      { id: String(now), question: foodName, foodName, result, timestamp: now },
     ]);
     contextRef.current = [
       ...contextRef.current.slice(-4),
       {
-        question: currentQuestion || foodName,
+        question: foodName,
         foodName,
         verdict: result.verdict,
         portion: result.portion,
       },
     ];
-    speakWithOptionalReopen(spoken, 0.85, !demoMode);
+    speakMessage(spoken, uiLang, 0.85, !demoMode);
   };
 
   const handleSelectDemoProfile = async (demo: UserProfile) => {
@@ -415,13 +658,13 @@ export default function HomePage() {
   const handleDeleteData = async () => {
     await deleteProfile().catch(() => {});
     clearCompanionData();
+    clearConversationState();
+    convStateRef.current = createEmptyConversationState(uiLang);
     setCompanionData({ meals: [], readings: [], activities: [] });
     setProfile(null);
     setHistory([]);
-    setCurrentResult(null);
-    setCurrentQuestion("");
+    setMessages([]);
     contextRef.current = [];
-    setUiState("idle");
     setTab("home");
   };
 
@@ -433,29 +676,23 @@ export default function HomePage() {
     }
     for (const step of DEMO_SCRIPT) {
       if (demoAbortRef.current) break;
-      setLang(step.lang);
-      await processQuery(step.text, step.lang, false);
-      await new Promise((r) => setTimeout(r, 2600));
+      await processQuery(step.text, false);
+      await new Promise((r) => setTimeout(r, 2400));
     }
     setDemoRunning(false);
-  };
-
-  const handleRunDemoStep = async (step: (typeof DEMO_SCRIPT)[number]) => {
-    demoAbortRef.current = true;
-    setDemoRunning(false);
-    if (!profile) {
-      await handleSelectDemoProfile(DEMO_PROFILES[0]);
-    }
-    setLang(step.lang);
-    await processQuery(step.text, step.lang, false);
   };
 
   if (showOnboarding) {
     return (
       <OnboardingFlow
-        lang={lang}
-        onChangeLang={setLang}
+        lang={uiLang}
+        onChangeLang={(next) => {
+          setUiLang(next);
+          setSpeechLang(next);
+          setLangMode(next);
+        }}
         llmConfigured={providerStatus.llmConfigured}
+        onCancel={() => setShowOnboarding(false)}
         onComplete={async (newProfile) => {
           await saveProfile(newProfile).catch(() => {});
           setProfile(newProfile);
@@ -466,19 +703,57 @@ export default function HomePage() {
   }
 
   const micDenied = speechState.error === "mic_denied";
+  const todayDate = getTodayKey();
+  const todayMealsCount = companionData.meals.filter((m) => m.dateKey === todayDate).length;
+
+  const stateLabel = speechState.listening
+    ? t(uiLang, "listening")
+    : processing
+    ? t(uiLang, "thinking")
+    : speaking
+    ? t(uiLang, "speaking")
+    : t(uiLang, "tapToSpeak");
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50 max-w-md mx-auto shadow-sm">
-      {/* Header */}
-      <header className="bg-brand px-4 py-3 flex items-center justify-between shadow">
-        <div className="flex items-center gap-2">
-          <span className="text-2xl" aria-hidden="true">
-            🫘
-          </span>
-          <span className="text-white font-bold text-lg">{t(lang, "appName")}</span>
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] max-w-md mx-auto shadow-lg border-x border-[var(--border)]">
+      {/* Compact Header */}
+      <header className="bg-[var(--brand)] text-white px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+        <div className="flex items-center gap-2 min-w-0">
+          <BrandLogo className="w-8 h-8 flex-shrink-0" />
+          <span className="font-bold text-base truncate">{t(uiLang, "appName")}</span>
         </div>
-        <div className="flex items-center gap-2">
+
+        <div className="flex items-center gap-1.5 flex-shrink-0">
+          {/* 3-way Language Pill: Auto | తెలుగు | English */}
+          <div
+            role="group"
+            aria-label={t(uiLang, "language")}
+            className="flex items-center bg-black/15 rounded-full p-0.5 text-xs font-bold"
+          >
+            {(
+              [
+                { key: "auto", label: t(uiLang, "modeAuto") },
+                { key: "te", label: "తెలుగు" },
+                { key: "en", label: "English" },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => handleModeChange(opt.key)}
+                className={`px-2.5 py-1 rounded-full transition ${
+                  langMode === opt.key
+                    ? "bg-white text-[var(--brand)] shadow-sm"
+                    : "text-white/90 hover:text-white"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
           <button
+            type="button"
             onClick={() => {
               const next = !demoMode;
               setDemoMode(next);
@@ -488,95 +763,74 @@ export default function HomePage() {
                 stop();
               }
             }}
-            className={`text-xs px-2.5 py-1 rounded-lg font-bold transition-colors ${
-              demoMode ? "bg-white text-brand" : "bg-white/20 text-white hover:bg-white/30"
+            title={t(uiLang, "demoMode")}
+            aria-label={t(uiLang, "demoMode")}
+            className={`w-9 h-9 rounded-full flex items-center justify-center transition ${
+              demoMode ? "bg-white text-[var(--brand)]" : "bg-white/20 text-white"
             }`}
           >
-            {demoMode ? t(lang, "demoOn") : t(lang, "demoMode")}
+            {demoMode ? <Square className="w-4 h-4" /> : <Play className="w-4 h-4" />}
           </button>
-          <select
-            aria-label={t(lang, "language")}
-            value={lang}
-            onChange={(e) => setLang(e.target.value as LangCode)}
-            className="bg-white/20 text-white text-sm rounded-lg px-2 py-1 border-0 cursor-pointer font-semibold"
-          >
-            {LANGUAGES.map((l) => (
-              <option key={l.code} value={l.code} className="text-gray-900">
-                {l.label}
-              </option>
-            ))}
-          </select>
         </div>
       </header>
 
-      {/* Short safety disclaimer */}
-      <div className="bg-amber-50 border-b border-amber-200 px-3 py-1.5 text-xs text-amber-900 text-center font-medium">
-        {t(lang, "disclaimer")}
-      </div>
-
-      {/* Offline / key status notice */}
-      {isOffline && (
-        <div className="bg-yellow-100 border-b border-yellow-300 px-3 py-1.5 text-xs text-yellow-900 text-center font-semibold">
-          {t(lang, "offlineNotice")}
+      {/* Slim Dismissible Disclaimer */}
+      {showDisclaimer && (
+        <div className="bg-[var(--brand-soft)] border-b border-[var(--border)] px-3 py-1.5 flex items-center justify-between gap-2 text-xs text-[var(--text)]">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <Info className="w-3.5 h-3.5 text-[var(--brand)] flex-shrink-0" />
+            <span className="truncate">{t(uiLang, "disclaimer")}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowDisclaimer(false)}
+            aria-label={t(uiLang, "dismiss")}
+            className="p-1 text-[var(--muted)] hover:text-[var(--text)]"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
         </div>
       )}
 
-      {/* Navigation Tabs */}
-      <nav className="flex border-b border-gray-200 bg-white">
-        {(["home", "today", "history", "settings"] as Tab[]).map((tabName) => {
-          const todayCount = companionData.meals.filter(
-            (m) => m.dateKey === getTodayKey()
-          ).length;
-          return (
-            <button
-              key={tabName}
-              onClick={() => setTab(tabName)}
-              className={`flex-1 py-3 text-xs font-bold transition-colors ${
-                tab === tabName
-                  ? "border-b-2 border-brand text-brand"
-                  : "text-gray-500 hover:text-gray-800"
-              }`}
-            >
-              {tabName === "home"
-                ? "🎙 Voice"
-                : tabName === "today"
-                ? `🍽 Today (${todayCount})`
-                : tabName === "history"
-                ? `${t(lang, "history")} (${history.length})`
-                : t(lang, "settings")}
-            </button>
-          );
-        })}
-      </nav>
+      {isOffline && (
+        <div className="bg-amber-500/15 border-b border-amber-500/40 px-3 py-1.5 flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--text)]">
+          <WifiOff className="w-3.5 h-3.5" />
+          <span>{t(uiLang, "offlineNotice")}</span>
+        </div>
+      )}
 
-      {/* Main Content */}
-      <main className="flex-1 overflow-y-auto pb-8">
+      {/* Main Scrollable Content */}
+      <main className="flex-1 flex flex-col overflow-y-auto">
         {tab === "home" && (
-          <div className="flex flex-col items-center pt-4">
-            {/* First-screen profile quick picker OR active profile chip */}
-            {profileLoaded && !profile ? (
-              <div className="w-full px-4 mb-3">
-                <div className="p-3 bg-white rounded-2xl border border-orange-200 shadow-sm">
+          <div className="flex-1 flex flex-col justify-between">
+            {/* Top Profile Chip / Quick Demo Selector */}
+            <div className="px-4 pt-3 space-y-2.5">
+              {profileLoaded && !profile ? (
+                <div className="p-3 bg-[var(--surface)] rounded-2xl border border-[var(--border)] shadow-sm">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-gray-700">
-                      {t(lang, "selectProfile")}
+                    <span className="text-xs font-bold text-[var(--text)]">
+                      {t(uiLang, "selectProfile")}
                     </span>
                     <button
+                      type="button"
                       onClick={() => setShowOnboarding(true)}
-                      className="text-xs font-bold text-brand underline"
+                      className="text-xs font-bold text-[var(--brand)] underline"
                     >
-                      + {t(lang, "profile")}
+                      + {t(uiLang, "profile")}
                     </button>
                   </div>
                   <div className="grid grid-cols-3 gap-1.5">
                     {DEMO_PROFILES.map((p) => (
                       <button
                         key={p.id}
+                        type="button"
                         onClick={() => handleSelectDemoProfile(p)}
-                        className="p-2 rounded-xl border border-gray-200 hover:border-brand hover:bg-orange-50 text-left transition-colors"
+                        className="min-h-[56px] p-2 rounded-xl border border-[var(--border)] hover:border-[var(--brand)] bg-[var(--surface-2)] text-left transition"
                       >
-                        <div className="font-bold text-xs text-gray-900 truncate">{p.name}</div>
-                        <div className="text-[11px] text-gray-600 truncate">
+                        <div className="font-bold text-xs text-[var(--text)] truncate">
+                          {p.name}
+                        </div>
+                        <div className="text-[11px] text-[var(--muted)] truncate">
                           {p.labs.hba1c
                             ? `HbA1c ${p.labs.hba1c}`
                             : p.labs.bp
@@ -587,183 +841,355 @@ export default function HomePage() {
                     ))}
                   </div>
                 </div>
-              </div>
-            ) : profile ? (
-              <div className="w-full px-4 mb-2 flex items-center justify-between">
-                <span className="text-xs px-3 py-1 rounded-full bg-orange-100 text-orange-900 font-semibold">
-                  {profile.name} ·{" "}
-                  {profile.conditions.map((c) => t(lang, c)).join(", ")}
-                  {profile.allergies.length > 0 ? ` · ⚠️ ${profile.allergies[0]}` : ""}
-                </span>
-                <button
-                  onClick={() => setShowOnboarding(true)}
-                  className="text-xs text-brand font-semibold underline"
-                >
-                  {t(lang, "editProfile")}
-                </button>
-              </div>
-            ) : null}
+              ) : profile ? (
+                <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <UserCircle className="w-5 h-5 text-[var(--brand)] flex-shrink-0" />
+                    <span className="text-sm font-semibold text-[var(--text)] truncate">
+                      {profile.name} · {profile.conditions.map((c) => t(uiLang, c)).join(", ")}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowOnboarding(true)}
+                    className="text-xs font-bold text-[var(--brand)] px-2 py-1 rounded-lg hover:bg-[var(--brand-soft)] flex-shrink-0"
+                  >
+                    {t(uiLang, "changeProfile")}
+                  </button>
+                </div>
+              ) : null}
 
-            {/* Demo Mode Panel */}
-            {demoMode && (
-              <div className="w-full px-4 mb-3">
-                <div className="p-3 bg-indigo-50 border border-indigo-200 rounded-2xl space-y-2">
+              {/* Demo Mode Bar */}
+              {demoMode && (
+                <div className="p-3 bg-[var(--surface)] border border-[var(--brand)]/40 rounded-2xl space-y-2 shadow-sm">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-indigo-900">
-                      {t(lang, "demoMode")} (Telugu &amp; Hindi)
+                    <span className="text-xs font-bold text-[var(--brand)]">
+                      {t(uiLang, "demoMode")}
                     </span>
                     <button
+                      type="button"
                       onClick={runDemoSequence}
                       disabled={demoRunning}
-                      className="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 disabled:opacity-50"
+                      className="min-h-[36px] inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[var(--brand)] text-white text-xs font-bold disabled:opacity-50"
                     >
-                      {demoRunning ? t(lang, "processing") : `▶ ${t(lang, "runDemo")}`}
+                      <Play className="w-3.5 h-3.5" />
+                      <span>{demoRunning ? t(uiLang, "thinking") : t(uiLang, "runDemo")}</span>
                     </button>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {DEMO_SCRIPT.map((step, i) => (
                       <button
                         key={i}
-                        onClick={() => handleRunDemoStep(step)}
-                        className="text-xs px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-900 font-medium hover:bg-indigo-100"
+                        type="button"
+                        onClick={() => {
+                          demoAbortRef.current = true;
+                          setDemoRunning(false);
+                          if (!profile) handleSelectDemoProfile(DEMO_PROFILES[0]);
+                          processQuery(step.text, false);
+                        }}
+                        className="text-xs px-2.5 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] font-medium hover:border-[var(--brand)]"
                       >
                         {step.label}
                       </button>
                     ))}
                   </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* Central Large Mic Button */}
-            <div className="mt-4">
-              <MicButton
-                listening={speechState.listening}
-                onClick={handleMicClick}
-                disabled={micDenied}
-                label={t(lang, "tapToSpeak")}
-              />
-            </div>
-
-            <p className="mt-3 text-gray-700 font-semibold text-base">
-              {speechState.listening
-                ? t(lang, "listening")
-                : uiState === "processing"
-                ? t(lang, "processing")
-                : t(lang, "tapToSpeak")}
-            </p>
-
-            {/* Spoken/visible errors & notices */}
-            {!voiceAvailable && (
-              <p className="mt-2 text-xs text-amber-700 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200 text-center mx-4">
-                {t(lang, "noVoice")}
-              </p>
-            )}
-            {micDenied && (
-              <p className="mt-2 text-xs text-red-700 bg-red-50 px-3 py-1.5 rounded-xl border border-red-200 text-center mx-4">
-                {t(lang, "micDenied")}
-              </p>
-            )}
-            {statusNotice && !micDenied && (
-              <p className="mt-2 text-xs text-blue-800 bg-blue-50 px-3 py-1.5 rounded-xl border border-blue-200 text-center mx-4">
-                {statusNotice}
-              </p>
-            )}
-
-            <div className="w-full">
-              <TranscriptDisplay
-                interim={speechState.interimTranscript}
-                final={currentQuestion ? `"${currentQuestion}"` : ""}
-                processing={uiState === "processing"}
-              />
-            </div>
-
-            {uiState === "confirm" && confirmOptions && (
-              <div className="w-full">
-                <ConfirmFood
-                  options={confirmOptions}
-                  lang={lang}
-                  onSelect={handleConfirmFood}
-                />
-              </div>
-            )}
-
-            {uiState === "result" && currentResult && (
-              <div className="w-full">
-                <VerdictCard
-                  result={currentResult}
-                  foodName={currentFoodName}
-                  lang={lang}
-                  speaking={speaking}
-                  onReplay={() => {
-                    stop();
-                    speakWithOptionalReopen(replayText, 0.85, false);
-                  }}
-                  onSlower={() => {
-                    stop();
-                    speakWithOptionalReopen(replayText, 0.7, false);
-                  }}
-                />
-              </div>
-            )}
-
-            <div className="w-full mt-2">
-              <TextInput
-                lang={lang}
-                onSubmit={(txt) => processQuery(txt, undefined, false)}
-                disabled={speechState.listening || uiState === "processing"}
-              />
-            </div>
-
-            {/* Voice-first example chips */}
-            {uiState === "idle" && (
-              <div className="w-full px-4 mt-3">
-                <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1.5">
-                  Try saying
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    "Can I eat mango?",
-                    "I had 3 idlis and sambar for breakfast",
-                    "My fasting sugar is 148",
-                    "I walked for 20 minutes",
-                    "What can I snack on?",
-                  ].map((prompt) => (
-                    <button
-                      key={prompt}
-                      onClick={() => processQuery(prompt, undefined, false)}
-                      className="text-xs px-2.5 py-1 rounded-full bg-white border border-gray-200 text-gray-700 hover:border-brand hover:bg-orange-50 transition-colors"
-                    >
-                      &ldquo;{prompt}&rdquo;
-                    </button>
-                  ))}
+              {/* Voice not installed dismissible notice */}
+              {!voiceAvailable && uiLang === "te" && showNoVoiceNotice && (
+                <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-between gap-2 text-xs text-[var(--text)]">
+                  <span>{t(uiLang, "noVoice")}</span>
+                  <button
+                    type="button"
+                    onClick={() => setShowNoVoiceNotice(false)}
+                    aria-label={t(uiLang, "dismiss")}
+                    className="p-1"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
                 </div>
+              )}
+            </div>
+
+            {/* Conversation Thread */}
+            <div className="flex-1 px-4 py-3 space-y-3">
+              {messages.length === 0 ? (
+                <div className="p-5 rounded-3xl bg-[var(--surface)] border border-[var(--border)] text-center space-y-3 shadow-sm">
+                  <Sparkles className="w-7 h-7 text-[var(--brand)] mx-auto" />
+                  <div>
+                    <h2 className="font-bold text-lg text-[var(--text)]">
+                      {t(uiLang, "emptyTitle")}
+                    </h2>
+                    <p className="text-sm text-[var(--muted)] mt-0.5">
+                      {t(uiLang, "emptySubtitle")}
+                    </p>
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    {(["exQ1", "exQ2", "exQ3"] as const).map((key) => {
+                      const q = t(uiLang, key);
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => processQuery(q, false)}
+                          className="min-h-[48px] px-4 py-2.5 rounded-2xl bg-[var(--brand-soft)] border border-[var(--brand)]/30 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)] transition"
+                        >
+                          {q}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                messages.map((m) =>
+                  m.role === "user" ? (
+                    <div key={m.id} className="flex justify-end">
+                      <div className="max-w-[82%] px-4 py-2.5 rounded-2xl rounded-br-sm bg-[var(--brand)] text-white text-base font-medium shadow-sm">
+                        {m.text}
+                      </div>
+                    </div>
+                  ) : m.kind === "meal_plan" && m.mealPlan ? (
+                    <div key={m.id} className="max-w-[98%]">
+                      <MealCard
+                        plan={m.mealPlan}
+                        initialIndex={m.activeOptionIndex ?? 0}
+                        lang={m.lang}
+                        romanizedText={m.romanizedText}
+                        showRomanized={showTeRom}
+                        speaking={speaking}
+                        onSelectMealSlot={(slot) => processQuery(`what to eat for ${slot}`, false)}
+                        onLogOption={(idx) => {
+                          convStateRef.current = {
+                            ...convStateRef.current,
+                            activeOptionIndex: idx,
+                          };
+                          processQuery("I'll have this", false);
+                        }}
+                        onRefine={(q) => processQuery(q, false)}
+                        onReplay={(idx) => {
+                          const opt = m.mealPlan!.options[idx];
+                          const txt = opt
+                            ? `${opt.title}. ${opt.reason}`
+                            : m.replayText || m.text;
+                          stop();
+                          speakMessage(txt, m.lang, 0.85, false);
+                        }}
+                        onSlower={(idx) => {
+                          const opt = m.mealPlan!.options[idx];
+                          const txt = opt
+                            ? `${opt.title}. ${opt.reason}`
+                            : m.replayText || m.text;
+                          stop();
+                          speakMessage(txt, m.lang, 0.7, false);
+                        }}
+                      />
+                    </div>
+                  ) : m.kind === "quantity" && m.quantityGuidance ? (
+                    <div key={m.id} className="max-w-[96%]">
+                      <QuantityCard
+                        guidance={m.quantityGuidance}
+                        lang={m.lang}
+                        showRomanized={showTeRom}
+                        speaking={speaking}
+                        onReplay={() => {
+                          stop();
+                          speakMessage(m.replayText || m.text, m.lang, 0.85, false);
+                        }}
+                        onSlower={() => {
+                          stop();
+                          speakMessage(m.replayText || m.text, m.lang, 0.7, false);
+                        }}
+                      />
+                    </div>
+                  ) : m.kind === "pairing" && m.pairingGuidance ? (
+                    <div key={m.id} className="max-w-[96%]">
+                      <PairingCard
+                        guidance={m.pairingGuidance}
+                        lang={m.lang}
+                        showRomanized={showTeRom}
+                        speaking={speaking}
+                        onReplay={() => {
+                          stop();
+                          speakMessage(m.replayText || m.text, m.lang, 0.85, false);
+                        }}
+                        onSlower={() => {
+                          stop();
+                          speakMessage(m.replayText || m.text, m.lang, 0.7, false);
+                        }}
+                      />
+                    </div>
+                  ) : m.kind === "verdict" && m.result ? (
+                    <div key={m.id} className="max-w-[96%]">
+                      <VerdictCard
+                        result={m.result}
+                        foodName={m.foodName || ""}
+                        lang={m.lang}
+                        romanizedText={m.romanizedText}
+                        showRomanized={showTeRom}
+                        speaking={speaking}
+                        onReplay={() => {
+                          stop();
+                          speakMessage(m.replayText || m.text, m.lang, 0.85, false);
+                        }}
+                        onSlower={() => {
+                          stop();
+                          speakMessage(m.replayText || m.text, m.lang, 0.7, false);
+                        }}
+                        onSelectAlternative={(altName) => processQuery(altName, false)}
+                        onAskQuantity={() => processQuery("how many?", false)}
+                        onAskPairing={() => processQuery("with which curry?", false)}
+                      />
+                    </div>
+                  ) : m.kind === "confirm" && m.confirmOptions ? (
+                    <div key={m.id} className="max-w-[94%]">
+                      <ConfirmFood
+                        options={m.confirmOptions}
+                        lang={m.lang}
+                        onSelect={(food) => handleConfirmFood(m.id, food)}
+                      />
+                    </div>
+                  ) : (
+                    <div key={m.id} className="flex justify-start">
+                      <div className="max-w-[88%] p-4 rounded-2xl rounded-bl-sm bg-[var(--surface)] border border-[var(--border)] shadow-sm space-y-2">
+                        <p className="text-[19px] leading-relaxed text-[var(--text)]">{m.text}</p>
+                        {showTeRom && m.romanizedText && (
+                          <p className="text-sm italic text-[var(--muted)]">{m.romanizedText}</p>
+                        )}
+                        {m.kind === "meal_clarify" && m.mealClarifySlots && (
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            {m.mealClarifySlots.map((slot) => {
+                              const label =
+                                slot === "breakfast"
+                                  ? t(m.lang, "slotBreakfast")
+                                  : slot === "lunch"
+                                  ? t(m.lang, "slotLunch")
+                                  : slot === "snack"
+                                  ? t(m.lang, "slotSnack")
+                                  : t(m.lang, "slotDinner");
+                              return (
+                                <button
+                                  key={slot}
+                                  type="button"
+                                  onClick={() => processQuery(`what to eat for ${slot}`, false)}
+                                  className="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-sm font-semibold text-[var(--brand)]"
+                                >
+                                  {label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                        {m.kind === "clarify" && m.suggestions && (
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            {m.suggestions.map((f) => {
+                              const label = f.names[m.lang] || f.names.en;
+                              return (
+                                <button
+                                  key={f.id}
+                                  type="button"
+                                  onClick={() => processQuery(label, false)}
+                                  className="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-sm font-semibold text-[var(--brand)]"
+                                >
+                                  {label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )
+                )
+              )}
+
+              {(speechState.interimTranscript || processing) && (
+                <TranscriptDisplay
+                  interim={speechState.interimTranscript}
+                  processing={processing}
+                />
+              )}
+
+              <div ref={threadEndRef} />
+            </div>
+
+            {/* Mic + Speak-In Switch + Sticky Text Input */}
+            <div className="px-4 pb-3 pt-2 space-y-2.5 bg-[var(--bg)] border-t border-[var(--border)]">
+              {(micDenied || statusNotice) && (
+                <div className="p-2.5 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-[var(--text)] flex items-center justify-between gap-2">
+                  <span>{micDenied ? t(uiLang, "micDenied") : statusNotice}</span>
+                  {lowConfRetryLang && (
+                    <button
+                      type="button"
+                      onClick={handleRetryOtherLang}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--brand)] text-white font-bold flex-shrink-0"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>
+                        {t(uiLang, "tryOtherLang", {
+                          lang: lowConfRetryLang === "te" ? "తెలుగు" : "English",
+                        })}
+                      </span>
+                    </button>
+                  )}
+                </div>
+              )}
+
+              <div className="flex items-center justify-between gap-3">
+                {/* One-tap Speak-in switch */}
+                <div className="flex flex-col gap-1">
+                  <span className="text-[11px] font-semibold text-[var(--muted)]">
+                    {t(uiLang, "speakInLabel")}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSpeechLang((s) => (s === "te" ? "en" : "te"))}
+                    className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs font-bold text-[var(--text)]"
+                  >
+                    {speechLang === "te" ? "తెలుగు" : "English"}
+                  </button>
+                </div>
+
+                <div className="flex flex-col items-center">
+                  <MicButton
+                    listening={speechState.listening}
+                    speaking={speaking}
+                    onClick={handleMicClick}
+                    disabled={micDenied}
+                    label={t(uiLang, "tapToSpeak")}
+                  />
+                  <span className="mt-1.5 text-xs font-semibold text-[var(--muted)]">
+                    {stateLabel}
+                  </span>
+                </div>
+
+                <div className="w-20" />
               </div>
-            )}
+
+              <TextInput
+                lang={uiLang}
+                onSubmit={(txt) => processQuery(txt, false)}
+                disabled={speechState.listening || processing}
+              />
+            </div>
           </div>
         )}
 
         {tab === "today" && (
           <TodayDiaryView
             data={companionData}
-            lang={lang}
-            onSpeakSummary={(txt) => {
-              stop();
-              speakWithOptionalReopen(txt, 0.85, false);
-            }}
+            lang={uiLang}
+            onSpeakSummary={(summary) => speakMessage(summary, uiLang, 0.85, false)}
             onRemoveMeal={(id) => {
               setCompanionData((prev) => {
-                const next: CompanionData = {
-                  ...prev,
-                  meals: prev.meals.filter((m) => m.id !== id),
-                };
+                const next = { ...prev, meals: prev.meals.filter((m) => m.id !== id) };
                 saveCompanionData(next);
                 return next;
               });
             }}
-            onQuickPrompt={(prompt) => {
+            onQuickPrompt={(q) => {
               setTab("home");
-              processQuery(prompt, undefined, false);
+              processQuery(q, false);
             }}
           />
         )}
@@ -771,50 +1197,52 @@ export default function HomePage() {
         {tab === "history" && (
           <HistoryView
             items={history}
-            lang={lang}
+            lang={uiLang}
             onSelect={(item) => {
-              setCurrentResult(item.result);
-              setCurrentFoodName(item.foodName);
-              setCurrentQuestion(item.question);
-              setReplayText(
-                `${item.foodName}: ${t(lang, item.result.verdict)}. ${item.result.reason}`
-              );
+              setMessages((prev) => [
+                ...prev,
+                {
+                  id: `hist-${Date.now()}`,
+                  role: "assistant",
+                  kind: "verdict",
+                  lang: uiLang,
+                  text: item.result.reason,
+                  foodName: item.foodName,
+                  result: item.result,
+                  replayText: `${item.foodName}: ${t(uiLang, item.result.verdict)}. ${item.result.reason}`,
+                },
+              ]);
               setTab("home");
-              setUiState("result");
             }}
           />
         )}
 
         {tab === "settings" && (
           <div className="p-4 space-y-4">
-            <h2 className="text-xl font-bold text-gray-900">{t(lang, "settings")}</h2>
+            <h2 className="text-xl font-bold text-[var(--text)]">{t(uiLang, "settings")}</h2>
 
-            {/* Profile Card */}
-            <div className="p-4 bg-white rounded-2xl border border-gray-200 space-y-2">
+            <div className="p-4 bg-[var(--surface)] rounded-2xl border border-[var(--border)] space-y-2">
               <div className="flex items-center justify-between">
-                <p className="font-bold text-gray-900">{t(lang, "profile")}</p>
+                <p className="font-bold text-[var(--text)]">{t(uiLang, "profile")}</p>
                 <button
+                  type="button"
                   onClick={() => setShowOnboarding(true)}
-                  className="text-xs font-bold text-brand underline"
+                  className="text-xs font-bold text-[var(--brand)] underline"
                 >
-                  {t(lang, "editProfile")}
+                  {t(uiLang, "editProfile")}
                 </button>
               </div>
               {profile ? (
-                <div className="text-sm text-gray-700 space-y-1">
+                <div className="text-sm text-[var(--text)] space-y-1">
                   <p className="font-semibold">{profile.name}</p>
-                  <p>
-                    {profile.conditions.map((c) => t(lang, c)).join(", ") || "None"}
+                  <p className="text-[var(--muted)]">
+                    {profile.conditions.map((c) => t(uiLang, c)).join(", ") || t(uiLang, "none")}
                   </p>
-                  {profile.medications.length > 0 && (
-                    <p className="text-xs text-gray-600">
-                      {t(lang, "profileMeds")}: {profile.medications.join(", ")}
-                    </p>
-                  )}
-                  <p className="text-xs text-gray-600">
+                  <p className="text-xs text-[var(--muted)]">
                     {[
                       profile.labs.hba1c && `HbA1c ${profile.labs.hba1c}`,
-                      profile.labs.fastingSugar && `Sugar ${profile.labs.fastingSugar}`,
+                      profile.labs.fastingSugar &&
+                        `${t(uiLang, "profileFastingSugar")} ${profile.labs.fastingSugar}`,
                       profile.labs.bp && `BP ${profile.labs.bp}`,
                       profile.labs.ldl && `LDL ${profile.labs.ldl}`,
                     ]
@@ -822,94 +1250,147 @@ export default function HomePage() {
                       .join(" · ")}
                   </p>
                   {profile.allergies.length > 0 && (
-                    <p className="text-xs text-red-700 font-semibold">
-                      {t(lang, "profileAllergies")}: {profile.allergies.join(", ")}
+                    <p className="text-xs text-red-600 font-semibold">
+                      {t(uiLang, "profileAllergies")}: {profile.allergies.join(", ")}
                     </p>
                   )}
                 </div>
               ) : (
-                <p className="text-xs text-amber-700">{t(lang, "profileMissing")}</p>
+                <p className="text-xs text-amber-600">{t(uiLang, "profileMissing")}</p>
               )}
             </div>
 
-            {/* Language Selector */}
-            <div className="p-4 bg-white rounded-2xl border border-gray-200">
-              <p className="font-bold mb-2 text-gray-900">{t(lang, "language")}</p>
-              <div className="grid grid-cols-2 gap-2">
-                {LANGUAGES.map((l) => (
+            <div className="p-4 bg-[var(--surface)] rounded-2xl border border-[var(--border)] space-y-2">
+              <p className="font-bold text-[var(--text)]">{t(uiLang, "language")}</p>
+              <div className="grid grid-cols-3 gap-2">
+                {(
+                  [
+                    { key: "auto", label: t(uiLang, "modeAuto") },
+                    { key: "te", label: "తెలుగు" },
+                    { key: "en", label: "English" },
+                  ] as const
+                ).map((opt) => (
                   <button
-                    key={l.code}
-                    onClick={() => setLang(l.code)}
-                    className={`py-2 px-3 rounded-xl border-2 font-semibold text-sm transition-colors ${
-                      lang === l.code
-                        ? "border-brand bg-brand text-white"
-                        : "border-gray-200 bg-white text-gray-800"
+                    key={opt.key}
+                    type="button"
+                    onClick={() => handleModeChange(opt.key)}
+                    className={`min-h-[48px] py-2 px-3 rounded-xl border-2 font-bold text-sm ${
+                      langMode === opt.key
+                        ? "border-[var(--brand)] bg-[var(--brand)] text-white"
+                        : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
                     }`}
                   >
-                    {l.label}
+                    {opt.label}
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Mic auto-reopen toggle */}
-            <div className="p-4 bg-white rounded-2xl border border-gray-200 flex items-center justify-between">
-              <span className="text-sm font-semibold text-gray-800">
-                {autoReopenMic ? t(lang, "autoReopenOn") : t(lang, "autoReopenOff")}
-              </span>
-              <button
-                onClick={() => setAutoReopenMic((v) => !v)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold ${
-                  autoReopenMic ? "bg-brand text-white" : "bg-gray-200 text-gray-700"
-                }`}
-              >
-                {autoReopenMic ? "ON" : "OFF"}
-              </button>
-            </div>
-
-            {/* Optional Providers Status (always shows key not set when keyless) */}
-            <div className="p-4 bg-white rounded-2xl border border-gray-200 space-y-2">
-              <p className="font-bold text-gray-900 text-sm">{t(lang, "optionalProviders")}</p>
-              <div className="text-xs flex justify-between items-center">
-                <span className="text-gray-700">{t(lang, "sarvamStatus")}</span>
-                <span
-                  className={`px-2 py-0.5 rounded-full font-semibold ${
-                    providerStatus.sarvamConfigured
-                      ? "bg-green-100 text-green-800"
-                      : "bg-gray-100 text-gray-700"
+            <div className="p-4 bg-[var(--surface)] rounded-2xl border border-[var(--border)] space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-semibold text-[var(--text)]">
+                  {t(uiLang, "showTeRomLabel")}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowTeRom((v) => !v)}
+                  className={`min-w-[60px] min-h-[40px] px-3 py-1 rounded-xl text-xs font-bold ${
+                    showTeRom
+                      ? "bg-[var(--brand)] text-white"
+                      : "bg-[var(--surface-2)] text-[var(--muted)]"
                   }`}
                 >
+                  {showTeRom ? "ON" : "OFF"}
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-semibold text-[var(--text)]">
+                  {autoReopenMic ? t(uiLang, "autoReopenOn") : t(uiLang, "autoReopenOff")}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setAutoReopenMic((v) => !v)}
+                  className={`min-w-[60px] min-h-[40px] px-3 py-1 rounded-xl text-xs font-bold ${
+                    autoReopenMic
+                      ? "bg-[var(--brand)] text-white"
+                      : "bg-[var(--surface-2)] text-[var(--muted)]"
+                  }`}
+                >
+                  {autoReopenMic ? "ON" : "OFF"}
+                </button>
+              </div>
+            </div>
+
+            <div className="p-4 bg-[var(--surface)] rounded-2xl border border-[var(--border)] space-y-2">
+              <p className="font-bold text-[var(--text)] text-sm">
+                {t(uiLang, "optionalProviders")}
+              </p>
+              <div className="text-xs flex justify-between items-center gap-2">
+                <span className="text-[var(--muted)]">{t(uiLang, "sarvamStatus")}</span>
+                <span className="px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--text)] font-semibold">
                   {providerStatus.sarvamConfigured
-                    ? t(lang, "keyActive")
-                    : t(lang, "keyNotSetShort")}
+                    ? t(uiLang, "keyActive")
+                    : t(uiLang, "keyNotSetShort")}
                 </span>
               </div>
-              <div className="text-xs flex justify-between items-center">
-                <span className="text-gray-700">{t(lang, "llmStatus")}</span>
-                <span
-                  className={`px-2 py-0.5 rounded-full font-semibold ${
-                    providerStatus.llmConfigured
-                      ? "bg-green-100 text-green-800"
-                      : "bg-gray-100 text-gray-700"
-                  }`}
-                >
+              <div className="text-xs flex justify-between items-center gap-2">
+                <span className="text-[var(--muted)]">{t(uiLang, "llmStatus")}</span>
+                <span className="px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--text)] font-semibold">
                   {providerStatus.llmConfigured
-                    ? t(lang, "keyActive")
-                    : t(lang, "keyNotSetShort")}
+                    ? t(uiLang, "keyActive")
+                    : t(uiLang, "keyNotSetShort")}
                 </span>
               </div>
             </div>
 
-            {/* Delete My Data */}
             <button
+              type="button"
               onClick={handleDeleteData}
-              className="w-full py-3 rounded-2xl border-2 border-red-300 text-red-700 font-bold hover:bg-red-50 transition-colors"
+              className="w-full min-h-[56px] py-3 rounded-2xl border-2 border-red-500/40 text-red-600 font-bold hover:bg-red-500/10 transition"
             >
-              {t(lang, "deleteData")}
+              {t(uiLang, "deleteData")}
             </button>
           </div>
         )}
       </main>
+
+      {/* Bottom Tab Bar (Voice | Today | History | Settings) */}
+      <nav
+        aria-label="Primary"
+        className="safe-pb bg-[var(--surface)] border-t border-[var(--border)] grid grid-cols-4"
+      >
+        {(
+          [
+            { key: "home", label: t(uiLang, "tabVoice"), Icon: Mic },
+            {
+              key: "today",
+              label:
+                todayMealsCount > 0
+                  ? `${t(uiLang, "tabToday")} (${todayMealsCount})`
+                  : t(uiLang, "tabToday"),
+              Icon: CalendarDays,
+            },
+            { key: "history", label: t(uiLang, "tabHistory"), Icon: HistoryIcon },
+            { key: "settings", label: t(uiLang, "tabSettings"), Icon: SettingsIcon },
+          ] as const
+        ).map(({ key, label, Icon }) => {
+          const active = tab === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setTab(key)}
+              className={`min-h-[60px] flex flex-col items-center justify-center gap-1 py-2 text-xs font-bold transition ${
+                active ? "text-[var(--brand)]" : "text-[var(--muted)] hover:text-[var(--text)]"
+              }`}
+            >
+              <Icon className={`w-5 h-5 ${active ? "stroke-[2.5]" : ""}`} />
+              <span>{label}</span>
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 }

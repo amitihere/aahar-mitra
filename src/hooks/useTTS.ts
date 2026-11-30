@@ -14,7 +14,7 @@ export function useTTS(bcp47: string) {
     }
     const list = window.speechSynthesis.getVoices();
     voicesRef.current = list;
-    if (list.length === 0) return; // voices may still be loading asynchronously
+    if (list.length === 0) return;
     const langPrefix = bcp47.split("-")[0].toLowerCase();
     const match = list.some(
       (v) =>
@@ -38,7 +38,7 @@ export function useTTS(bcp47: string) {
   }, [checkVoices]);
 
   const speak = useCallback(
-    (text: string, rate?: number, onEnd?: () => void) => {
+    (text: string, rate?: number, onEnd?: () => void, bcp47Override?: string) => {
       if (typeof window === "undefined" || !window.speechSynthesis) {
         setVoiceAvailable(false);
         onEnd?.();
@@ -46,25 +46,26 @@ export function useTTS(bcp47: string) {
       }
       window.speechSynthesis.cancel();
 
+      const targetLang = bcp47Override || bcp47;
       const voices = window.speechSynthesis.getVoices();
-      const langPrefix = bcp47.split("-")[0].toLowerCase();
-      const exact = voices.find((v) => v.lang.toLowerCase() === bcp47.toLowerCase());
+      const langPrefix = targetLang.split("-")[0].toLowerCase();
+      const exact = voices.find((v) => v.lang.toLowerCase() === targetLang.toLowerCase());
       const prefix = voices.find((v) => v.lang.toLowerCase().startsWith(langPrefix));
       const chosenVoice = exact || prefix;
 
       if (voices.length > 0 && !chosenVoice) {
         setVoiceAvailable(false);
-        onEnd?.();
-        return;
+      } else if (chosenVoice) {
+        setVoiceAvailable(true);
       }
 
       const utt = new SpeechSynthesisUtterance(text);
-      utt.lang = bcp47;
+      utt.lang = targetLang;
       utt.rate = rate ?? rateRef.current;
       utt.pitch = 1;
+      // Only assign utt.voice when it matches the target language so English voice never hijacks Telugu
       if (chosenVoice) {
         utt.voice = chosenVoice;
-        setVoiceAvailable(true);
       }
 
       utt.onstart = () => setSpeaking(true);
@@ -74,7 +75,6 @@ export function useTTS(bcp47: string) {
       };
       utt.onerror = () => {
         setSpeaking(false);
-        setVoiceAvailable(false);
         onEnd?.();
       };
 
