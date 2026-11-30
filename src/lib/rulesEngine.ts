@@ -3,6 +3,11 @@ import type { UserProfile } from "./profileStore";
 import { getFoodById } from "./foodDb";
 import rulesJson from "@/data/rules.json";
 import { t, LangCode } from "@/i18n";
+import type { DecisionProvenance } from "@/features/health-records/domain/types"; // [health-records]
+import {
+  evaluateDocumentDietaryRestriction,
+  resolveDecisionProvenance,
+} from "@/features/health-records/domain/grounding"; // [health-records]
 
 export type Verdict = "safe" | "limit" | "avoid";
 
@@ -15,6 +20,9 @@ export interface RulesResult {
   safetyEscalation: boolean;
   unknownFood: boolean;
   profileWarning?: boolean;
+  sourceDocId?: string; // [health-records]
+  provenance?: DecisionProvenance; // [health-records]
+  noConfirmedReport?: boolean; // [health-records]
   rulesNotice: string;
 }
 
@@ -243,6 +251,7 @@ export function evaluateFood(
       safetyEscalation: false,
       unknownFood: false,
       profileWarning: true,
+      noConfirmedReport: true, // [health-records]
       rulesNotice,
     };
   }
@@ -263,6 +272,24 @@ export function evaluateFood(
       safetyEscalation: false,
       unknownFood: false,
       profileWarning: isMissingOrStale,
+      rulesNotice,
+    };
+  }
+
+  // [health-records] Doctor dietary instructions from confirmed documents act as hard constraints
+  const docRestriction = evaluateDocumentDietaryRestriction(food, profile, safeLang);
+  if (docRestriction?.restricted) {
+    const safeAlts = getSafeAlternativeNames(food.alternatives, profile, safeLang);
+    return {
+      verdict: "avoid",
+      reason: docRestriction.reason,
+      portion: t(safeLang, "none"),
+      alternatives: safeAlts,
+      allergyAlert: false,
+      safetyEscalation: false,
+      unknownFood: false,
+      profileWarning: isMissingOrStale,
+      sourceDocId: profile.labsSource?.documentId,
       rulesNotice,
     };
   }
@@ -295,6 +322,17 @@ export function evaluateFood(
     reasons.unshift(t(safeLang, "profileStaleNotice"));
   }
 
+  // [health-records] Attach confirmed report provenance & stale (>90d) check
+  const prov = resolveDecisionProvenance(profile, safeLang);
+  if (prov.hasConfirmedReport && prov.provenance) {
+    if (prov.staleText) {
+      reasons.unshift(prov.staleText);
+    }
+    if (prov.citationText) {
+      reasons.unshift(prov.citationText);
+    }
+  }
+
   const safeAlts = getSafeAlternativeNames(food.alternatives, profile, safeLang);
 
   return {
@@ -305,7 +343,10 @@ export function evaluateFood(
     allergyAlert: false,
     safetyEscalation: false,
     unknownFood: false,
-    profileWarning: isMissingOrStale,
+    profileWarning: isMissingOrStale || Boolean(prov.provenance?.isStale),
+    sourceDocId: prov.provenance?.sourceDocId,
+    provenance: prov.provenance,
+    noConfirmedReport: !prov.hasConfirmedReport,
     rulesNotice,
   };
 }

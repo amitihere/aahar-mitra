@@ -13,7 +13,12 @@ import {
   WifiOff,
   RotateCcw,
   Sparkles,
+  FileText,
 } from "lucide-react";
+import { isHealthRecordsEnabled } from "@/features/health-records/featureFlag"; // [health-records]
+import RecordsTab from "@/features/health-records/ui/RecordsTab"; // [health-records]
+import { clearAllHealthDocuments } from "@/features/health-records/application/recordsStore"; // [health-records]
+import { runDemoSampleReportFlow } from "@/features/health-records/application/demoHelper"; // [health-records]
 import { useSpeech } from "@/hooks/useSpeech";
 import { useTTS } from "@/hooks/useTTS";
 import BrandLogo from "@/components/BrandLogo";
@@ -57,7 +62,7 @@ import { evaluateFood, RulesResult } from "@/lib/rulesEngine";
 import type { FoodEntry } from "@/lib/foodDb";
 import type { ConversationContextTurn } from "@/lib/providers/types";
 
-type Tab = "home" | "today" | "history" | "settings";
+type Tab = "home" | "today" | "records" | "history" | "settings"; // [health-records] added "records"
 type LangMode = "auto" | "te" | "en";
 
 interface ChatMessage {
@@ -85,6 +90,7 @@ interface ChatMessage {
   mealClarifySlots?: MealSlot[];
   suggestions?: FoodEntry[];
   confirmOptions?: [FoodEntry, FoodEntry];
+  sourceDocId?: string; // [health-records]
   replayText?: string;
 }
 
@@ -123,6 +129,10 @@ export default function HomePage() {
     readings: [],
     activities: [],
   });
+  const [recordsNav, setRecordsNav] = useState<{
+    openDocId?: string | null;
+    openCaptureMode?: "camera" | "upload" | "sample" | null;
+  }>({}); // [health-records]
 
   const [demoMode, setDemoMode] = useState(false);
   const [demoRunning, setDemoRunning] = useState(false);
@@ -334,6 +344,7 @@ export default function HomePage() {
             romanizedText: response.romanizedText,
             mealPlan: response.mealPlan,
             activeOptionIndex: response.activeOptionIndex ?? 0,
+            sourceDocId: response.sourceDocId,
             replayText: response.spokenText,
           },
         ]);
@@ -408,6 +419,10 @@ export default function HomePage() {
             replayText: response.spokenText,
           },
         ]);
+        if (response.navigateToRecords && isHealthRecordsEnabled()) {
+          setRecordsNav({ openCaptureMode: "upload" });
+          setTab("records");
+        }
         speakMessage(response.spokenText, replyLang, 0.85, allowMicReopen);
         return;
       }
@@ -657,6 +672,7 @@ export default function HomePage() {
 
   const handleDeleteData = async () => {
     await deleteProfile().catch(() => {});
+    await clearAllHealthDocuments().catch(() => {}); // [health-records]
     clearCompanionData();
     clearConversationState();
     convStateRef.current = createEmptyConversationState(uiLang);
@@ -671,8 +687,18 @@ export default function HomePage() {
   const runDemoSequence = async () => {
     demoAbortRef.current = false;
     setDemoRunning(true);
-    if (!profile) {
+    let activeProfile = profile;
+    if (!activeProfile) {
+      activeProfile = { ...DEMO_PROFILES[0], consentGiven: true, updatedAt: Date.now() };
       await handleSelectDemoProfile(DEMO_PROFILES[0]);
+    }
+    if (isHealthRecordsEnabled() && !demoAbortRef.current) {
+      setTab("records");
+      await new Promise((r) => setTimeout(r, 900));
+      activeProfile = await runDemoSampleReportFlow(activeProfile);
+      setProfile(activeProfile);
+      await new Promise((r) => setTimeout(r, 1100));
+      setTab("home");
     }
     for (const step of DEMO_SCRIPT) {
       if (demoAbortRef.current) break;
@@ -958,6 +984,11 @@ export default function HomePage() {
                         romanizedText={m.romanizedText}
                         showRomanized={showTeRom}
                         speaking={speaking}
+                        sourceDocId={m.sourceDocId}
+                        onOpenDocument={(docId) => {
+                          setRecordsNav({ openDocId: docId });
+                          setTab("records");
+                        }}
                         onSelectMealSlot={(slot) => processQuery(`what to eat for ${slot}`, false)}
                         onLogOption={(idx) => {
                           convStateRef.current = {
@@ -1039,6 +1070,11 @@ export default function HomePage() {
                         onSelectAlternative={(altName) => processQuery(altName, false)}
                         onAskQuantity={() => processQuery("how many?", false)}
                         onAskPairing={() => processQuery("with which curry?", false)}
+                        onOpenDocument={(docId) => {
+                          setRecordsNav({ openDocId: docId });
+                          setTab("records");
+                        }}
+                        onOpenRecords={() => setTab("records")}
                       />
                     </div>
                   ) : m.kind === "confirm" && m.confirmOptions ? (
@@ -1190,6 +1226,23 @@ export default function HomePage() {
             onQuickPrompt={(q) => {
               setTab("home");
               processQuery(q, false);
+            }}
+          />
+        )}
+
+        {isHealthRecordsEnabled() && tab === "records" && (
+          <RecordsTab
+            lang={uiLang}
+            profile={profile}
+            llmConfigured={providerStatus.llmConfigured}
+            openDocId={recordsNav.openDocId}
+            openCaptureMode={recordsNav.openCaptureMode}
+            onClearExternalNav={() => setRecordsNav({})}
+            onProfileUpdated={async (nextProfile) => {
+              if (nextProfile) {
+                await saveProfile(nextProfile).catch(() => {});
+              }
+              setProfile(nextProfile);
             }}
           />
         )}
@@ -1355,10 +1408,12 @@ export default function HomePage() {
         )}
       </main>
 
-      {/* Bottom Tab Bar (Voice | Today | History | Settings) */}
+      {/* Bottom Tab Bar */}
       <nav
         aria-label="Primary"
-        className="safe-pb bg-[var(--surface)] border-t border-[var(--border)] grid grid-cols-4"
+        className={`safe-pb bg-[var(--surface)] border-t border-[var(--border)] grid ${
+          isHealthRecordsEnabled() ? "grid-cols-5" : "grid-cols-4"
+        }`}
       >
         {(
           [
@@ -1371,6 +1426,9 @@ export default function HomePage() {
                   : t(uiLang, "tabToday"),
               Icon: CalendarDays,
             },
+            ...(isHealthRecordsEnabled()
+              ? [{ key: "records" as const, label: t(uiLang, "tabRecords"), Icon: FileText }]
+              : []),
             { key: "history", label: t(uiLang, "tabHistory"), Icon: HistoryIcon },
             { key: "settings", label: t(uiLang, "tabSettings"), Icon: SettingsIcon },
           ] as const

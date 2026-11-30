@@ -29,6 +29,7 @@ npm run dev
 - **Deterministic Meal Planner:** Builds 3 ranked complete plate options (`staple` + `protein` + `curry` + `side`) across 87 Indian/Andhra/Telangana foods (`src/data/foods.json`), filtered by allergies, doctor notes, medication interactions, Today's carb/sodium budget, and recently avoided foods.
 - **Quantity & Curry Pairing Engine:** Editable per-food, per-meal, per-tier quantities and pairings in `src/data/rules.json`, labelled *"Prototype defaults, to be reviewed by a dietitian"*.
 - **Today Diary & Budget Bars:** Logs meals via voice or one tap (*"I'll have this"*), tracks carbs & sodium vs daily budget, and lets families copy a daily summary.
+- **Health Records:** Encrypted document scanning, review & report-grounded answers — see [Health Records Design](docs/health-records.md).
 
 ---
 
