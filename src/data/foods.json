@@ -8,7 +8,8 @@
       "ta": "அரிசி",
       "kn": "ಅಕ್ಕಿ ಅನ್ನ",
       "bn": "সাদা ভাত",
-      "mr": "पांढरा भात"
+      "mr": "पांढरा भात",
+      "te-rom": "anna"
     },
     "romanized": [
       "anna",
@@ -33,7 +34,18 @@
     ],
     "tags": [
       "staple",
-      "gluten-free"
+      "gluten-free",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 small katori (100g)",
+      "te": "1 చిన్న గిన్నె (100 గ్రా)",
+      "te-rom": "1 chinna ginne (100g)"
+    },
+    "role": "staple",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -45,7 +57,8 @@
       "ta": "பழுப்பு அரிசி",
       "kn": "ಕಂದು ಅಕ್ಕಿ",
       "bn": "বাদামী চাল",
-      "mr": "तपकिरी तांदूळ"
+      "mr": "तपकिरी तांदूळ",
+      "te-rom": "brown rice"
     },
     "romanized": [
       "brown rice",
@@ -67,7 +80,18 @@
     "tags": [
       "whole-grain",
       "gluten-free",
-      "high-fiber"
+      "high-fiber",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 small katori (100g)",
+      "te": "1 చిన్న గిన్నె (100 గ్రా)",
+      "te-rom": "1 chinna ginne (100g)"
+    },
+    "role": "staple",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -79,7 +103,8 @@
       "ta": "சப்பாத்தி",
       "kn": "ಚಪಾತಿ",
       "bn": "চাপাতি",
-      "mr": "चपाती / पोळी"
+      "mr": "चपाती / पोळी",
+      "te-rom": "chapati"
     },
     "romanized": [
       "chapati",
@@ -108,7 +133,19 @@
     ],
     "tags": [
       "staple",
-      "whole-wheat"
+      "whole-wheat",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 medium chapati (40g)",
+      "te": "1 మధ్యస్థ చపాతీలు (40 గ్రా)",
+      "te-rom": "1 madyastha chapati (40g)"
+    },
+    "role": "staple",
+    "mealTypes": [
+      "lunch",
+      "dinner",
+      "breakfast"
     ]
   },
   {
@@ -120,7 +157,8 @@
       "ta": "கேழ்வரகு ரொட்டி",
       "kn": "ರಾಗಿ ರೊಟ್ಟಿ",
       "bn": "রাগি রুটি",
-      "mr": "नाचणी रोटी"
+      "mr": "नाचणी रोटी",
+      "te-rom": "ragi roti"
     },
     "romanized": [
       "ragi roti",
@@ -145,7 +183,19 @@
       "gluten-free",
       "high-calcium",
       "whole-grain",
-      "diabetic-friendly"
+      "diabetic-friendly",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 medium roti (50g)",
+      "te": "1 మధ్యస్థ రొట్టెలు (50 గ్రా)",
+      "te-rom": "1 madyastha roti (50g)"
+    },
+    "role": "staple",
+    "mealTypes": [
+      "lunch",
+      "dinner",
+      "breakfast"
     ]
   },
   {
@@ -157,7 +207,8 @@
       "ta": "இட்லி",
       "kn": "ಇಡ್ಲಿ",
       "bn": "ইডলি",
-      "mr": "इडली"
+      "mr": "इडली",
+      "te-rom": "idli"
     },
     "romanized": [
       "idli",
@@ -180,7 +231,18 @@
       "steamed",
       "fermented",
       "gluten-free",
-      "low-fat"
+      "low-fat",
+      "veg"
+    ],
+    "portions": {
+      "en": "2 medium idlis (100g)",
+      "te": "2 మధ్యస్థ ఇడ్లీలు (100 గ్రా)",
+      "te-rom": "2 madyastha idlis (100g)"
+    },
+    "role": "staple",
+    "mealTypes": [
+      "breakfast",
+      "dinner"
     ]
   },
   {
@@ -192,7 +254,8 @@
       "ta": "தோசை",
       "kn": "ದೋಸೆ",
       "bn": "ডোসা",
-      "mr": "डोसा"
+      "mr": "डोसा",
+      "te-rom": "dosa"
     },
     "romanized": [
       "dosa",
@@ -214,7 +277,18 @@
     ],
     "tags": [
       "fermented",
-      "gluten-free"
+      "gluten-free",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 plain dosa (100g)",
+      "te": "1 సాదా దోసెలు (100 గ్రా)",
+      "te-rom": "1 plain dosa (100g)"
+    },
+    "role": "staple",
+    "mealTypes": [
+      "breakfast",
+      "dinner"
     ]
   },
   {
@@ -226,7 +300,8 @@
       "ta": "உப்மா",
       "kn": "ಉಪ್ಮ",
       "bn": "উপমা",
-      "mr": "उपमा"
+      "mr": "उपमा",
+      "te-rom": "upma"
     },
     "romanized": [
       "upma",
@@ -251,7 +326,18 @@
     ],
     "tags": [
       "breakfast",
-      "semolina"
+      "semolina",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 small plate (150g)",
+      "te": "1 చిన్న ప్లేట్ (150 గ్రా)",
+      "te-rom": "1 chinna plate (150g)"
+    },
+    "role": "staple",
+    "mealTypes": [
+      "breakfast",
+      "dinner"
     ]
   },
   {
@@ -263,7 +349,8 @@
       "ta": "அவல்",
       "kn": "ಅವಲಕ್ಕಿ",
       "bn": "চিড়া",
-      "mr": "पोहे"
+      "mr": "पोहे",
+      "te-rom": "poha"
     },
     "romanized": [
       "poha",
@@ -288,7 +375,18 @@
     "tags": [
       "breakfast",
       "gluten-free",
-      "light"
+      "light",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 small plate (150g)",
+      "te": "1 చిన్న ప్లేట్ (150 గ్రా)",
+      "te-rom": "1 chinna plate (150g)"
+    },
+    "role": "staple",
+    "mealTypes": [
+      "breakfast",
+      "dinner"
     ]
   },
   {
@@ -300,7 +398,8 @@
       "ta": "துவரம் பருப்பு",
       "kn": "ತೊಗರಿ ಬೇಳೆ",
       "bn": "তুর ডাল",
-      "mr": "तूर डाळ"
+      "mr": "तूर डाळ",
+      "te-rom": "toor dal"
     },
     "romanized": [
       "toor dal",
@@ -324,7 +423,18 @@
     "tags": [
       "protein-rich",
       "gluten-free",
-      "high-fiber"
+      "high-fiber",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 katori cooked (150g)",
+      "te": "1 గిన్నె cooked (150 గ్రా)",
+      "te-rom": "1 ginne cooked (150g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -336,7 +446,8 @@
       "ta": "பாசிப் பருப்பு",
       "kn": "ಮೂಗ ಬೇಳೆ",
       "bn": "মুগ ডাল",
-      "mr": "मूग डाळ"
+      "mr": "मूग डाळ",
+      "te-rom": "moong dal"
     },
     "romanized": [
       "moong dal",
@@ -361,7 +472,18 @@
       "protein-rich",
       "gluten-free",
       "easy-to-digest",
-      "diabetic-friendly"
+      "diabetic-friendly",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 katori cooked (150g)",
+      "te": "1 గిన్నె cooked (150 గ్రా)",
+      "te-rom": "1 ginne cooked (150g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -373,7 +495,8 @@
       "ta": "சிவப்பு பருப்பு",
       "kn": "ಮಸೂರ ಬೇಳೆ",
       "bn": "মসুর ডাল",
-      "mr": "मसूर डाळ"
+      "mr": "मसूर डाळ",
+      "te-rom": "masoor dal"
     },
     "romanized": [
       "masoor dal",
@@ -396,7 +519,18 @@
     "tags": [
       "protein-rich",
       "gluten-free",
-      "iron-rich"
+      "iron-rich",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 katori cooked (150g)",
+      "te": "1 గిన్నె cooked (150 గ్రా)",
+      "te-rom": "1 ginne cooked (150g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -408,7 +542,8 @@
       "ta": "கடலை பருப்பு",
       "kn": "ಕಡಲೆ ಬೇಳೆ",
       "bn": "ছোলার ডাল",
-      "mr": "चना डाळ"
+      "mr": "चना डाळ",
+      "te-rom": "chana dal"
     },
     "romanized": [
       "chana dal",
@@ -431,7 +566,18 @@
     "tags": [
       "protein-rich",
       "gluten-free",
-      "low-GI"
+      "low-GI",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 katori cooked (150g)",
+      "te": "1 గిన్నె cooked (150 గ్రా)",
+      "te-rom": "1 ginne cooked (150g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -443,7 +589,8 @@
       "ta": "சாம்பார்",
       "kn": "ಸಾಂಬಾರ್",
       "bn": "সাম্বার",
-      "mr": "सांबार"
+      "mr": "सांबार",
+      "te-rom": "sambar"
     },
     "romanized": [
       "sambar",
@@ -465,7 +612,18 @@
     "tags": [
       "protein-rich",
       "gluten-free",
-      "vegetable-rich"
+      "vegetable-rich",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 small bowl (200g)",
+      "te": "1 చిన్న గిన్నె (200 గ్రా)",
+      "te-rom": "1 chinna bowl (200g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -477,7 +635,8 @@
       "ta": "ரசம்",
       "kn": "ರಸಂ",
       "bn": "রসম",
-      "mr": "रसम"
+      "mr": "रसम",
+      "te-rom": "rasam"
     },
     "romanized": [
       "rasam",
@@ -499,7 +658,18 @@
     "tags": [
       "digestive",
       "gluten-free",
-      "low-calorie"
+      "low-calorie",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 small bowl (150g)",
+      "te": "1 చిన్న గిన్నె (150 గ్రా)",
+      "te-rom": "1 chinna bowl (150g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -511,7 +681,8 @@
       "ta": "தயிர்",
       "kn": "ಮೊಸರು",
       "bn": "দই",
-      "mr": "दही"
+      "mr": "दही",
+      "te-rom": "dahi"
     },
     "romanized": [
       "dahi",
@@ -537,7 +708,18 @@
     "tags": [
       "probiotic",
       "calcium-rich",
-      "diabetic-friendly"
+      "diabetic-friendly",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 small katori (100g)",
+      "te": "1 చిన్న గిన్నె (100 గ్రా)",
+      "te-rom": "1 chinna ginne (100g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -549,7 +731,8 @@
       "ta": "மோர்",
       "kn": "ಮಜ್ಜಿಗೆ",
       "bn": "ঘোল",
-      "mr": "ताक"
+      "mr": "ताक",
+      "te-rom": "chaas"
     },
     "romanized": [
       "chaas",
@@ -577,7 +760,18 @@
       "probiotic",
       "low-fat",
       "cooling",
-      "diabetic-friendly"
+      "diabetic-friendly",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 glass (200ml)",
+      "te": "1 గ్లాసు (200 మి.లీ.)",
+      "te-rom": "1 glass (200ml)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -589,7 +783,8 @@
       "ta": "மாம்பழம்",
       "kn": "ಮಾವಿನ ಹಣ್ಣು",
       "bn": "আম",
-      "mr": "आंबा"
+      "mr": "आंबा",
+      "te-rom": "mango"
     },
     "romanized": [
       "mango",
@@ -618,7 +813,18 @@
     "tags": [
       "seasonal",
       "vitamin-C",
-      "vitamin-A"
+      "vitamin-A",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 small mango (120g)",
+      "te": "1 చిన్న mango (120 గ్రా)",
+      "te-rom": "1 chinna mango (120g)"
+    },
+    "role": "fruit",
+    "mealTypes": [
+      "breakfast",
+      "snack"
     ]
   },
   {
@@ -630,7 +836,8 @@
       "ta": "வாழைப்பழம்",
       "kn": "ಬಾಳೆ ಹಣ್ಣು",
       "bn": "কলা",
-      "mr": "केळ"
+      "mr": "केळ",
+      "te-rom": "banana"
     },
     "romanized": [
       "banana",
@@ -641,7 +848,7 @@
       "kela"
     ],
     "category": "fruit",
-    "glycemicCategory": "high",
+    "glycemicCategory": "medium",
     "carbsPer100g": 23,
     "sodiumMg": 1,
     "saturatedFatG": 0.1,
@@ -655,7 +862,18 @@
     ],
     "tags": [
       "potassium-rich",
-      "energy"
+      "energy",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 medium banana (120g)",
+      "te": "1 మధ్యస్థ అరటిపండు (120 గ్రా)",
+      "te-rom": "1 madyastha aratipandu (120g)"
+    },
+    "role": "fruit",
+    "mealTypes": [
+      "breakfast",
+      "snack"
     ]
   },
   {
@@ -667,7 +885,8 @@
       "ta": "பப்பாளி",
       "kn": "ಪಪ್ಪಾಯ",
       "bn": "পেঁপে",
-      "mr": "पपई"
+      "mr": "पपई",
+      "te-rom": "papaya"
     },
     "romanized": [
       "papaya",
@@ -692,7 +911,18 @@
     "tags": [
       "digestive",
       "vitamin-C",
-      "diabetic-friendly"
+      "diabetic-friendly",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 cup cubed (150g)",
+      "te": "1 కప్పు cubed (150 గ్రా)",
+      "te-rom": "1 cup cubed (150g)"
+    },
+    "role": "fruit",
+    "mealTypes": [
+      "breakfast",
+      "snack"
     ]
   },
   {
@@ -704,7 +934,8 @@
       "ta": "கொய்யா",
       "kn": "ಸೀಬೆ ಹಣ್ಣು",
       "bn": "পেয়ারা",
-      "mr": "पेरू"
+      "mr": "पेरू",
+      "te-rom": "guava"
     },
     "romanized": [
       "guava",
@@ -730,7 +961,18 @@
     "tags": [
       "vitamin-C",
       "high-fiber",
-      "diabetic-friendly"
+      "diabetic-friendly",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 medium guava (100g)",
+      "te": "1 మధ్యస్థ guava (100 గ్రా)",
+      "te-rom": "1 madyastha guava (100g)"
+    },
+    "role": "fruit",
+    "mealTypes": [
+      "breakfast",
+      "snack"
     ]
   },
   {
@@ -742,7 +984,8 @@
       "ta": "ஆப்பிள்",
       "kn": "ಆಪಲ್",
       "bn": "আপেল",
-      "mr": "सफरचंद"
+      "mr": "सफरचंद",
+      "te-rom": "apple"
     },
     "romanized": [
       "apple",
@@ -766,7 +1009,18 @@
     "tags": [
       "high-fiber",
       "vitamin-C",
-      "diabetic-friendly"
+      "diabetic-friendly",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 medium apple (150g)",
+      "te": "1 మధ్యస్థ apple (150 గ్రా)",
+      "te-rom": "1 madyastha apple (150g)"
+    },
+    "role": "fruit",
+    "mealTypes": [
+      "breakfast",
+      "snack"
     ]
   },
   {
@@ -778,7 +1032,8 @@
       "ta": "தர்பூசணி",
       "kn": "ಕಲ್ಲಂಗಡಿ",
       "bn": "তরমুজ",
-      "mr": "टरबूज"
+      "mr": "टरबूज",
+      "te-rom": "watermelon"
     },
     "romanized": [
       "watermelon",
@@ -803,7 +1058,18 @@
     "tags": [
       "hydrating",
       "low-calorie",
-      "gluten-free"
+      "gluten-free",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 large slice (200g)",
+      "te": "1 పెద్ద ముక్క (200 గ్రా)",
+      "te-rom": "1 large mukka (200g)"
+    },
+    "role": "fruit",
+    "mealTypes": [
+      "breakfast",
+      "snack"
     ]
   },
   {
@@ -815,7 +1081,8 @@
       "ta": "இளநீர்",
       "kn": "ತೆಂಗಿನ ನೀರು",
       "bn": "ডাবের জল",
-      "mr": "नारळ पाणी"
+      "mr": "नारळ पाणी",
+      "te-rom": "coconut water"
     },
     "romanized": [
       "coconut water",
@@ -840,7 +1107,18 @@
       "hydrating",
       "electrolyte",
       "gluten-free",
-      "natural"
+      "natural",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 medium coconut (240ml)",
+      "te": "1 మధ్యస్థ coconut (240 మి.లీ.)",
+      "te-rom": "1 madyastha coconut (240ml)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -852,7 +1130,8 @@
       "ta": "சர்க்கரை இல்லாத தேநீர்",
       "kn": "ಸಕ್ಕರೆ ಇಲ್ಲದ ಚಹಾ",
       "bn": "চিনি ছাড়া চা",
-      "mr": "साखर नसलेला चहा"
+      "mr": "साखर नसलेला चहा",
+      "te-rom": "chai bina cheeni"
     },
     "romanized": [
       "chai bina cheeni",
@@ -876,7 +1155,18 @@
     ],
     "tags": [
       "low-calorie",
-      "antioxidant"
+      "antioxidant",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 cup (150ml)",
+      "te": "1 కప్పు (150 మి.లీ.)",
+      "te-rom": "1 cup (150ml)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -888,7 +1178,8 @@
       "ta": "சர்க்கரை தேநீர்",
       "kn": "ಸಕ್ಕರೆ ಹಾಕಿದ ಚಹಾ",
       "bn": "চিনি দিয়ে চা",
-      "mr": "साखर घातलेला चहा"
+      "mr": "साखर घातलेला चहा",
+      "te-rom": "chai"
     },
     "romanized": [
       "chai",
@@ -912,7 +1203,18 @@
     ],
     "tags": [
       "sugary",
-      "breakfast"
+      "breakfast",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 cup (150ml)",
+      "te": "1 కప్పు (150 మి.లీ.)",
+      "te-rom": "1 cup (150ml)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -924,7 +1226,8 @@
       "ta": "சர்க்கரை இல்லாத காபி",
       "kn": "ಸಕ್ಕರೆ ಇಲ್ಲದ ಕಾಫಿ",
       "bn": "চিনি ছাড়া কফি",
-      "mr": "साखर नसलेली कॉफी"
+      "mr": "साखर नसलेली कॉफी",
+      "te-rom": "black coffee"
     },
     "romanized": [
       "black coffee",
@@ -950,7 +1253,18 @@
     ],
     "tags": [
       "low-calorie",
-      "antioxidant"
+      "antioxidant",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 cup (150ml)",
+      "te": "1 కప్పు (150 మి.లీ.)",
+      "te-rom": "1 cup (150ml)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -962,7 +1276,8 @@
       "ta": "சர்க்கரை காபி",
       "kn": "ಸಕ್ಕರೆ ಹಾಕಿದ ಕಾಫಿ",
       "bn": "চিনি দিয়ে কফি",
-      "mr": "साखर घातलेली कॉफी"
+      "mr": "साखर घातलेली कॉफी",
+      "te-rom": "coffee"
     },
     "romanized": [
       "coffee",
@@ -989,7 +1304,18 @@
       "tea_no_sugar"
     ],
     "tags": [
-      "sugary"
+      "sugary",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 cup (150ml)",
+      "te": "1 కప్పు (150 మి.లీ.)",
+      "te-rom": "1 cup (150ml)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1001,7 +1327,8 @@
       "ta": "வெல்லம்",
       "kn": "ಬೆಲ್ಲ",
       "bn": "গুড়",
-      "mr": "गूळ"
+      "mr": "गूळ",
+      "te-rom": "jaggery"
     },
     "romanized": [
       "jaggery",
@@ -1023,7 +1350,18 @@
     "tags": [
       "natural-sweetener",
       "iron-rich",
-      "avoid-diabetes"
+      "avoid-diabetes",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 small piece (10g)",
+      "te": "1 చిన్న ముక్కలు (10 గ్రా)",
+      "te-rom": "1 chinna piece (10g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1035,7 +1373,8 @@
       "ta": "குலாப் ஜாமூன்",
       "kn": "ಗುಲಾಬ್ ಜಾಮೂನ್",
       "bn": "গোলাপ জামুন",
-      "mr": "गुलाब जामुन"
+      "mr": "गुलाब जामुन",
+      "te-rom": "gulab jamun"
     },
     "romanized": [
       "gulab jamun",
@@ -1059,7 +1398,17 @@
       "dessert",
       "fried",
       "sugar-syrup",
-      "avoid-diabetes"
+      "avoid-diabetes",
+      "veg"
+    ],
+    "portions": {
+      "en": "2 pieces (80g)",
+      "te": "2 ముక్కలు (80 గ్రా)",
+      "te-rom": "2 pieces (80g)"
+    },
+    "role": "snack",
+    "mealTypes": [
+      "snack"
     ]
   },
   {
@@ -1071,7 +1420,8 @@
       "ta": "சமோசா",
       "kn": "ಸಮೋಸ",
       "bn": "সমোসা",
-      "mr": "समोसा"
+      "mr": "समोसा",
+      "te-rom": "samosa"
     },
     "romanized": [
       "samosa",
@@ -1096,7 +1446,17 @@
     "tags": [
       "fried",
       "snack",
-      "high-fat"
+      "high-fat",
+      "veg"
+    ],
+    "portions": {
+      "en": "2 pieces (100g)",
+      "te": "2 ముక్కలు (100 గ్రా)",
+      "te-rom": "2 pieces (100g)"
+    },
+    "role": "snack",
+    "mealTypes": [
+      "snack"
     ]
   },
   {
@@ -1108,7 +1468,8 @@
       "ta": "பஜ்ஜி",
       "kn": "ಪಕೋಡ",
       "bn": "পকোড়া",
-      "mr": "भजी"
+      "mr": "भजी",
+      "te-rom": "pakora"
     },
     "romanized": [
       "pakora",
@@ -1131,7 +1492,17 @@
     "tags": [
       "fried",
       "snack",
-      "high-fat"
+      "high-fat",
+      "veg"
+    ],
+    "portions": {
+      "en": "5 pieces (100g)",
+      "te": "5 ముక్కలు (100 గ్రా)",
+      "te-rom": "5 pieces (100g)"
+    },
+    "role": "snack",
+    "mealTypes": [
+      "snack"
     ]
   },
   {
@@ -1143,7 +1514,8 @@
       "ta": "மாவடு ஊறுகாய்",
       "kn": "ಮಾವಿನ ಉಪ್ಪಿನಕಾಯಿ",
       "bn": "আমের আচার",
-      "mr": "आंब्याचे लोणचे"
+      "mr": "आंब्याचे लोणचे",
+      "te-rom": "mango pickle"
     },
     "romanized": [
       "mango pickle",
@@ -1164,7 +1536,18 @@
     "tags": [
       "high-sodium",
       "condiment",
-      "avoid-hypertension"
+      "avoid-hypertension",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 teaspoon (10g)",
+      "te": "1 చెంచా (10 గ్రా)",
+      "te-rom": "1 chencha (10g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1176,7 +1559,8 @@
       "ta": "அப்பளம்",
       "kn": "ಹಪ್ಪಳ",
       "bn": "পাপড়",
-      "mr": "पापड"
+      "mr": "पापड",
+      "te-rom": "papad"
     },
     "romanized": [
       "papad",
@@ -1197,7 +1581,17 @@
     "tags": [
       "high-sodium",
       "snack",
-      "condiment"
+      "condiment",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 piece roasted (10g)",
+      "te": "1 ముక్కలు roasted (10 గ్రా)",
+      "te-rom": "1 piece roasted (10g)"
+    },
+    "role": "snack",
+    "mealTypes": [
+      "snack"
     ]
   },
   {
@@ -1209,7 +1603,8 @@
       "ta": "வேர்க்கடலை",
       "kn": "ಕಡಲೆಕಾಯಿ",
       "bn": "চিনাবাদাম",
-      "mr": "शेंगदाणे"
+      "mr": "शेंगदाणे",
+      "te-rom": "groundnuts"
     },
     "romanized": [
       "groundnuts",
@@ -1236,7 +1631,18 @@
     "tags": [
       "protein-rich",
       "healthy-fat",
-      "gluten-free"
+      "gluten-free",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 small handful (30g)",
+      "te": "1 చిన్న గుప్పెడు (30 గ్రా)",
+      "te-rom": "1 chinna handful (30g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1248,7 +1654,8 @@
       "ta": "பாதாம்",
       "kn": "ಬಾದಾಮಿ",
       "bn": "কাঠবাদাম",
-      "mr": "बदाम"
+      "mr": "बदाम",
+      "te-rom": "almonds"
     },
     "romanized": [
       "almonds",
@@ -1272,7 +1679,18 @@
     "tags": [
       "vitamin-E",
       "calcium",
-      "healthy-fat"
+      "healthy-fat",
+      "veg"
+    ],
+    "portions": {
+      "en": "10 pieces (15g)",
+      "te": "10 ముక్కలు (15 గ్రా)",
+      "te-rom": "10 pieces (15g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1284,7 +1702,8 @@
       "ta": "பனீர்",
       "kn": "ಪನ್ನೀರ್",
       "bn": "পনির",
-      "mr": "पनीर"
+      "mr": "पनीर",
+      "te-rom": "paneer"
     },
     "romanized": [
       "paneer",
@@ -1306,7 +1725,18 @@
     ],
     "tags": [
       "protein-rich",
-      "calcium-rich"
+      "calcium-rich",
+      "veg"
+    ],
+    "portions": {
+      "en": "50g",
+      "te": "50 గ్రా",
+      "te-rom": "50g"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1318,7 +1748,8 @@
       "ta": "வேகவைத்த முட்டை",
       "kn": "ಬೇಯಿಸಿದ ಮೊಟ್ಟೆ",
       "bn": "সেদ্ধ ডিম",
-      "mr": "उकडलेले अंडे"
+      "mr": "उकडलेले अंडे",
+      "te-rom": "boiled egg"
     },
     "romanized": [
       "boiled egg",
@@ -1343,7 +1774,18 @@
     "tags": [
       "protein-rich",
       "gluten-free",
-      "complete-protein"
+      "complete-protein",
+      "non-veg"
+    ],
+    "portions": {
+      "en": "1 large egg (50g)",
+      "te": "1 పెద్ద గుడ్డు (50 గ్రా)",
+      "te-rom": "1 large egg (50g)"
+    },
+    "role": "protein",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1355,7 +1797,8 @@
       "ta": "மீன் குழம்பு",
       "kn": "ಮೀನು ಕರಿ",
       "bn": "মাছের ঝোল",
-      "mr": "माशाचे कालवण"
+      "mr": "माशाचे कालवण",
+      "te-rom": "fish curry"
     },
     "romanized": [
       "fish curry",
@@ -1382,7 +1825,18 @@
     "tags": [
       "protein-rich",
       "omega-3",
-      "gluten-free"
+      "gluten-free",
+      "non-veg"
+    ],
+    "portions": {
+      "en": "1 small serving (150g)",
+      "te": "1 చిన్న servin గ్రా (150 గ్రా)",
+      "te-rom": "1 chinna serving (150g)"
+    },
+    "role": "protein",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1394,7 +1848,8 @@
       "ta": "சிக்கன் குழம்பு",
       "kn": "ಕೋಳಿ ಕರಿ",
       "bn": "মুরগির ঝোল",
-      "mr": "चिकन करी"
+      "mr": "चिकन करी",
+      "te-rom": "chicken curry"
     },
     "romanized": [
       "chicken curry",
@@ -1418,7 +1873,18 @@
     ],
     "tags": [
       "protein-rich",
-      "gluten-free"
+      "gluten-free",
+      "non-veg"
+    ],
+    "portions": {
+      "en": "1 small serving (150g)",
+      "te": "1 చిన్న servin గ్రా (150 గ్రా)",
+      "te-rom": "1 chinna serving (150g)"
+    },
+    "role": "protein",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1430,7 +1896,8 @@
       "ta": "வெண்டைக்காய்",
       "kn": "ಬೆಂಡೆಕಾಯಿ",
       "bn": "ঢেঁড়স",
-      "mr": "भेंडी"
+      "mr": "भेंडी",
+      "te-rom": "bhindi"
     },
     "romanized": [
       "bhindi",
@@ -1456,7 +1923,18 @@
       "high-fiber",
       "gluten-free",
       "diabetic-friendly",
-      "low-calorie"
+      "low-calorie",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 cup cooked (100g)",
+      "te": "1 కప్పు cooked (100 గ్రా)",
+      "te-rom": "1 cup cooked (100g)"
+    },
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1468,7 +1946,8 @@
       "ta": "பாகல்",
       "kn": "ಹಾಗಲಕಾಯಿ",
       "bn": "করলা",
-      "mr": "कारले"
+      "mr": "कारले",
+      "te-rom": "karela"
     },
     "romanized": [
       "karela",
@@ -1495,7 +1974,18 @@
       "anti-diabetic",
       "gluten-free",
       "bitter",
-      "diabetic-friendly"
+      "diabetic-friendly",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 cup cooked (100g)",
+      "te": "1 కప్పు cooked (100 గ్రా)",
+      "te-rom": "1 cup cooked (100g)"
+    },
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1507,7 +1997,8 @@
       "ta": "கீரை",
       "kn": "ಪಾಲಕ್ ಸೊಪ್ಪು",
       "bn": "পালং শাক",
-      "mr": "पालक"
+      "mr": "पालक",
+      "te-rom": "palak"
     },
     "romanized": [
       "palak",
@@ -1534,7 +2025,18 @@
       "folate",
       "gluten-free",
       "low-calorie",
-      "diabetic-friendly"
+      "diabetic-friendly",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 cup cooked (100g)",
+      "te": "1 కప్పు cooked (100 గ్రా)",
+      "te-rom": "1 cup cooked (100g)"
+    },
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1546,7 +2048,8 @@
       "ta": "உருளைக்கிழங்கு",
       "kn": "ಆಲೂ ಗಡ್ಡೆ",
       "bn": "আলু",
-      "mr": "बटाटा"
+      "mr": "बटाटा",
+      "te-rom": "aloo"
     },
     "romanized": [
       "aloo",
@@ -1569,7 +2072,18 @@
     ],
     "tags": [
       "starchy",
-      "gluten-free"
+      "gluten-free",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 medium potato (150g)",
+      "te": "1 మధ్యస్థ potato (150 గ్రా)",
+      "te-rom": "1 madyastha potato (150g)"
+    },
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1581,7 +2095,8 @@
       "ta": "சர்க்கரைவள்ளிக்கிழங்கு",
       "kn": "ಸಿಹಿ ಗೆಣಸು",
       "bn": "মিষ্টি আলু",
-      "mr": "रताळे"
+      "mr": "रताळे",
+      "te-rom": "sweet potato"
     },
     "romanized": [
       "sweet potato",
@@ -1605,7 +2120,18 @@
     "tags": [
       "beta-carotene",
       "gluten-free",
-      "high-fiber"
+      "high-fiber",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 medium (150g)",
+      "te": "1 మధ్యస్థ (150 గ్రా)",
+      "te-rom": "1 madyastha (150g)"
+    },
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1617,7 +2143,8 @@
       "ta": "ராஜ்மா",
       "kn": "ರಾಜ್ಮ",
       "bn": "রাজমা",
-      "mr": "राजमा"
+      "mr": "राजमा",
+      "te-rom": "rajma"
     },
     "romanized": [
       "rajma",
@@ -1641,7 +2168,18 @@
       "protein-rich",
       "high-fiber",
       "gluten-free",
-      "diabetic-friendly"
+      "diabetic-friendly",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 katori cooked (150g)",
+      "te": "1 గిన్నె cooked (150 గ్రా)",
+      "te-rom": "1 ginne cooked (150g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1653,7 +2191,8 @@
       "ta": "பாலக் பனீர்",
       "kn": "ಪಾಲಕ್ ಪನ್ನೀರ್",
       "bn": "পালং পনির",
-      "mr": "पालक पनीर"
+      "mr": "पालक पनीर",
+      "te-rom": "palak paneer"
     },
     "romanized": [
       "palak paneer",
@@ -1677,7 +2216,18 @@
     "tags": [
       "iron-rich",
       "protein-rich",
-      "calcium-rich"
+      "calcium-rich",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 small serving (150g)",
+      "te": "1 చిన్న servin గ్రా (150 గ్రా)",
+      "te-rom": "1 chinna serving (150g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1689,7 +2239,8 @@
       "ta": "உருளை பரோட்டா",
       "kn": "ಆಲೂ ಪರಾಟ",
       "bn": "আলু পরোটা",
-      "mr": "आलू पराठा"
+      "mr": "आलू पराठा",
+      "te-rom": "aloo paratha"
     },
     "romanized": [
       "aloo paratha",
@@ -1714,7 +2265,19 @@
     ],
     "tags": [
       "breakfast",
-      "high-carb"
+      "high-carb",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 medium paratha (100g)",
+      "te": "1 మధ్యస్థ paratha (100 గ్రా)",
+      "te-rom": "1 madyastha paratha (100g)"
+    },
+    "role": "staple",
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1726,7 +2289,8 @@
       "ta": "கலவை பருப்பு",
       "kn": "ಮಿಕ್ಸ್ ಬೇಳೆ",
       "bn": "মিক্স ডাল",
-      "mr": "मिक्स डाळ"
+      "mr": "मिक्स डाळ",
+      "te-rom": "mixed dal"
     },
     "romanized": [
       "mixed dal",
@@ -1749,7 +2313,18 @@
     "tags": [
       "protein-rich",
       "high-fiber",
-      "gluten-free"
+      "gluten-free",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 katori cooked (150g)",
+      "te": "1 గిన్నె cooked (150 గ్రా)",
+      "te-rom": "1 ginne cooked (150g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1761,7 +2336,8 @@
       "ta": "வெண் பொங்கல்",
       "kn": "ಖಿಚಡಿ / ಹುಗ್ಗಿ",
       "bn": "খিচুড়ি",
-      "mr": "खिचडी"
+      "mr": "खिचडी",
+      "te-rom": "khichdi"
     },
     "romanized": [
       "khichdi",
@@ -1786,7 +2362,18 @@
       "easy-to-digest",
       "gluten-free",
       "comfort-food",
-      "diabetic-friendly"
+      "diabetic-friendly",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 small plate (200g)",
+      "te": "1 చిన్న ప్లేట్ (200 గ్రా)",
+      "te-rom": "1 chinna plate (200g)"
+    },
+    "role": "staple",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1798,7 +2385,8 @@
       "ta": "கொண்டக்கடலை குழம்பு",
       "kn": "ಕಡ್ಲೆ ಕರಿ",
       "bn": "ছোলার তরকারি",
-      "mr": "छोले / चणे मसाला"
+      "mr": "छोले / चणे मसाला",
+      "te-rom": "chole"
     },
     "romanized": [
       "chole",
@@ -1821,7 +2409,18 @@
     "tags": [
       "protein-rich",
       "high-fiber",
-      "gluten-free"
+      "gluten-free",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 katori (150g)",
+      "te": "1 గిన్నె (150 గ్రా)",
+      "te-rom": "1 ginne (150g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1833,7 +2432,8 @@
       "ta": "பூரி",
       "kn": "ಪೂರಿ",
       "bn": "লুচি",
-      "mr": "पुरी"
+      "mr": "पुरी",
+      "te-rom": "puri"
     },
     "romanized": [
       "puri",
@@ -1858,7 +2458,19 @@
     "tags": [
       "fried",
       "high-fat",
-      "festive"
+      "festive",
+      "veg"
+    ],
+    "portions": {
+      "en": "2 medium puris (60g)",
+      "te": "2 మధ్యస్థ puris (60 గ్రా)",
+      "te-rom": "2 madyastha puris (60g)"
+    },
+    "role": "staple",
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1870,7 +2482,8 @@
       "ta": "பட்டூரா",
       "kn": "ಭಟೂರ",
       "bn": "ভাটুরা",
-      "mr": "भटुरा"
+      "mr": "भटुरा",
+      "te-rom": "bhatura"
     },
     "romanized": [
       "bhatura",
@@ -1896,7 +2509,19 @@
     "tags": [
       "fried",
       "deep-fried",
-      "high-fat"
+      "high-fat",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 large bhatura (100g)",
+      "te": "1 పెద్ద bhatura (100 గ్రా)",
+      "te-rom": "1 large bhatura (100g)"
+    },
+    "role": "staple",
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1908,7 +2533,8 @@
       "ta": "ரவா அல்வா",
       "kn": "ರವೆ ಹಲ್ವ",
       "bn": "সুজির হালুয়া",
-      "mr": "रव्याचा शिरा"
+      "mr": "रव्याचा शिरा",
+      "te-rom": "suji halwa"
     },
     "romanized": [
       "suji halwa",
@@ -1933,7 +2559,17 @@
     "tags": [
       "dessert",
       "sugary",
-      "avoid-diabetes"
+      "avoid-diabetes",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 small serving (100g)",
+      "te": "1 చిన్న servin గ్రా (100 గ్రా)",
+      "te-rom": "1 chinna serving (100g)"
+    },
+    "role": "snack",
+    "mealTypes": [
+      "snack"
     ]
   },
   {
@@ -1945,7 +2581,8 @@
       "ta": "இனிப்பு லஸ்ஸி",
       "kn": "ಸಿಹಿ ಲಸ್ಸಿ",
       "bn": "মিষ্টি লাসি",
-      "mr": "गोड लस्सी"
+      "mr": "गोड लस्सी",
+      "te-rom": "sweet lassi"
     },
     "romanized": [
       "sweet lassi",
@@ -1970,7 +2607,18 @@
     "tags": [
       "sugary",
       "dairy",
-      "probiotic"
+      "probiotic",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 glass (250ml)",
+      "te": "1 గ్లాసు (250 మి.లీ.)",
+      "te-rom": "1 glass (250ml)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -1982,7 +2630,8 @@
       "ta": "உப்பு லஸ்ஸி",
       "kn": "ಉಪ್ಪಿನ ಲಸ್ಸಿ",
       "bn": "নোনা লাসি",
-      "mr": "खारी लस्सी"
+      "mr": "खारी लस्सी",
+      "te-rom": "salted lassi"
     },
     "romanized": [
       "salted lassi",
@@ -2006,7 +2655,18 @@
     "tags": [
       "probiotic",
       "cooling",
-      "dairy"
+      "dairy",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 glass (250ml)",
+      "te": "1 గ్లాసు (250 మి.లీ.)",
+      "te-rom": "1 glass (250ml)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
     ]
   },
   {
@@ -2018,7 +2678,8 @@
       "ta": "சர்க்கரை",
       "kn": "ಸಕ್ಕರೆ",
       "bn": "চিনি",
-      "mr": "साखर"
+      "mr": "साखर",
+      "te-rom": "sugar"
     },
     "romanized": [
       "sugar",
@@ -2046,7 +2707,1301 @@
     ],
     "tags": [
       "added-sugar",
-      "sweetener"
+      "sweetener",
+      "veg"
+    ],
+    "portions": {
+      "en": "1 teaspoon (5g)",
+      "te": "1 చెంచా (5 గ్రా)",
+      "te-rom": "1 chencha (5g)"
+    },
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "jowar_roti",
+    "names": {
+      "en": "Jowar Roti",
+      "te": "జొన్న రొట్టె",
+      "te-rom": "jonna rotte"
+    },
+    "romanized": [
+      "jowar roti",
+      "jonna rotte",
+      "sorghum roti",
+      "jowar bhakri",
+      "jonna"
+    ],
+    "category": "grain",
+    "role": "staple",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 36,
+    "sodiumMg": 12,
+    "saturatedFatG": 0.3,
+    "allergens": [],
+    "portion": "2 small rotis (80g)",
+    "portions": {
+      "en": "2 small rotis (80g)",
+      "te": "2 చిన్న జొన్న రొట్టెలు (80 గ్రా)",
+      "te-rom": "2 chinna jonna rottelu (80g)"
+    },
+    "portionGrams": 80,
+    "alternatives": [
+      "ragi_roti",
+      "chapati"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "gluten-free",
+      "traditional-Telangana",
+      "veg"
+    ]
+  },
+  {
+    "id": "ragi_sangati",
+    "names": {
+      "en": "Ragi Sangati",
+      "te": "రాగి సంగటి",
+      "te-rom": "ragi sangati"
+    },
+    "romanized": [
+      "ragi sangati",
+      "ragi mudda",
+      "sangati",
+      "mudda"
+    ],
+    "category": "grain",
+    "role": "staple",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 25,
+    "sodiumMg": 15,
+    "saturatedFatG": 0.2,
+    "allergens": [],
+    "portion": "1 small ball (120g)",
+    "portions": {
+      "en": "1 small ball (120g)",
+      "te": "1 చిన్న రాగి ముద్ద (120 గ్రా)",
+      "te-rom": "1 chinna ragi mudda (120g)"
+    },
+    "portionGrams": 120,
+    "alternatives": [
+      "ragi_roti",
+      "jowar_roti"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "traditional-Andhra",
+      "veg"
+    ]
+  },
+  {
+    "id": "pesarattu",
+    "names": {
+      "en": "Pesarattu (Moong Dosa)",
+      "te": "పెసరట్టు",
+      "te-rom": "pesarattu"
+    },
+    "romanized": [
+      "pesarattu",
+      "moong dal dosa",
+      "green gram dosa",
+      "attu"
+    ],
+    "category": "grain",
+    "role": "staple",
+    "mealTypes": [
+      "breakfast",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 18,
+    "sodiumMg": 210,
+    "saturatedFatG": 0.6,
+    "allergens": [],
+    "portion": "2 medium pesarattus (120g)",
+    "portions": {
+      "en": "2 medium pesarattus (120g)",
+      "te": "2 మధ్యస్థ పెసరట్లు (120 గ్రా)",
+      "te-rom": "2 madyastha pesarattlu (120g)"
+    },
+    "portionGrams": 120,
+    "alternatives": [
+      "idli",
+      "oats_upma"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "traditional-Andhra",
+      "veg"
+    ]
+  },
+  {
+    "id": "oats_upma",
+    "names": {
+      "en": "Oats Upma",
+      "te": "ఓట్స్ ఉప్మా",
+      "te-rom": "oats upma"
+    },
+    "romanized": [
+      "oats upma",
+      "oatmeal upma",
+      "oats"
+    ],
+    "category": "grain",
+    "role": "staple",
+    "mealTypes": [
+      "breakfast",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 16,
+    "sodiumMg": 190,
+    "saturatedFatG": 0.4,
+    "allergens": [],
+    "portion": "1 small bowl (150g)",
+    "portions": {
+      "en": "1 small bowl (150g)",
+      "te": "1 చిన్న గిన్నె ఓట్స్ ఉప్మా (150 గ్రా)",
+      "te-rom": "1 chinna ginne oats upma (150g)"
+    },
+    "portionGrams": 150,
+    "alternatives": [
+      "pesarattu",
+      "poha"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "veg"
+    ]
+  },
+  {
+    "id": "millet_khichdi",
+    "names": {
+      "en": "Millet Khichdi",
+      "te": "సిరిధాన్యాల కిచిడీ",
+      "te-rom": "millet khichdi"
+    },
+    "romanized": [
+      "millet khichdi",
+      "korra khichdi",
+      "foxtail millet khichdi"
+    ],
+    "category": "grain",
+    "role": "staple",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 19,
+    "sodiumMg": 180,
+    "saturatedFatG": 0.5,
+    "allergens": [],
+    "portion": "1 small bowl (150g)",
+    "portions": {
+      "en": "1 small bowl (150g)",
+      "te": "1 చిన్న గిన్నె కిచిడీ (150 గ్రా)",
+      "te-rom": "1 chinna ginne khichdi (150g)"
+    },
+    "portionGrams": 150,
+    "alternatives": [
+      "rice_brown",
+      "jowar_roti"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "veg"
+    ]
+  },
+  {
+    "id": "moong_chilla",
+    "names": {
+      "en": "Moong Dal Chilla",
+      "te": "పెసరపప్పు చిల్లా",
+      "te-rom": "moong chilla"
+    },
+    "romanized": [
+      "moong chilla",
+      "pesara chilla",
+      "dal chilla"
+    ],
+    "category": "grain",
+    "role": "staple",
+    "mealTypes": [
+      "breakfast",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 17,
+    "sodiumMg": 180,
+    "saturatedFatG": 0.5,
+    "allergens": [],
+    "portion": "2 small chillas (120g)",
+    "portions": {
+      "en": "2 small chillas (120g)",
+      "te": "2 చిన్న పెసర చిల్లాలు (120 గ్రా)",
+      "te-rom": "2 chinna pesara chillalu (120g)"
+    },
+    "portionGrams": 120,
+    "alternatives": [
+      "pesarattu",
+      "oats_upma"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "veg"
+    ]
+  },
+  {
+    "id": "tomato_pappu",
+    "names": {
+      "en": "Tomato Pappu (Dal)",
+      "te": "టొమాటో పప్పు",
+      "te-rom": "tomato pappu"
+    },
+    "romanized": [
+      "tomato pappu",
+      "tomato dal",
+      "tamatar dal"
+    ],
+    "category": "dal",
+    "role": "protein",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 12,
+    "sodiumMg": 210,
+    "saturatedFatG": 0.4,
+    "allergens": [],
+    "portion": "1/2 katori (100g)",
+    "portions": {
+      "en": "1/2 katori (100g)",
+      "te": "అర గిన్నె టొమాటో పప్పు (100 గ్రా)",
+      "te-rom": "ara ginne tomato pappu (100g)"
+    },
+    "portionGrams": 100,
+    "alternatives": [
+      "moong_dal",
+      "palak_dal"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "traditional-Andhra",
+      "veg"
+    ]
+  },
+  {
+    "id": "mudda_pappu",
+    "names": {
+      "en": "Mudda Pappu (Plain Dal)",
+      "te": "ముద్ద పప్పు",
+      "te-rom": "mudda pappu"
+    },
+    "romanized": [
+      "mudda pappu",
+      "plain pappu",
+      "thick dal"
+    ],
+    "category": "dal",
+    "role": "protein",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 15,
+    "sodiumMg": 150,
+    "saturatedFatG": 0.3,
+    "allergens": [],
+    "portion": "1/2 katori (90g)",
+    "portions": {
+      "en": "1/2 katori (90g)",
+      "te": "అర గిన్నె ముద్ద పప్పు (90 గ్రా)",
+      "te-rom": "ara ginne mudda pappu (90g)"
+    },
+    "portionGrams": 90,
+    "alternatives": [
+      "moong_dal",
+      "tomato_pappu"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "traditional-Andhra",
+      "veg"
+    ]
+  },
+  {
+    "id": "palak_dal",
+    "names": {
+      "en": "Palak Dal (Spinach Dal)",
+      "te": "పాలకూర పప్పు",
+      "te-rom": "palakoora pappu"
+    },
+    "romanized": [
+      "palak dal",
+      "palakoora pappu",
+      "spinach dal"
+    ],
+    "category": "dal",
+    "role": "protein",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 11,
+    "sodiumMg": 190,
+    "saturatedFatG": 0.4,
+    "allergens": [],
+    "portion": "1/2 katori (100g)",
+    "portions": {
+      "en": "1/2 katori (100g)",
+      "te": "అర గిన్నె పాలకూర పప్పు (100 గ్రా)",
+      "te-rom": "ara ginne palakoora pappu (100g)"
+    },
+    "portionGrams": 100,
+    "alternatives": [
+      "moong_dal",
+      "tomato_pappu"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "potassium-rich",
+      "traditional-Andhra",
+      "veg"
+    ]
+  },
+  {
+    "id": "methi_dal",
+    "names": {
+      "en": "Methi Dal (Fenugreek Dal)",
+      "te": "మెంతికూర పప్పు",
+      "te-rom": "menthikoora pappu"
+    },
+    "romanized": [
+      "methi dal",
+      "menthikoora pappu",
+      "fenugreek dal"
+    ],
+    "category": "dal",
+    "role": "protein",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 11,
+    "sodiumMg": 185,
+    "saturatedFatG": 0.4,
+    "allergens": [],
+    "portion": "1/2 katori (100g)",
+    "portions": {
+      "en": "1/2 katori (100g)",
+      "te": "అర గిన్నె మెంతికూర పప్పు (100 గ్రా)",
+      "te-rom": "ara ginne menthikoora pappu (100g)"
+    },
+    "portionGrams": 100,
+    "alternatives": [
+      "palak_dal",
+      "moong_dal"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "veg"
+    ]
+  },
+  {
+    "id": "lauki_chana",
+    "names": {
+      "en": "Lauki Chana Dal",
+      "te": "సొరకాయ శనగపప్పు",
+      "te-rom": "sorakaya senagapappu"
+    },
+    "romanized": [
+      "lauki chana",
+      "sorakaya pappu",
+      "bottle gourd dal"
+    ],
+    "category": "dal",
+    "role": "protein",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 10,
+    "sodiumMg": 175,
+    "saturatedFatG": 0.4,
+    "allergens": [],
+    "portion": "1 katori (120g)",
+    "portions": {
+      "en": "1 katori (120g)",
+      "te": "1 గిన్నె సొరకాయ పప్పు (120 గ్రా)",
+      "te-rom": "1 ginne sorakaya pappu (120g)"
+    },
+    "portionGrams": 120,
+    "alternatives": [
+      "palak_dal",
+      "moong_dal"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "veg"
+    ]
+  },
+  {
+    "id": "dondakaya_curry",
+    "names": {
+      "en": "Dondakaya (Ivy Gourd) Curry",
+      "te": "దొండకాయ కూర",
+      "te-rom": "dondakaya koora"
+    },
+    "romanized": [
+      "dondakaya",
+      "dondakaya curry",
+      "dondakaya fry",
+      "tindora",
+      "ivy gourd"
+    ],
+    "category": "vegetable",
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 6,
+    "sodiumMg": 160,
+    "saturatedFatG": 0.5,
+    "allergens": [],
+    "portion": "1 katori (100g)",
+    "portions": {
+      "en": "1 katori (100g)",
+      "te": "1 గిన్నె దొండకాయ కూర (100 గ్రా)",
+      "te-rom": "1 ginne dondakaya koora (100g)"
+    },
+    "portionGrams": 100,
+    "alternatives": [
+      "bhindi",
+      "cabbage_curry"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "traditional-Andhra",
+      "veg"
+    ]
+  },
+  {
+    "id": "cabbage_curry",
+    "names": {
+      "en": "Cabbage Curry (Poriyal)",
+      "te": "క్యాబేజీ కూర",
+      "te-rom": "cabbage koora"
+    },
+    "romanized": [
+      "cabbage curry",
+      "cabbage poriyal",
+      "cabbage koora",
+      "patta gobhi"
+    ],
+    "category": "vegetable",
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 5,
+    "sodiumMg": 140,
+    "saturatedFatG": 0.4,
+    "allergens": [],
+    "portion": "1 katori (100g)",
+    "portions": {
+      "en": "1 katori (100g)",
+      "te": "1 గిన్నె క్యాబేజీ కూర (100 గ్రా)",
+      "te-rom": "1 ginne cabbage koora (100g)"
+    },
+    "portionGrams": 100,
+    "alternatives": [
+      "beans_poriyal",
+      "sorakaya_curry"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "veg"
+    ]
+  },
+  {
+    "id": "beans_poriyal",
+    "names": {
+      "en": "Green Beans Poriyal",
+      "te": "బీన్స్ కూర",
+      "te-rom": "beans koora"
+    },
+    "romanized": [
+      "beans poriyal",
+      "beans curry",
+      "green beans",
+      "beans koora"
+    ],
+    "category": "vegetable",
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 7,
+    "sodiumMg": 150,
+    "saturatedFatG": 0.4,
+    "allergens": [],
+    "portion": "1 katori (100g)",
+    "portions": {
+      "en": "1 katori (100g)",
+      "te": "1 గిన్నె బీన్స్ కూర (100 గ్రా)",
+      "te-rom": "1 ginne beans koora (100g)"
+    },
+    "portionGrams": 100,
+    "alternatives": [
+      "cabbage_curry",
+      "bhindi"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "veg"
+    ]
+  },
+  {
+    "id": "sorakaya_curry",
+    "names": {
+      "en": "Bottle Gourd (Sorakaya) Curry",
+      "te": "సొరకాయ కూర",
+      "te-rom": "sorakaya koora"
+    },
+    "romanized": [
+      "sorakaya",
+      "sorakaya curry",
+      "lauki",
+      "bottle gourd",
+      "anapakaya"
+    ],
+    "category": "vegetable",
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 4,
+    "sodiumMg": 130,
+    "saturatedFatG": 0.3,
+    "allergens": [],
+    "portion": "1 katori (120g)",
+    "portions": {
+      "en": "1 katori (120g)",
+      "te": "1 గిన్నె సొరకాయ కూర (120 గ్రా)",
+      "te-rom": "1 ginne sorakaya koora (120g)"
+    },
+    "portionGrams": 120,
+    "alternatives": [
+      "ridge_gourd_curry",
+      "cabbage_curry"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "traditional-Andhra",
+      "veg"
+    ]
+  },
+  {
+    "id": "ridge_gourd_curry",
+    "names": {
+      "en": "Ridge Gourd (Beerakaya) Curry",
+      "te": "బీరకాయ కూర",
+      "te-rom": "beerakaya koora"
+    },
+    "romanized": [
+      "beerakaya",
+      "ridge gourd",
+      "turai",
+      "beerakaya koora"
+    ],
+    "category": "vegetable",
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 4,
+    "sodiumMg": 135,
+    "saturatedFatG": 0.3,
+    "allergens": [],
+    "portion": "1 katori (120g)",
+    "portions": {
+      "en": "1 katori (120g)",
+      "te": "1 గిన్నె బీరకాయ కూర (120 గ్రా)",
+      "te-rom": "1 ginne beerakaya koora (120g)"
+    },
+    "portionGrams": 120,
+    "alternatives": [
+      "sorakaya_curry",
+      "dondakaya_curry"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "traditional-Andhra",
+      "veg"
+    ]
+  },
+  {
+    "id": "snake_gourd_curry",
+    "names": {
+      "en": "Snake Gourd (Potlakaya) Curry",
+      "te": "పొట్లకాయ కూర",
+      "te-rom": "potlakaya koora"
+    },
+    "romanized": [
+      "potlakaya",
+      "snake gourd",
+      "chichinda"
+    ],
+    "category": "vegetable",
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 4,
+    "sodiumMg": 130,
+    "saturatedFatG": 0.3,
+    "allergens": [],
+    "portion": "1 katori (100g)",
+    "portions": {
+      "en": "1 katori (100g)",
+      "te": "1 గిన్నె పొట్లకాయ కూర (100 గ్రా)",
+      "te-rom": "1 ginne potlakaya koora (100g)"
+    },
+    "portionGrams": 100,
+    "alternatives": [
+      "sorakaya_curry",
+      "ridge_gourd_curry"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "traditional-Andhra",
+      "veg"
+    ]
+  },
+  {
+    "id": "tinda_curry",
+    "names": {
+      "en": "Tinda (Apple Gourd) Curry",
+      "te": "టిండా కూర",
+      "te-rom": "tinda koora"
+    },
+    "romanized": [
+      "tinda",
+      "apple gourd",
+      "tinda curry"
+    ],
+    "category": "vegetable",
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 4,
+    "sodiumMg": 140,
+    "saturatedFatG": 0.3,
+    "allergens": [],
+    "portion": "1 katori (100g)",
+    "portions": {
+      "en": "1 katori (100g)",
+      "te": "1 గిన్నె టిండా కూర (100 గ్రా)",
+      "te-rom": "1 ginne tinda koora (100g)"
+    },
+    "portionGrams": 100,
+    "alternatives": [
+      "sorakaya_curry",
+      "cabbage_curry"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "veg"
+    ]
+  },
+  {
+    "id": "beetroot_poriyal",
+    "names": {
+      "en": "Beetroot Poriyal",
+      "te": "బీట్‌రూట్ కూర",
+      "te-rom": "beetroot koora"
+    },
+    "romanized": [
+      "beetroot",
+      "beetroot poriyal",
+      "beetroot fry"
+    ],
+    "category": "vegetable",
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "medium",
+    "carbsPer100g": 10,
+    "sodiumMg": 160,
+    "saturatedFatG": 0.4,
+    "allergens": [],
+    "portion": "1/2 katori (80g)",
+    "portions": {
+      "en": "1/2 katori (80g)",
+      "te": "అర గిన్నె బీట్‌రూట్ కూర (80 గ్రా)",
+      "te-rom": "ara ginne beetroot koora (80g)"
+    },
+    "portionGrams": 80,
+    "alternatives": [
+      "beans_poriyal",
+      "cabbage_curry"
+    ],
+    "tags": [
+      "high-fiber",
+      "potassium-rich",
+      "veg"
+    ]
+  },
+  {
+    "id": "gongura_pachadi",
+    "names": {
+      "en": "Gongura (Sorrel) Pachadi",
+      "te": "గోంగూర పచ్చడి",
+      "te-rom": "gongura pachadi"
+    },
+    "romanized": [
+      "gongura",
+      "gongura pachadi",
+      "gongura chutney",
+      "ambadi"
+    ],
+    "category": "condiment",
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 4,
+    "sodiumMg": 620,
+    "saturatedFatG": 0.3,
+    "allergens": [],
+    "portion": "1 small teaspoon (15g)",
+    "portions": {
+      "en": "1 small teaspoon (15g)",
+      "te": "1 చిన్న చెంచా గోంగూర పచ్చడి (15 గ్రా)",
+      "te-rom": "1 chinna chencha gongura pachadi (15g)"
+    },
+    "portionGrams": 15,
+    "alternatives": [
+      "cucumber_salad",
+      "curd_plain"
+    ],
+    "tags": [
+      "high-sodium",
+      "traditional-Andhra",
+      "veg"
+    ]
+  },
+  {
+    "id": "cucumber_salad",
+    "names": {
+      "en": "Cucumber-Onion Salad",
+      "te": "కీరదోస ఉల్లిపాయ సలాడ్",
+      "te-rom": "keera onion salad"
+    },
+    "romanized": [
+      "cucumber salad",
+      "salad",
+      "keera",
+      "keera dosakaya",
+      "kachumber"
+    ],
+    "category": "vegetable",
+    "role": "side",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 3,
+    "sodiumMg": 10,
+    "saturatedFatG": 0,
+    "allergens": [],
+    "portion": "1 small bowl (80g)",
+    "portions": {
+      "en": "1 small bowl (80g)",
+      "te": "1 చిన్న గిన్నె కీరదోస సలాడ్ (80 గ్రా)",
+      "te-rom": "1 chinna ginne keera salad (80g)"
+    },
+    "portionGrams": 80,
+    "alternatives": [
+      "curd_plain",
+      "buttermilk"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "veg"
+    ]
+  },
+  {
+    "id": "sprouts_salad",
+    "names": {
+      "en": "Moong Sprouts Salad",
+      "te": "మొలకల సలాడ్",
+      "te-rom": "molakala salad"
+    },
+    "romanized": [
+      "sprouts",
+      "molakalu",
+      "moong sprouts",
+      "sprouts salad"
+    ],
+    "category": "protein",
+    "role": "snack",
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 10,
+    "sodiumMg": 25,
+    "saturatedFatG": 0.1,
+    "allergens": [],
+    "portion": "1/2 katori (70g)",
+    "portions": {
+      "en": "1/2 katori (70g)",
+      "te": "అర గిన్నె మొలకలు (70 గ్రా)",
+      "te-rom": "ara ginne molakalu (70g)"
+    },
+    "portionGrams": 70,
+    "alternatives": [
+      "roasted_chana",
+      "cucumber_salad"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "veg"
+    ]
+  },
+  {
+    "id": "grilled_fish",
+    "names": {
+      "en": "Grilled Fish",
+      "te": "గ్రిల్డ్ చేప",
+      "te-rom": "grilled chepa"
+    },
+    "romanized": [
+      "grilled fish",
+      "fish grill",
+      "baked fish",
+      "chepa fry"
+    ],
+    "category": "protein",
+    "role": "protein",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 0,
+    "sodiumMg": 180,
+    "saturatedFatG": 1,
+    "allergens": [
+      "fish"
+    ],
+    "portion": "1 medium piece (100g)",
+    "portions": {
+      "en": "1 medium piece (100g)",
+      "te": "1 మధ్యస్థ చేప ముక్క (100 గ్రా)",
+      "te-rom": "1 madyastha chepa mukka (100g)"
+    },
+    "portionGrams": 100,
+    "alternatives": [
+      "egg_boiled",
+      "moong_dal"
+    ],
+    "tags": [
+      "low-GI",
+      "non-veg"
+    ]
+  },
+  {
+    "id": "egg_bhurji",
+    "names": {
+      "en": "Egg Bhurji (Less Oil)",
+      "te": "గుడ్డు పోరుటు",
+      "te-rom": "guddu porutu"
+    },
+    "romanized": [
+      "egg bhurji",
+      "guddu porutu",
+      "scrambled egg"
+    ],
+    "category": "protein",
+    "role": "protein",
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 2,
+    "sodiumMg": 220,
+    "saturatedFatG": 2.2,
+    "allergens": [
+      "egg"
+    ],
+    "portion": "1 egg serving (70g)",
+    "portions": {
+      "en": "1 egg serving (70g)",
+      "te": "1 గుడ్డు పోరుటు (70 గ్రా)",
+      "te-rom": "1 guddu porutu (70g)"
+    },
+    "portionGrams": 70,
+    "alternatives": [
+      "egg_boiled",
+      "paneer_bhurji"
+    ],
+    "tags": [
+      "low-GI",
+      "non-veg"
+    ]
+  },
+  {
+    "id": "paneer_bhurji",
+    "names": {
+      "en": "Paneer Bhurji (Low-Fat)",
+      "te": "పనీర్ బుర్జీ",
+      "te-rom": "paneer bhurji"
+    },
+    "romanized": [
+      "paneer bhurji",
+      "scrambled paneer"
+    ],
+    "category": "protein",
+    "role": "protein",
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 4,
+    "sodiumMg": 190,
+    "saturatedFatG": 3.5,
+    "allergens": [
+      "milk"
+    ],
+    "portion": "1/2 katori (75g)",
+    "portions": {
+      "en": "1/2 katori (75g)",
+      "te": "అర గిన్నె పనీర్ బుర్జీ (75 గ్రా)",
+      "te-rom": "ara ginne paneer bhurji (75g)"
+    },
+    "portionGrams": 75,
+    "alternatives": [
+      "moong_dal",
+      "sprouts_salad"
+    ],
+    "tags": [
+      "low-GI",
+      "veg"
+    ]
+  },
+  {
+    "id": "roasted_chana",
+    "names": {
+      "en": "Roasted Chana",
+      "te": "వేయించిన శనగలు",
+      "te-rom": "veyinchina senagalu"
+    },
+    "romanized": [
+      "roasted chana",
+      "phutana",
+      "putnalu",
+      "senagalu"
+    ],
+    "category": "snack",
+    "role": "snack",
+    "mealTypes": [
+      "snack"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 52,
+    "sodiumMg": 30,
+    "saturatedFatG": 0.4,
+    "allergens": [],
+    "portion": "1 small handful (30g)",
+    "portions": {
+      "en": "1 small handful (30g)",
+      "te": "1 చిన్న గుప్పెడు వేయించిన శనగలు (30 గ్రా)",
+      "te-rom": "1 chinna guppedu senagalu (30g)"
+    },
+    "portionGrams": 30,
+    "alternatives": [
+      "sprouts_salad",
+      "buttermilk"
+    ],
+    "tags": [
+      "low-GI",
+      "high-fiber",
+      "snack",
+      "veg"
+    ]
+  },
+  {
+    "id": "creamy_paneer",
+    "names": {
+      "en": "Paneer Butter Masala",
+      "te": "పనీర్ బటర్ మసాలా",
+      "te-rom": "paneer butter masala"
+    },
+    "romanized": [
+      "paneer butter masala",
+      "butter masala",
+      "shahi paneer",
+      "creamy gravy"
+    ],
+    "category": "vegetable",
+    "role": "curry",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "medium",
+    "carbsPer100g": 9,
+    "sodiumMg": 480,
+    "saturatedFatG": 9.5,
+    "allergens": [
+      "milk"
+    ],
+    "portion": "1/2 katori (80g)",
+    "portions": {
+      "en": "1/2 katori (80g)",
+      "te": "అర గిన్నె పనీర్ బటర్ మసాలా (80 గ్రా)",
+      "te-rom": "ara ginne paneer butter masala (80g)"
+    },
+    "portionGrams": 80,
+    "alternatives": [
+      "palak_paneer",
+      "sorakaya_curry"
+    ],
+    "tags": [
+      "creamy",
+      "high-fat",
+      "high-sodium",
+      "veg"
+    ]
+  },
+  {
+    "id": "butter_naan",
+    "names": {
+      "en": "Butter Naan",
+      "te": "బటర్ నాన్",
+      "te-rom": "butter naan"
+    },
+    "romanized": [
+      "butter naan",
+      "naan",
+      "garlic naan"
+    ],
+    "category": "grain",
+    "role": "staple",
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "glycemicCategory": "high",
+    "carbsPer100g": 50,
+    "sodiumMg": 460,
+    "saturatedFatG": 5.2,
+    "allergens": [
+      "gluten",
+      "wheat",
+      "milk"
+    ],
+    "portion": "1 small naan (70g)",
+    "portions": {
+      "en": "1 small naan (70g)",
+      "te": "1 చిన్న నాన్ (70 గ్రా)",
+      "te-rom": "1 chinna naan (70g)"
+    },
+    "portionGrams": 70,
+    "alternatives": [
+      "chapati",
+      "jowar_roti"
+    ],
+    "tags": [
+      "high-carb",
+      "high-fat",
+      "high-sodium",
+      "veg"
+    ]
+  },
+  {
+    "id": "medu_vada",
+    "names": {
+      "en": "Medu Vada (Fried)",
+      "te": "మినప గారె",
+      "te-rom": "minapa gare"
+    },
+    "romanized": [
+      "medu vada",
+      "vada",
+      "garelu",
+      "minapa gare"
+    ],
+    "category": "snack",
+    "role": "snack",
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "glycemicCategory": "medium",
+    "carbsPer100g": 30,
+    "sodiumMg": 420,
+    "saturatedFatG": 4.5,
+    "allergens": [],
+    "portion": "1 piece (45g)",
+    "portions": {
+      "en": "1 piece (45g)",
+      "te": "1 మినప గారె (45 గ్రా)",
+      "te-rom": "1 minapa gare (45g)"
+    },
+    "portionGrams": 45,
+    "alternatives": [
+      "idli",
+      "pesarattu"
+    ],
+    "tags": [
+      "fried",
+      "high-fat",
+      "high-sodium",
+      "veg"
+    ]
+  },
+  {
+    "id": "mirchi_bajji",
+    "names": {
+      "en": "Mirchi Bajji (Fried)",
+      "te": "మిర్చి బజ్జీ",
+      "te-rom": "mirchi bajji"
+    },
+    "romanized": [
+      "mirchi bajji",
+      "bajji",
+      "pakodi"
+    ],
+    "category": "snack",
+    "role": "snack",
+    "mealTypes": [
+      "snack"
+    ],
+    "glycemicCategory": "high",
+    "carbsPer100g": 28,
+    "sodiumMg": 460,
+    "saturatedFatG": 5,
+    "allergens": [],
+    "portion": "1 piece (50g)",
+    "portions": {
+      "en": "1 piece (50g)",
+      "te": "1 మిర్చి బజ్జీ (50 గ్రా)",
+      "te-rom": "1 mirchi bajji (50g)"
+    },
+    "portionGrams": 50,
+    "alternatives": [
+      "roasted_chana",
+      "sprouts_salad"
+    ],
+    "tags": [
+      "fried",
+      "high-fat",
+      "high-sodium",
+      "veg"
+    ]
+  },
+  {
+    "id": "coconut_chutney",
+    "names": {
+      "en": "Coconut Chutney",
+      "te": "కొబ్బరి పచ్చడి",
+      "te-rom": "kobbari pachadi"
+    },
+    "romanized": [
+      "coconut chutney",
+      "kobbari chutney",
+      "kobbari pachadi"
+    ],
+    "category": "condiment",
+    "role": "side",
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "glycemicCategory": "low",
+    "carbsPer100g": 8,
+    "sodiumMg": 360,
+    "saturatedFatG": 8.5,
+    "allergens": [],
+    "portion": "1 tablespoon (20g)",
+    "portions": {
+      "en": "1 tablespoon (20g)",
+      "te": "1 చెంచా కొబ్బరి పచ్చడి (20 గ్రా)",
+      "te-rom": "1 chencha kobbari pachadi (20g)"
+    },
+    "portionGrams": 20,
+    "alternatives": [
+      "sambar",
+      "rasam"
+    ],
+    "tags": [
+      "high-fat",
+      "veg"
     ]
   }
 ]

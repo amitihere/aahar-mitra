@@ -1,6 +1,11 @@
 {
   "disclaimer": "Prototype rules – to be reviewed by a registered dietitian before clinical use",
-  "version": "0.1.0",
+  "version": "0.3.0",
+  "dailyBudgets": {
+    "carbsG": 150,
+    "sodiumMg": 1500,
+    "satFatG": 15
+  },
   "conditions": {
     "diabetes": {
       "highGlycemic": "avoid",
@@ -8,7 +13,7 @@
       "lowGlycemic": "safe",
       "hba1cThresholds": {
         "strict": 8.0,
-        "comment": "If HbA1c >= strict, upgrade limit->avoid, safe->limit for high-carb items"
+        "comment": "If HbA1c >= strict, high-GI is avoid; medium-GI stays limit with half-portion guidance"
       },
       "maxCarbsPerMeal": 45,
       "sugarFoods": "avoid"
@@ -28,6 +33,165 @@
       "lowSatFat": "safe"
     }
   },
+  "medicationInteractions": [
+    {
+      "medKeywords": ["telmisartan", "losartan", "enalapril", "ramipril", "spironolactone"],
+      "avoidTag": "potassium-rich",
+      "noteEn": "Limit high-potassium greens if your doctor advised potassium caution with BP tablets.",
+      "noteTe": "బీపీ మందుల వల్ల పొటాషియం జాగ్రత్త చెప్పితే ఆకుకూరలు మితంగా తీసుకోండి."
+    }
+  ],
+  "quantitiesNotice": "Prototype defaults, to be reviewed by a dietitian",
+  "quantities": {
+    "chapati": {
+      "unitEn": "chapati (6 inch, about 40 g)",
+      "unitTe": "చపాతీ (6 అంగుళాలు, సుమారు 40 గ్రా)",
+      "unitTeRom": "chapati (6 inch, sumaru 40g)",
+      "breakfast": { "strict": 2, "moderate": 2, "relaxed": 3 },
+      "lunch": { "strict": 2, "moderate": 3, "relaxed": 3 },
+      "dinner": { "strict": 2, "moderate": 2, "relaxed": 3 },
+      "hardStop": 3
+    },
+    "jowar_roti": {
+      "unitEn": "jowar roti (6 inch, about 40 g)",
+      "unitTe": "జొన్న రొట్టె (6 అంగుళాలు, సుమారు 40 గ్రా)",
+      "unitTeRom": "jonna rotte (sumaru 40g)",
+      "lunch": { "strict": 2, "moderate": 2, "relaxed": 3 },
+      "dinner": { "strict": 2, "moderate": 2, "relaxed": 3 },
+      "hardStop": 3
+    },
+    "ragi_roti": {
+      "unitEn": "ragi roti (about 50 g)",
+      "unitTe": "రాగి రొట్టె (సుమారు 50 గ్రా)",
+      "unitTeRom": "ragi rotte (sumaru 50g)",
+      "breakfast": { "strict": 1, "moderate": 2, "relaxed": 2 },
+      "lunch": { "strict": 2, "moderate": 2, "relaxed": 3 },
+      "dinner": { "strict": 2, "moderate": 2, "relaxed": 3 },
+      "hardStop": 3
+    },
+    "ragi_sangati": {
+      "unitEn": "small ball (about 120 g)",
+      "unitTe": "చిన్న రాగి ముద్ద (సుమారు 120 గ్రా)",
+      "unitTeRom": "chinna ragi mudda (sumaru 120g)",
+      "lunch": { "strict": 1, "moderate": 1, "relaxed": 2 },
+      "dinner": { "strict": 1, "moderate": 1, "relaxed": 1 },
+      "hardStop": 2
+    },
+    "rice_white": {
+      "unitEn": "katori cooked rice (about 150 g)",
+      "unitTe": "గిన్నె అన్నం (సుమారు 150 గ్రా)",
+      "unitTeRom": "ginne annam (sumaru 150g)",
+      "lunch": { "strict": 0.5, "moderate": 0.75, "relaxed": 1 },
+      "dinner": { "strict": 0.5, "moderate": 0.5, "relaxed": 0.75 },
+      "hardStop": 1
+    },
+    "rice_brown": {
+      "unitEn": "katori cooked brown rice (about 150 g)",
+      "unitTe": "గిన్నె బ్రౌన్ రైస్ (సుమారు 150 గ్రా)",
+      "unitTeRom": "ginne brown rice (sumaru 150g)",
+      "lunch": { "strict": 0.75, "moderate": 1, "relaxed": 1.25 },
+      "dinner": { "strict": 0.5, "moderate": 0.75, "relaxed": 1 },
+      "hardStop": 1.5
+    },
+    "idli": {
+      "unitEn": "medium idli (about 50 g each)",
+      "unitTe": "మధ్యస్థ ఇడ్లీ (సుమారు 50 గ్రా)",
+      "unitTeRom": "madyastha idli (sumaru 50g)",
+      "breakfast": { "strict": 2, "moderate": 3, "relaxed": 4 },
+      "dinner": { "strict": 2, "moderate": 2, "relaxed": 3 },
+      "hardStop": 4
+    },
+    "dosa": {
+      "unitEn": "plain dosa (about 90 g)",
+      "unitTe": "సాదా దోసె (సుమారు 90 గ్రా)",
+      "unitTeRom": "saada dosa (sumaru 90g)",
+      "breakfast": { "strict": 1, "moderate": 2, "relaxed": 2 },
+      "dinner": { "strict": 1, "moderate": 1, "relaxed": 2 },
+      "hardStop": 2
+    },
+    "pesarattu": {
+      "unitEn": "medium pesarattu (about 60 g)",
+      "unitTe": "మధ్యస్థ పెసరట్టు (సుమారు 60 గ్రా)",
+      "unitTeRom": "madyastha pesarattu (sumaru 60g)",
+      "breakfast": { "strict": 2, "moderate": 2, "relaxed": 3 },
+      "dinner": { "strict": 2, "moderate": 2, "relaxed": 2 },
+      "hardStop": 3
+    },
+    "oats_upma": {
+      "unitEn": "katori oats upma (about 150 g)",
+      "unitTe": "గిన్నె ఓట్స్ ఉప్మా (సుమారు 150 గ్రా)",
+      "unitTeRom": "ginne oats upma (sumaru 150g)",
+      "breakfast": { "strict": 1, "moderate": 1, "relaxed": 1.5 },
+      "dinner": { "strict": 1, "moderate": 1, "relaxed": 1.5 },
+      "hardStop": 1.5
+    },
+    "millet_khichdi": {
+      "unitEn": "katori millet khichdi (about 150 g)",
+      "unitTe": "గిన్నె సిరిధాన్యాల కిచిడీ (సుమారు 150 గ్రా)",
+      "unitTeRom": "ginne millet khichdi (sumaru 150g)",
+      "lunch": { "strict": 1, "moderate": 1, "relaxed": 1.5 },
+      "dinner": { "strict": 1, "moderate": 1, "relaxed": 1 },
+      "hardStop": 1.5
+    }
+  },
+  "pairings": {
+    "chapati": {
+      "best": ["bhindi", "cabbage_curry", "moong_dal", "palak_dal"],
+      "limitAvoid": ["creamy_paneer", "pickle_mango"],
+      "cookingEn": "Cooked with very little oil (1 tsp), not deep fried or buttered.",
+      "cookingTe": "చాలా తక్కువ నూనెతో (1 చెంచా) వండినవి, వేపుడు లేదా వెన్న లేకుండా.",
+      "cookingTeRom": "Chala thakkuva noonetho vandinavi, deep fry leda venna lekunda."
+    },
+    "jowar_roti": {
+      "best": ["dondakaya_curry", "sorakaya_curry", "tomato_pappu", "beans_poriyal"],
+      "limitAvoid": ["creamy_paneer", "pickle_mango"],
+      "cookingEn": "Cooked dry on tawa with light tempered vegetable curry.",
+      "cookingTe": "పెనంపై నూనె లేకుండా కాల్చినవి, తక్కువ నూనె కూరతో.",
+      "cookingTeRom": "Penampai noone lekunda kaalchinavi, thakkuva noone kooratho."
+    },
+    "ragi_roti": {
+      "best": ["sorakaya_curry", "ridge_gourd_curry", "palak_dal", "cucumber_salad"],
+      "limitAvoid": ["pickle_mango", "creamy_paneer"],
+      "cookingEn": "Steamed or lightly roasted on tawa with 1 tsp oil.",
+      "cookingTe": "తక్కువ నూనెతో పెనంపై కాల్చినవి.",
+      "cookingTeRom": "Thakkuva noonetho penampai kaalchinavi."
+    },
+    "ragi_sangati": {
+      "best": ["tomato_pappu", "sambar", "sorakaya_curry"],
+      "limitAvoid": ["gongura_pachadi", "pickle_mango"],
+      "cookingEn": "Pair with thin dal or sambar and skip extra ghee.",
+      "cookingTe": "పల్చటి పప్పు లేదా సాంబార్‌తో తినండి, అదనపు నెయ్యి వేయకండి.",
+      "cookingTeRom": "Palchati pappu leda sambar tho tinandi, extra neyyi veyakandi."
+    },
+    "rice_white": {
+      "best": ["palak_dal", "bhindi", "rasam", "cucumber_salad"],
+      "limitAvoid": ["potato", "pickle_mango", "papad"],
+      "cookingEn": "Pair a small portion of rice with double the quantity of dal and vegetables.",
+      "cookingTe": "తక్కువ అన్నంతో పాటు రెట్టింపు పప్పు మరియు కూరగాయలు తీసుకోండి.",
+      "cookingTeRom": "Thakkuva annam tho paatu rettimpu pappu mariyu kooragayalu teesukondi."
+    },
+    "rice_brown": {
+      "best": ["toor_dal", "beans_poriyal", "sambar", "cucumber_salad"],
+      "limitAvoid": ["pickle_mango", "creamy_paneer"],
+      "cookingEn": "Serve with low-oil vegetable curry and plain curd.",
+      "cookingTe": "తక్కువ నూనె కూర మరియు పెరుగుతో తీసుకోండి.",
+      "cookingTeRom": "Thakkuva noone koora mariyu perugutho teesukondi."
+    },
+    "idli": {
+      "best": ["sambar", "moong_dal"],
+      "limitAvoid": ["coconut_chutney", "medu_vada"],
+      "cookingEn": "Steamed; pair with vegetable sambar instead of heavy coconut chutney.",
+      "cookingTe": "ఆవిరిపై ఉడికించినవి; కొబ్బరి పచ్చడికి బదులు కూరగాయల సాంబార్‌తో తినండి.",
+      "cookingTeRom": "Steamed; kobbari pachadiki badulu sambar tho tinandi."
+    },
+    "pesarattu": {
+      "best": ["sambar", "cucumber_salad"],
+      "limitAvoid": ["coconut_chutney", "upma"],
+      "cookingEn": "Cook on non-stick tawa with 1/2 tsp oil, no stuffed upma.",
+      "cookingTe": "అర చెంచా నూనెతో కాల్చండి, లోపల ఉప్మా పెట్టకండి.",
+      "cookingTeRom": "Ara chencha noonetho kaalchandi, lopala upma pettakandi."
+    }
+  },
   "allergyOverride": "avoid",
   "safetyKeywords": [
     "chest pain",
@@ -38,6 +202,6 @@
     "sugar is very low",
     "BP is very high"
   ],
-  "unknownFoodPhrase": "I don't have data for that food. Please describe the main ingredients.",
+  "unknownFoodPhrase": "Which food do you mean?",
   "conservativeDefault": "limit"
 }
