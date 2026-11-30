@@ -2,14 +2,14 @@
 import React, { useState } from "react";
 import {
   Utensils,
-  Salad,
-  Flame,
+  Apple,
+  Activity,
   Droplets,
   Volume2,
   Gauge,
   Check,
-  Sparkles,
   FileCheck2,
+  Info,
 } from "lucide-react";
 import type { MealPlanResult } from "@/lib/mealPlanner";
 import type { MealSlot } from "@/lib/companionStore";
@@ -35,8 +35,8 @@ interface Props {
 
 const ROLE_ICON = {
   staple: Utensils,
-  protein: Flame,
-  curry: Salad,
+  protein: Activity,
+  curry: Apple,
   side: Droplets,
   drink: Droplets,
 };
@@ -72,10 +72,12 @@ export default function MealCard({
       : t(lang, "slotDinner");
 
   return (
-    <div className="rounded-2xl border-2 border-[var(--brand)]/40 bg-[var(--surface)] p-4 shadow-sm space-y-3">
+    <div className="hm-card p-4 sm:p-5 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-[var(--brand)] flex-shrink-0" />
+          <div className="w-9 h-9 rounded-xl bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center flex-shrink-0">
+            <Apple className="w-5 h-5" strokeWidth={2} />
+          </div>
           <h3 className="font-bold text-lg text-[var(--text)]">
             {t(lang, "mealIdeasTitle", { meal: mealLabel })}
           </h3>
@@ -90,10 +92,10 @@ export default function MealCard({
               key={slot}
               type="button"
               onClick={() => onSelectMealSlot(slot)}
-              className={`min-h-[38px] px-3 py-1 rounded-full text-xs font-bold border ${
+              className={`min-h-[40px] px-3 py-1 rounded-full text-xs font-bold border transition ${
                 plan.meal === slot
                   ? "bg-[var(--brand)] text-white border-[var(--brand)]"
-                  : "bg-[var(--surface-2)] text-[var(--text)] border-[var(--border)]"
+                  : "bg-[var(--surface-2)] text-[var(--text)] border-[var(--border)] hover:border-[var(--brand-secondary)]"
               }`}
             >
               {slot === "breakfast"
@@ -109,7 +111,7 @@ export default function MealCard({
       )}
 
       {/* Option 1 / 2 / 3 Tabs */}
-      <div className="grid grid-cols-3 gap-1.5 bg-[var(--surface-2)] p-1 rounded-xl">
+      <div className="grid grid-cols-3 gap-1.5 bg-[var(--surface-2)] p-1 rounded-xl border border-[var(--border-subtle)]">
         {plan.options.map((opt, idx) => (
           <button
             key={opt.id}
@@ -120,8 +122,8 @@ export default function MealCard({
             }}
             className={`min-h-[44px] py-2 px-2 rounded-lg text-xs font-bold transition ${
               activeIdx === idx
-                ? "bg-[var(--surface)] text-[var(--brand)] shadow-sm"
-                : "text-[var(--muted)]"
+                ? "bg-[var(--surface)] text-[var(--brand)] shadow-sm border border-[var(--border-subtle)]"
+                : "text-[var(--muted)] hover:text-[var(--text)]"
             }`}
           >
             {lang === "te" ? `ఆప్షన్ ${idx + 1}` : `Option ${idx + 1}`}
@@ -136,10 +138,10 @@ export default function MealCard({
           return (
             <div
               key={`${item.foodId}-${item.role}`}
-              className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]"
+              className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border-subtle)]"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <Icon className="w-4 h-4 text-[var(--brand)] flex-shrink-0" />
+                <Icon className="w-4 h-4 text-[var(--brand-secondary)] flex-shrink-0" strokeWidth={2} />
                 <span className="font-semibold text-base text-[var(--text)] truncate">
                   {item.name}
                 </span>
@@ -159,9 +161,9 @@ export default function MealCard({
           <button
             type="button"
             onClick={() => onOpenDocument?.(sourceDocId)}
-            className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-600/40 text-xs font-bold text-emerald-800 dark:text-emerald-300"
+            className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--brand-soft)] border border-[var(--border)] text-xs font-bold text-[var(--brand)] hover:border-[var(--brand-secondary)] transition"
           >
-            <FileCheck2 className="w-3.5 h-3.5" />
+            <FileCheck2 className="w-3.5 h-3.5" strokeWidth={2} />
             <span>{t(lang, "hrBasedOnReport")}</span>
           </button>
         </div>
@@ -172,8 +174,9 @@ export default function MealCard({
         </p>
       )}
       {plan.profileIncomplete && (
-        <p className="text-xs text-amber-700 dark:text-amber-300">
-          {t(lang, "completeProfileHint")}
+        <p className="text-xs text-[var(--info)] flex items-center gap-1.5 font-medium">
+          <Info className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={2} />
+          <span>{t(lang, "completeProfileHint")}</span>
         </p>
       )}
 
@@ -185,9 +188,9 @@ export default function MealCard({
             onLogOption(activeIdx);
             setLogged(true);
           }}
-          className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white font-bold text-sm hover:opacity-90"
+          className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-bold text-sm transition"
         >
-          <Check className="w-4 h-4" />
+          <Check className="w-4 h-4" strokeWidth={2.2} />
           <span>{logged ? t(lang, "loggedMealConfirm") : t(lang, "illHaveThis")}</span>
         </button>
         <button
@@ -195,9 +198,9 @@ export default function MealCard({
           onClick={() => onReplay(activeIdx)}
           disabled={speaking}
           aria-label={t(lang, "replay")}
-          className="min-h-[48px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--brand)] text-white font-semibold text-sm disabled:opacity-50"
+          className="min-h-[48px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--brand-soft)] border border-[var(--border)] text-[var(--brand)] font-semibold text-sm disabled:opacity-45"
         >
-          <Volume2 className="w-4 h-4" />
+          <Volume2 className="w-4 h-4" strokeWidth={2} />
           <span>{t(lang, "replay")}</span>
         </button>
         <button
@@ -205,9 +208,9 @@ export default function MealCard({
           onClick={() => onSlower(activeIdx)}
           disabled={speaking}
           aria-label={t(lang, "slower")}
-          className="min-h-[48px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] font-semibold text-sm disabled:opacity-50"
+          className="min-h-[48px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] font-semibold text-sm disabled:opacity-45"
         >
-          <Gauge className="w-4 h-4" />
+          <Gauge className="w-4 h-4" strokeWidth={2} />
           <span>0.7x</span>
         </button>
       </div>
@@ -216,7 +219,7 @@ export default function MealCard({
       <div className="flex flex-wrap gap-1.5 pt-1">
         {(
           [
-            { label: t(lang, "refineLighter"), q: lang === "te" ? "lighter" : "lighter" },
+            { label: t(lang, "refineLighter"), q: "lighter" },
             { label: t(lang, "refineNoRice"), q: "no rice" },
             { label: t(lang, "refineVegOnly"), q: "veg only" },
             { label: t(lang, "refineNext"), q: "next option" },
@@ -226,14 +229,14 @@ export default function MealCard({
             key={chip.q}
             type="button"
             onClick={() => onRefine(chip.q)}
-            className="min-h-[40px] px-3 py-1.5 rounded-full bg-[var(--brand-soft)] border border-[var(--brand)]/35 text-xs font-bold text-[var(--brand)]"
+            className="min-h-[40px] px-3 py-1.5 rounded-full bg-[var(--brand-soft)] border border-[var(--border)] text-xs font-bold text-[var(--brand)] hover:border-[var(--brand-secondary)] transition"
           >
             {chip.label}
           </button>
         ))}
       </div>
 
-      <p className="text-[11px] text-[var(--muted)]">{t(lang, "prototypeRulesNotice")}</p>
+      <p className="text-xs text-[var(--text-muted)]">{t(lang, "prototypeRulesNotice")}</p>
     </div>
   );
 }

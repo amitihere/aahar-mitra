@@ -27,16 +27,16 @@ export default function TextInput({ lang, onSubmit, disabled }: Props) {
         onKeyDown={(e) => e.key === "Enter" && submit()}
         disabled={disabled}
         placeholder={t(lang, "typeQuestion")}
-        className="flex-1 min-h-[56px] px-4 py-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-base text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand)] disabled:opacity-50"
+        className="flex-1 hm-input min-h-[56px] px-4 py-3 text-base disabled:opacity-50"
       />
       <button
         type="button"
         onClick={submit}
         disabled={disabled || !val.trim()}
         aria-label={t(lang, "send")}
-        className="min-w-[56px] min-h-[56px] flex items-center justify-center rounded-2xl bg-[var(--brand)] text-white font-bold hover:opacity-90 disabled:opacity-40 transition"
+        className="hm-btn-primary min-w-[56px] min-h-[56px] flex items-center justify-center"
       >
-        <Send className="w-5 h-5" />
+        <Send className="w-5 h-5" strokeWidth={2} />
       </button>
     </div>
   );

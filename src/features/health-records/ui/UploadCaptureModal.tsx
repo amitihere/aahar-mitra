@@ -6,9 +6,8 @@ import {
   FileText,
   X,
   Plus,
-  Sparkles,
   Shield,
-  AlertTriangle,
+  TriangleAlert,
   Trash2,
 } from "lucide-react";
 import type { ExtractionResult, ExtractorUsed, PageImage, PdfFile } from "../domain/types";
@@ -197,22 +196,22 @@ export default function UploadCaptureModal({
       aria-modal="true"
       className="fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4"
     >
-      <div className="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 shadow-xl space-y-4">
+      <div className="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 shadow-lg space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold text-[var(--text)]">{tHr(lang, "hrTitle")}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={tHr(lang, "hrClose")}
-            className="min-w-[44px] min-h-[44px] rounded-full bg-[var(--surface-2)] flex items-center justify-center text-[var(--text)]"
+            className="min-w-[44px] min-h-[44px] rounded-full bg-[var(--surface-2)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text)]"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" strokeWidth={2} />
           </button>
         </div>
 
         {(scanning || preprocessing) ? (
           <div className="py-10 space-y-4 text-center">
-            <div className="w-14 h-14 mx-auto rounded-full border-4 border-[var(--brand)] border-t-transparent animate-spin" />
+            <div className="w-12 h-12 mx-auto rounded-full border-4 border-[var(--brand)] border-t-transparent animate-spin" />
             <p className="text-lg font-bold text-[var(--text)]">
               {preprocessing ? tHr(lang, "hrPreprocessing") : tHr(lang, "hrReadingReport")}
             </p>
@@ -254,18 +253,18 @@ export default function UploadCaptureModal({
                 type="button"
                 onClick={() => cameraInputRef.current?.click()}
                 autoFocus={initialMode === "camera"}
-                className="min-h-[60px] flex flex-col items-center justify-center gap-1 p-3 rounded-2xl bg-[var(--brand)] text-white font-bold text-sm hover:opacity-95"
+                className="min-h-[60px] flex flex-col items-center justify-center gap-1 p-3 rounded-2xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-bold text-sm transition"
               >
-                <Camera className="w-5 h-5" />
+                <Camera className="w-5 h-5" strokeWidth={2} />
                 <span>{tHr(lang, "hrScanCamera")}</span>
               </button>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 autoFocus={initialMode === "upload"}
-                className="min-h-[60px] flex flex-col items-center justify-center gap-1 p-3 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--border)] text-[var(--text)] font-bold text-sm hover:border-[var(--brand)]"
+                className="min-h-[60px] flex flex-col items-center justify-center gap-1 p-3 rounded-2xl bg-[var(--brand-soft)] border border-[var(--border)] text-[var(--brand)] font-bold text-sm hover:border-[var(--brand-secondary)] transition"
               >
-                <Upload className="w-5 h-5 text-[var(--brand)]" />
+                <Upload className="w-5 h-5" strokeWidth={2} />
                 <span>{tHr(lang, "hrUploadFile")}</span>
               </button>
             </div>
@@ -284,7 +283,7 @@ export default function UploadCaptureModal({
               }}
               className={`p-4 rounded-2xl border-2 border-dashed text-center text-xs transition ${
                 dragging
-                  ? "border-[var(--brand)] bg-[var(--brand-soft)]"
+                  ? "border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--text)]"
                   : "border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]"
               }`}
             >
@@ -292,22 +291,22 @@ export default function UploadCaptureModal({
             </div>
 
             {errorMsg && (
-              <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-sm text-red-700 dark:text-red-300 flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 flex-shrink-0" />
+              <div className="p-3 rounded-xl bg-[var(--avoid)]/10 border border-[var(--avoid)]/40 text-sm text-[var(--avoid)] flex items-center gap-2 font-medium">
+                <TriangleAlert className="w-4 h-4 flex-shrink-0" strokeWidth={2} />
                 <span>{errorMsg}</span>
               </div>
             )}
 
             {qualityWarn && (
-              <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-xs text-[var(--text)] flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0" />
+              <div className="p-3 rounded-xl bg-[var(--limit)]/10 border border-[var(--limit)]/40 text-xs text-[var(--text)] flex items-center gap-2">
+                <TriangleAlert className="w-4 h-4 text-[var(--limit)] flex-shrink-0" strokeWidth={2} />
                 <span>{tHr(lang, "hrQualityLow")}</span>
               </div>
             )}
 
             {/* Staged pages or PDF */}
             {(pages.length > 0 || pdfFile) && (
-              <div className="p-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-2.5">
+              <div className="p-3 hm-card-subtle space-y-2.5">
                 <div className="flex items-center justify-between text-xs font-bold text-[var(--text)]">
                   <span>
                     {pdfFile
@@ -320,7 +319,7 @@ export default function UploadCaptureModal({
                       onClick={() => fileInputRef.current?.click()}
                       className="inline-flex items-center gap-1 text-[var(--brand)] underline"
                     >
-                      <Plus className="w-3.5 h-3.5" />
+                      <Plus className="w-3.5 h-3.5" strokeWidth={2} />
                       <span>{tHr(lang, "hrAddPage")}</span>
                     </button>
                   )}
@@ -352,7 +351,7 @@ export default function UploadCaptureModal({
                 <button
                   type="button"
                   onClick={() => runScan(false)}
-                  className="w-full min-h-[56px] rounded-2xl bg-[var(--brand)] text-white font-bold text-base"
+                  className="w-full hm-btn-primary text-base"
                 >
                   {tHr(lang, "hrScanNow")}
                 </button>
@@ -360,17 +359,17 @@ export default function UploadCaptureModal({
             )}
 
             {/* Local vs Optional AI Scanner status */}
-            <div className="p-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-2">
+            <div className="p-3 hm-card-subtle space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text)]">
-                  <Shield className="w-4 h-4 text-emerald-600" />
+                  <Shield className="w-4 h-4 text-[var(--safe)]" strokeWidth={2} />
                   {tHr(lang, "hrLocalScannerBadge")}
                 </span>
                 {llmConfigured ? (
                   <button
                     type="button"
                     onClick={() => setUseAiScan((v) => !v)}
-                    className={`min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold border ${
+                    className={`min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold border transition ${
                       useAiScan
                         ? "bg-[var(--brand)] text-white border-[var(--brand)]"
                         : "bg-[var(--surface)] text-[var(--text)] border-[var(--border)]"
@@ -379,18 +378,18 @@ export default function UploadCaptureModal({
                     {useAiScan ? tHr(lang, "hrAiScannerBadge") : "Use AI scan"}
                   </button>
                 ) : (
-                  <span className="text-[11px] font-semibold text-[var(--muted)]">
+                  <span className="text-xs font-semibold text-[var(--muted)]">
                     {tHr(lang, "hrAiKeyNotSet")}
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-[var(--muted)]">{tHr(lang, "hrPrivacyNote")}</p>
+              <p className="text-xs text-[var(--muted)]">{tHr(lang, "hrPrivacyNote")}</p>
             </div>
 
             {/* Try a sample report */}
-            <div className="border-t border-[var(--border)] pt-3 space-y-2">
+            <div className="border-t border-[var(--border-subtle)] pt-3 space-y-2">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
-                <Sparkles className="w-3.5 h-3.5 text-[var(--brand)]" />
+                <FileText className="w-3.5 h-3.5 text-[var(--brand)]" strokeWidth={2} />
                 <span>{tHr(lang, "hrTrySample")}</span>
               </div>
               <div className="space-y-1.5">
@@ -399,9 +398,9 @@ export default function UploadCaptureModal({
                     key={s.id}
                     type="button"
                     onClick={() => handleRunSample(s)}
-                    className="w-full min-h-[52px] px-3.5 py-2 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--brand)] text-left flex items-center gap-2.5 text-sm font-semibold text-[var(--text)]"
+                    className="w-full min-h-[52px] px-3.5 py-2 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--brand)] text-left flex items-center gap-2.5 text-sm font-semibold text-[var(--text)] transition"
                   >
-                    <FileText className="w-4 h-4 text-[var(--brand)] flex-shrink-0" />
+                    <FileText className="w-4 h-4 text-[var(--brand)] flex-shrink-0" strokeWidth={2} />
                     <span>{tHr(lang, s.titleKey)}</span>
                   </button>
                 ))}

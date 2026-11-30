@@ -3,15 +3,14 @@ import React, { useEffect, useState } from "react";
 import {
   Camera,
   Upload,
-  Sparkles,
   FileText,
-  FlaskConical,
+  Activity,
   Pill,
-  Stethoscope,
+  HeartPulse,
   Download,
   Trash2,
-  CheckCircle2,
-  AlertCircle,
+  CircleCheck,
+  TriangleAlert,
   Shield,
 } from "lucide-react";
 import type { UserProfile } from "@/lib/profileStore";
@@ -54,9 +53,9 @@ interface Props {
 }
 
 const DOC_TYPE_ICON: Record<DocumentType, React.ComponentType<{ className?: string }>> = {
-  blood_test: FlaskConical,
+  blood_test: Activity,
   prescription: Pill,
-  doctor_note: Stethoscope,
+  doctor_note: HeartPulse,
   discharge_summary: FileText,
   other: FileText,
 };
@@ -303,9 +302,9 @@ export default function RecordsTab({
           <div className="h-24 rounded-2xl bg-[var(--surface)] animate-pulse" />
         </div>
       ) : docs.length === 0 ? (
-        <div className="p-5 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-sm space-y-4 text-center">
+        <div className="p-5 hm-card rounded-3xl space-y-4 text-center">
           <div className="w-14 h-14 mx-auto rounded-2xl bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center">
-            <FileText className="w-7 h-7" />
+            <FileText className="w-7 h-7" strokeWidth={2} />
           </div>
           <div className="space-y-1">
             <h3 className="text-lg font-bold text-[var(--text)]">
@@ -320,31 +319,31 @@ export default function RecordsTab({
             <button
               type="button"
               onClick={() => startCaptureWithConsent("camera")}
-              className="w-full min-h-[56px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold text-base shadow-sm"
+              className="w-full hm-btn-primary inline-flex items-center justify-center gap-2 px-4 py-3 text-base"
             >
-              <Camera className="w-5 h-5" />
+              <Camera className="w-5 h-5" strokeWidth={2} />
               <span>{tHr(lang, "hrScanCamera")}</span>
             </button>
             <button
               type="button"
               onClick={() => startCaptureWithConsent("upload")}
-              className="w-full min-h-[56px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--border)] text-[var(--text)] font-bold text-base hover:border-[var(--brand)]"
+              className="w-full hm-btn-secondary inline-flex items-center justify-center gap-2 px-4 py-3 text-base"
             >
-              <Upload className="w-5 h-5 text-[var(--brand)]" />
+              <Upload className="w-5 h-5" strokeWidth={2} />
               <span>{tHr(lang, "hrUploadFile")}</span>
             </button>
             <button
               type="button"
               onClick={() => startCaptureWithConsent("sample")}
-              className="w-full min-h-[56px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-[var(--brand)] font-bold text-base"
+              className="w-full min-h-[56px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] font-bold text-base hover:border-[var(--brand)] transition"
             >
-              <Sparkles className="w-5 h-5" />
+              <FileText className="w-5 h-5 text-[var(--brand)]" strokeWidth={2} />
               <span>{tHr(lang, "hrTrySample")}</span>
             </button>
           </div>
 
-          <p className="text-[11px] text-[var(--muted)] flex items-center justify-center gap-1">
-            <Shield className="w-3.5 h-3.5 text-emerald-600" />
+          <p className="text-xs text-[var(--muted)] flex items-center justify-center gap-1">
+            <Shield className="w-3.5 h-3.5 text-[var(--safe)]" strokeWidth={2} />
             <span>{tHr(lang, "hrPrivacyNote")}</span>
           </p>
         </div>
@@ -355,17 +354,17 @@ export default function RecordsTab({
             <button
               type="button"
               onClick={() => startCaptureWithConsent("camera")}
-              className="min-h-[52px] inline-flex items-center justify-center gap-2 px-3 py-2 rounded-2xl bg-[var(--surface)] border border-[var(--border)] text-sm font-bold text-[var(--text)]"
+              className="min-h-[52px] inline-flex items-center justify-center gap-2 px-3 py-2 rounded-2xl bg-[var(--surface)] border border-[var(--border)] text-sm font-bold text-[var(--text)] hover:border-[var(--brand)] transition"
             >
-              <Camera className="w-4 h-4 text-[var(--brand)]" />
+              <Camera className="w-4 h-4 text-[var(--brand)]" strokeWidth={2} />
               <span>{tHr(lang, "hrScanCamera")}</span>
             </button>
             <button
               type="button"
               onClick={() => startCaptureWithConsent("sample")}
-              className="min-h-[52px] inline-flex items-center justify-center gap-2 px-3 py-2 rounded-2xl bg-[var(--surface)] border border-[var(--border)] text-sm font-bold text-[var(--brand)]"
+              className="min-h-[52px] inline-flex items-center justify-center gap-2 px-3 py-2 rounded-2xl bg-[var(--brand-soft)] border border-[var(--border)] text-sm font-bold text-[var(--brand)] hover:border-[var(--brand-secondary)] transition"
             >
-              <Sparkles className="w-4 h-4" />
+              <FileText className="w-4 h-4" strokeWidth={2} />
               <span>{tHr(lang, "hrTrySample")}</span>
             </button>
           </div>
@@ -388,7 +387,7 @@ export default function RecordsTab({
                   key={doc.id}
                   type="button"
                   onClick={() => setSelectedDocId(doc.id)}
-                  className="w-full min-h-[76px] text-left p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--brand)] shadow-sm space-y-1.5 transition"
+                  className="w-full min-h-[76px] text-left p-4 hm-card hover:border-[var(--brand)] space-y-1.5 transition"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -406,16 +405,16 @@ export default function RecordsTab({
                     </div>
 
                     <span
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold flex-shrink-0 ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold flex-shrink-0 ${
                         doc.status === "confirmed"
-                          ? "bg-emerald-700 text-white"
-                          : "bg-amber-600 text-white"
+                          ? "bg-[var(--safe)] text-white"
+                          : "bg-[var(--limit)] text-white"
                       }`}
                     >
                       {doc.status === "confirmed" ? (
-                        <CheckCircle2 className="w-3 h-3" />
+                        <CircleCheck className="w-3.5 h-3.5" strokeWidth={2} />
                       ) : (
-                        <AlertCircle className="w-3 h-3" />
+                        <TriangleAlert className="w-3.5 h-3.5" strokeWidth={2} />
                       )}
                       <span>
                         {doc.status === "confirmed"
@@ -443,14 +442,14 @@ export default function RecordsTab({
             <button
               type="button"
               onClick={handleExportJson}
-              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] text-sm font-bold text-[var(--text)]"
+              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] text-sm font-bold text-[var(--text)] hover:border-[var(--brand)] transition"
             >
-              <Download className="w-4 h-4 text-[var(--brand)]" />
+              <Download className="w-4 h-4 text-[var(--brand)]" strokeWidth={2} />
               <span>{tHr(lang, "hrExportJson")}</span>
             </button>
 
             {confirmDeleteAll ? (
-              <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/40 space-y-2">
+              <div className="p-4 rounded-2xl bg-[var(--avoid)]/10 border border-[var(--avoid)]/40 space-y-2">
                 <p className="text-xs font-bold text-[var(--text)]">
                   {tHr(lang, "hrDeleteAllConfirm")}
                 </p>
@@ -458,7 +457,7 @@ export default function RecordsTab({
                   <button
                     type="button"
                     onClick={handleDeleteAll}
-                    className="min-h-[44px] rounded-xl bg-red-600 text-white font-bold text-xs"
+                    className="min-h-[44px] rounded-xl bg-[var(--avoid)] text-white font-bold text-xs"
                   >
                     {tHr(lang, "hrDeleteAll")}
                   </button>
@@ -475,9 +474,9 @@ export default function RecordsTab({
               <button
                 type="button"
                 onClick={() => setConfirmDeleteAll(true)}
-                className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl border border-red-500/40 text-red-600 font-bold text-sm hover:bg-red-500/10"
+                className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl border border-[var(--avoid)]/45 text-[var(--avoid)] font-bold text-sm hover:bg-[var(--avoid)]/10 transition"
               >
-                <Trash2 className="w-4 h-4" />
+                <Trash2 className="w-4 h-4" strokeWidth={2} />
                 <span>{tHr(lang, "hrDeleteAll")}</span>
               </button>
             )}
@@ -485,7 +484,7 @@ export default function RecordsTab({
         </>
       )}
 
-      <p className="text-[11px] text-center text-[var(--muted)]">
+      <p className="text-xs text-center text-[var(--text-muted)]">
         {tHr(lang, "hrDisclaimerNote")}
       </p>
     </div>

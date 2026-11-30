@@ -1,6 +1,14 @@
 "use client";
 import React, { useState } from "react";
-import { ArrowLeft, ArrowRight, Mic, Upload, FileText, CheckCircle2, AlertTriangle } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Mic,
+  Upload,
+  FileText,
+  CircleCheck,
+  TriangleAlert,
+} from "lucide-react";
 import { t, LANGUAGES, LangCode } from "@/i18n";
 import { DEMO_PROFILES, UserProfile } from "@/lib/profileStore";
 import { extractProfileLocally } from "@/lib/providers/keylessProviders";
@@ -167,7 +175,7 @@ export default function OnboardingFlow({
   if (step === "welcome") {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-[var(--bg)]">
-        <div className="w-full max-w-md bg-[var(--surface)] rounded-3xl shadow-lg p-6 border border-[var(--border)] space-y-5">
+        <div className="w-full max-w-md hm-card rounded-3xl p-6 space-y-5">
           <div className="flex items-center justify-between">
             {onCancel ? (
               <button
@@ -175,13 +183,13 @@ export default function OnboardingFlow({
                 onClick={onCancel}
                 className="min-h-[44px] inline-flex items-center gap-1 text-sm text-[var(--muted)] hover:text-[var(--text)]"
               >
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-4 h-4" strokeWidth={2} />
                 <span>{t(lang, "back")}</span>
               </button>
             ) : (
               <span />
             )}
-            <div className="w-10 h-10 rounded-2xl bg-[var(--brand)] text-white flex items-center justify-center">
+            <div className="w-11 h-11 rounded-2xl bg-[var(--brand)] text-white flex items-center justify-center">
               <BrandLogo className="w-7 h-7" />
             </div>
             <span className="w-10" />
@@ -205,7 +213,7 @@ export default function OnboardingFlow({
                   className={`min-h-[56px] py-2 px-3 rounded-2xl border-2 font-bold text-base transition ${
                     lang === l.code
                       ? "border-[var(--brand)] bg-[var(--brand)] text-white"
-                      : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+                      : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--brand-secondary)]"
                   }`}
                 >
                   {l.label}
@@ -214,12 +222,12 @@ export default function OnboardingFlow({
             </div>
           </div>
 
-          <label className="flex items-start gap-3 p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] cursor-pointer">
+          <label className="flex items-start gap-3 p-3.5 hm-card-subtle cursor-pointer">
             <input
               type="checkbox"
               checked={consentChecked}
               onChange={(e) => setConsentChecked(e.target.checked)}
-              className="mt-1 w-5 h-5 accent-orange-600"
+              className="mt-1 w-5 h-5 accent-[#145C43]"
             />
             <span className="text-xs text-[var(--text)] leading-relaxed">
               {t(lang, "consent")} <span className="font-semibold">{t(lang, "disclaimer")}</span>
@@ -230,15 +238,15 @@ export default function OnboardingFlow({
             type="button"
             disabled={!consentChecked}
             onClick={() => setStep("entry")}
-            className="w-full min-h-[56px] inline-flex items-center justify-center gap-2 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold text-base disabled:opacity-40 transition"
+            className="w-full hm-btn-primary inline-flex items-center justify-center gap-2 py-3 text-base"
           >
             <span>
               {t(lang, "consentAgree")} — {t(lang, "next")}
             </span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4" strokeWidth={2} />
           </button>
 
-          <div className="border-t border-[var(--border)] pt-4 space-y-2">
+          <div className="border-t border-[var(--border-subtle)] pt-4 space-y-2">
             <p className="font-semibold text-xs uppercase tracking-wide text-[var(--muted)]">
               {t(lang, "demoProfileHeader")}
             </p>
@@ -263,8 +271,8 @@ export default function OnboardingFlow({
                     {p.medications[0] ? ` · ${p.medications[0]}` : ""}
                   </span>
                   {p.allergies.length > 0 && (
-                    <span className="inline-flex items-center gap-1 text-red-600 font-semibold">
-                      <AlertTriangle className="w-3.5 h-3.5" />
+                    <span className="inline-flex items-center gap-1 text-[var(--avoid)] font-semibold">
+                      <TriangleAlert className="w-3.5 h-3.5" strokeWidth={2} />
                       {p.allergies.join(", ")}
                     </span>
                   )}
@@ -280,9 +288,9 @@ export default function OnboardingFlow({
   if (step === "confirm") {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-[var(--bg)]">
-        <div className="w-full max-w-md bg-[var(--surface)] rounded-3xl shadow-lg p-6 border border-[var(--border)] space-y-4">
+        <div className="w-full max-w-md hm-card rounded-3xl p-6 space-y-4">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-6 h-6 text-[var(--brand)]" />
+            <CircleCheck className="w-6 h-6 text-[var(--safe)]" strokeWidth={2} />
             <h2 className="text-xl font-bold text-[var(--text)]">{t(lang, "confirmProfile")}</h2>
           </div>
 
@@ -336,7 +344,7 @@ export default function OnboardingFlow({
             <button
               type="button"
               onClick={() => onComplete(buildProfile())}
-              className="flex-1 min-h-[56px] py-3 rounded-2xl bg-[var(--brand)] text-white font-bold"
+              className="flex-1 hm-btn-primary py-3"
             >
               {t(lang, "saveProfile")}
             </button>
@@ -348,14 +356,14 @@ export default function OnboardingFlow({
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-[var(--bg)]">
-      <div className="w-full max-w-md bg-[var(--surface)] rounded-3xl shadow-lg p-6 border border-[var(--border)] space-y-4">
+      <div className="w-full max-w-md hm-card rounded-3xl p-6 space-y-4">
         <div className="flex items-center justify-between">
           <button
             type="button"
             onClick={() => setStep("welcome")}
             className="min-h-[44px] inline-flex items-center gap-1 text-sm text-[var(--muted)] hover:text-[var(--text)]"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4" strokeWidth={2} />
             <span>{t(lang, "back")}</span>
           </button>
           <h2 className="text-lg font-bold text-[var(--text)]">{t(lang, "profile")}</h2>
@@ -377,10 +385,10 @@ export default function OnboardingFlow({
               className={`min-h-[56px] py-2 px-2 rounded-2xl text-xs font-bold border flex flex-col items-center justify-center gap-1 transition ${
                 entryMethod === key
                   ? "border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand)]"
-                  : "border-[var(--border)] text-[var(--muted)]"
+                  : "border-[var(--border)] text-[var(--muted)] hover:border-[var(--brand-secondary)]"
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-4 h-4" strokeWidth={2} />
               <span>{label}</span>
             </button>
           ))}
@@ -395,12 +403,12 @@ export default function OnboardingFlow({
         {entryMethod === "photo" && (
           <div className="p-4 rounded-2xl border-2 border-dashed border-[var(--border)] text-center space-y-3">
             {!llmConfigured && (
-              <p className="text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-500/15 p-2 rounded-lg">
+              <p className="text-xs font-semibold text-[var(--text)] bg-[var(--limit)]/15 border border-[var(--limit)]/40 p-2 rounded-lg">
                 LLM_API_KEY: {t(lang, "keyNotSet")}
               </p>
             )}
-            <label className="min-h-[56px] inline-flex items-center justify-center gap-2 cursor-pointer py-3 px-5 rounded-2xl bg-[var(--brand)] text-white font-bold text-sm w-full">
-              <Upload className="w-4 h-4" />
+            <label className="hm-btn-primary inline-flex items-center justify-center gap-2 cursor-pointer py-3 px-5 text-sm w-full">
+              <Upload className="w-4 h-4" strokeWidth={2} />
               <span>{extracting ? t(lang, "extracting") : t(lang, "uploadPrescription")}</span>
               <input
                 type="file"
@@ -414,16 +422,18 @@ export default function OnboardingFlow({
         )}
 
         {entryMethod === "voice" && (
-          <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] text-center space-y-3">
+          <div className="p-4 hm-card-subtle text-center space-y-3">
             <p className="text-xs text-[var(--muted)]">{t(lang, "voiceEntryHint")}</p>
             <button
               type="button"
               onClick={handleVoiceProfileEntry}
-              className={`min-h-[56px] inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-white ${
-                voiceListening ? "bg-red-600 animate-pulse" : "bg-[var(--brand)]"
+              className={`min-h-[56px] inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-white transition ${
+                voiceListening
+                  ? "bg-[var(--avoid)] animate-pulse"
+                  : "bg-[var(--brand)] hover:bg-[var(--brand-hover)]"
               }`}
             >
-              <Mic className="w-5 h-5" />
+              <Mic className="w-5 h-5" strokeWidth={2} />
               <span>{voiceListening ? t(lang, "listening") : t(lang, "voiceEntry")}</span>
             </button>
             {voiceTranscript && (
@@ -438,7 +448,7 @@ export default function OnboardingFlow({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={t(lang, "profileName")}
-            className="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--text)]"
+            className="w-full hm-input px-3.5 py-2.5 text-sm"
           />
 
           <div>
@@ -451,10 +461,10 @@ export default function OnboardingFlow({
                   key={c}
                   type="button"
                   onClick={() => toggleCondition(c)}
-                  className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-semibold border ${
+                  className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
                     conditions.includes(c)
                       ? "bg-[var(--brand)] text-white border-[var(--brand)]"
-                      : "bg-[var(--surface)] text-[var(--text)] border-[var(--border)]"
+                      : "bg-[var(--surface)] text-[var(--text)] border-[var(--border)] hover:border-[var(--brand-secondary)]"
                   }`}
                 >
                   {t(lang, c)}
@@ -468,7 +478,7 @@ export default function OnboardingFlow({
             value={medicationsText}
             onChange={(e) => setMedicationsText(e.target.value)}
             placeholder={t(lang, "profileMeds")}
-            className="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--text)]"
+            className="w-full hm-input px-3.5 py-2.5 text-sm"
           />
 
           <div className="grid grid-cols-2 gap-2">
@@ -478,28 +488,28 @@ export default function OnboardingFlow({
               value={hba1c}
               onChange={(e) => setHba1c(e.target.value)}
               placeholder={t(lang, "profileHba1c")}
-              className="min-h-[48px] px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--text)]"
+              className="hm-input px-3.5 py-2 text-sm"
             />
             <input
               type="number"
               value={fastingSugar}
               onChange={(e) => setFastingSugar(e.target.value)}
               placeholder={t(lang, "profileFastingSugar")}
-              className="min-h-[48px] px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--text)]"
+              className="hm-input px-3.5 py-2 text-sm"
             />
             <input
               type="text"
               value={bp}
               onChange={(e) => setBp(e.target.value)}
               placeholder={t(lang, "profileBP")}
-              className="min-h-[48px] px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--text)]"
+              className="hm-input px-3.5 py-2 text-sm"
             />
             <input
               type="number"
               value={ldl}
               onChange={(e) => setLdl(e.target.value)}
               placeholder={t(lang, "profileLDL")}
-              className="min-h-[48px] px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--text)]"
+              className="hm-input px-3.5 py-2 text-sm"
             />
           </div>
 
@@ -508,7 +518,7 @@ export default function OnboardingFlow({
             value={allergiesText}
             onChange={(e) => setAllergiesText(e.target.value)}
             placeholder={t(lang, "profileAllergies")}
-            className="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--text)]"
+            className="w-full hm-input px-3.5 py-2.5 text-sm"
           />
 
           <textarea
@@ -516,17 +526,17 @@ export default function OnboardingFlow({
             value={doctorNotes}
             onChange={(e) => setDoctorNotes(e.target.value)}
             placeholder={t(lang, "profileDoctorNotes")}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--text)]"
+            className="w-full hm-input px-3.5 py-2.5 text-sm"
           />
         </div>
 
         <button
           type="button"
           onClick={() => setStep("confirm")}
-          className="w-full min-h-[56px] inline-flex items-center justify-center gap-2 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold"
+          className="w-full hm-btn-primary inline-flex items-center justify-center gap-2 py-3"
         >
           <span>{t(lang, "confirmProfile")}</span>
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4" strokeWidth={2} />
         </button>
       </div>
     </div>
