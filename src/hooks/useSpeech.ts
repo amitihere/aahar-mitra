@@ -211,7 +211,8 @@ export function useSpeech({
         }
 
         setMode("processing");
-        const blob = new Blob(chunksRef.current, { type: mimeType || "audio/webm" });
+        const cleanMime = (mimeType || "audio/webm").split(";")[0].trim().toLowerCase();
+        const blob = new Blob(chunksRef.current, { type: cleanMime || "audio/webm" });
 
         if (blob.size < 1000) {
           // Too short — treat as silence

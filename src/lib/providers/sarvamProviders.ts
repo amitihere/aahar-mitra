@@ -65,17 +65,20 @@ export class SarvamSttProvider implements SttProvider {
     }
 
     const targetLang = normalizeSarvamSttLanguage(languageCode);
-    const audioType = audio.type || "audio/webm";
-    const ext = audioType.includes("mp4")
+    const rawType = (audio.type || "").split(";")[0].trim().toLowerCase();
+    const cleanType = rawType && rawType.startsWith("audio/") ? rawType : "audio/webm";
+    const ext = cleanType.includes("mp4")
       ? "mp4"
-      : audioType.includes("ogg")
+      : cleanType.includes("ogg")
       ? "ogg"
-      : audioType.includes("wav")
+      : cleanType.includes("wav")
       ? "wav"
       : "webm";
 
+    const cleanBlob = new Blob([audio], { type: cleanType });
+
     const form = new FormData();
-    form.append("file", audio, `recording.${ext}`);
+    form.append("file", cleanBlob, `recording.${ext}`);
     form.append("model", "saaras:v4");
     form.append("mode", "codemix");
     form.append("language_code", targetLang);
