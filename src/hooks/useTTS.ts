@@ -26,16 +26,27 @@ export function cleanTextForSpeech(raw: string): string {
     .trim();
 }
 
+function base64ToBlobUrl(base64: string, mime: string): string {
+  const byteChars = atob(base64);
+  const byteNums = new Array(byteChars.length);
+  for (let i = 0; i < byteChars.length; i++) {
+    byteNums[i] = byteChars.charCodeAt(i);
+  }
+  const byteArray = new Uint8Array(byteNums);
+  const blob = new Blob([byteArray], { type: mime });
+  return URL.createObjectURL(blob);
+}
+
 export function useTTS(bcp47: string) {
   const [speaking, setSpeaking] = useState(false);
   const [voiceAvailable, setVoiceAvailable] = useState(true);
-  const [sarvamAvailable, setSarvamAvailable] = useState(false);
   const [activeProvider, setActiveProvider] = useState<TtsProviderUsed>(null);
   const [fallbackNotice, setFallbackNotice] = useState<string | null>(null);
 
   const rateRef = useRef(0.95);
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const activeBlobUrlRef = useRef<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const requestIdRef = useRef(0);
 
@@ -57,17 +68,8 @@ export function useTTS(bcp47: string) {
   }, [bcp47]);
 
   useEffect(() => {
-    fetch("/api/status")
-      .then((r) => r.json())
-      .then((s: { sarvamConfigured?: boolean }) => {
-        setSarvamAvailable(Boolean(s.sarvamConfigured));
-      })
-      .catch(() => {});
-  }, []);
-
-  useEffect(() => {
     if (typeof window === "undefined" || !window.speechSynthesis) {
-      setVoiceAvailable(sarvamAvailable);
+      setVoiceAvailable(true);
       return;
     }
     checkVoices();
@@ -76,7 +78,7 @@ export function useTTS(bcp47: string) {
     return () => {
       synth.removeEventListener?.("voiceschanged", checkVoices);
     };
-  }, [checkVoices, sarvamAvailable]);
+  }, [checkVoices]);
 
   const stop = useCallback(() => {
     requestIdRef.current += 1;
@@ -93,6 +95,14 @@ export function useTTS(bcp47: string) {
         // ignore
       }
       audioRef.current = null;
+    }
+    if (activeBlobUrlRef.current) {
+      try {
+        URL.revokeObjectURL(activeBlobUrlRef.current);
+      } catch {
+        // ignore
+      }
+      activeBlobUrlRef.current = null;
     }
     if (typeof window !== "undefined" && window.speechSynthesis) {
       window.speechSynthesis.cancel();
@@ -147,6 +157,7 @@ export function useTTS(bcp47: string) {
         onEnd?.();
       };
 
+      console.info("[TTS] Using device browser voice:", chosenVoice?.name || "default");
       window.speechSynthesis.speak(utt);
     },
     []
@@ -166,8 +177,8 @@ export function useTTS(bcp47: string) {
       const pace = rate ?? rateRef.current;
       setFallbackNotice(null);
 
-      // Try Sarvam Bulbul v3 first when configured and online
-      if (sarvamAvailable && typeof navigator !== "undefined" && navigator.onLine) {
+      // ALWAYS try Sarvam Bulbul cloud TTS first when online
+      if (typeof navigator !== "undefined" && navigator.onLine) {
         const controller = new AbortController();
         abortRef.current = controller;
         setSpeaking(true);
@@ -190,7 +201,10 @@ export function useTTS(bcp47: string) {
             const data = (await res.json()) as { audioBase64?: string; mimeType?: string };
             if (data.audioBase64) {
               const mime = data.mimeType || "audio/wav";
-              const audio = new Audio(`data:${mime};base64,${data.audioBase64}`);
+              const blobUrl = base64ToBlobUrl(data.audioBase64, mime);
+              activeBlobUrlRef.current = blobUrl;
+
+              const audio = new Audio(blobUrl);
               audioRef.current = audio;
               setActiveProvider("sarvam");
               setVoiceAvailable(true);
@@ -201,17 +215,21 @@ export function useTTS(bcp47: string) {
                 setSpeaking(false);
                 onEnd?.();
               };
-              audio.onerror = () => {
+
+              audio.onerror = (e) => {
                 if (myReqId !== requestIdRef.current) return;
+                console.warn("[TTS] Sarvam audio playback failed; falling back to device voice:", e);
                 audioRef.current = null;
                 setFallbackNotice("Sarvam audio playback failed; using device voice.");
                 speakWithBrowser(cleaned, targetLang, pace, onEnd);
               };
 
+              console.info("[TTS] Playing natural Sarvam Bulbul voice for:", targetLang);
               await audio.play();
               return;
             }
           } else if (res.status !== 501) {
+            console.warn("[TTS] Sarvam TTS returned status:", res.status);
             setFallbackNotice("Cloud voice unavailable; using device voice.");
           }
         } catch (err) {
@@ -219,6 +237,7 @@ export function useTTS(bcp47: string) {
             return;
           }
           if (myReqId !== requestIdRef.current) return;
+          console.warn("[TTS] Cloud voice failed; using device voice:", err);
           setFallbackNotice("Cloud voice unavailable; using device voice.");
         }
       }
@@ -226,7 +245,7 @@ export function useTTS(bcp47: string) {
       if (myReqId !== requestIdRef.current) return;
       speakWithBrowser(cleaned, targetLang, pace, onEnd);
     },
-    [bcp47, sarvamAvailable, speakWithBrowser, stop]
+    [bcp47, speakWithBrowser, stop]
   );
 
   const setRate = useCallback((r: number) => {
@@ -237,8 +256,7 @@ export function useTTS(bcp47: string) {
     speak,
     stop,
     speaking,
-    voiceAvailable: voiceAvailable || sarvamAvailable,
-    sarvamAvailable,
+    voiceAvailable,
     activeProvider,
     fallbackNotice,
     setRate,

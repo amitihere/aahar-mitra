@@ -111,6 +111,24 @@ export class SarvamSttProvider implements SttProvider {
   }
 }
 
+function getBulbulSpeakerForLang(langCode: string): string {
+  const prefix = langCode.split("-")[0].toLowerCase();
+  switch (prefix) {
+    case "te":
+    case "ta":
+    case "kn":
+    case "ml":
+      return "kavitha";
+    case "hi":
+    case "mr":
+    case "bn":
+    case "gu":
+      return "priya";
+    default:
+      return "kavitha";
+  }
+}
+
 /**
  * Optional Sarvam AI Bulbul TTS provider (active only when SARVAM_API_KEY is configured).
  * Docs: POST https://api.sarvam.ai/text-to-speech (model: bulbul:v3)
@@ -130,6 +148,7 @@ export class SarvamTtsProvider implements TtsProvider {
     }
 
     const targetLang = normalizeSarvamTtsLanguage(languageCode);
+    const speaker = getBulbulSpeakerForLang(targetLang);
 
     const res = await fetch(SARVAM_TTS_URL, {
       method: "POST",
@@ -141,7 +160,7 @@ export class SarvamTtsProvider implements TtsProvider {
         text: text.slice(0, 2400),
         language_code: targetLang,
         model: "bulbul:v3",
-        speaker: "shubh",
+        speaker,
         pace: Math.min(2.0, Math.max(0.5, pace)),
         output_audio_codec: "wav",
       }),
