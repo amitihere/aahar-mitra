@@ -58,7 +58,7 @@ export function useSpeech({
   onFinalTranscript,
   onLowConfidence,
   onSilencePrompt,
-  autoSubmit = false,
+  autoSubmit = true,
 }: UseSpeechOptions) {
   const [state, setState] = useState<SpeechState>({
     mode: "idle",

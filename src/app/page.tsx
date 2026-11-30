@@ -237,360 +237,365 @@ export default function HomePage() {
       setLowConfRetryLang(null);
       setStatusNotice("");
 
-      const forcedLang = langMode === "auto" ? undefined : langMode;
-      const prevLang = uiLang;
+      try {
+        const forcedLang = langMode === "auto" ? undefined : langMode;
+        const prevLang = uiLang;
 
-      // Append user bubble immediately
-      const userMsgId = `u-${Date.now()}`;
-      setMessages((prev) => [
-        ...prev,
-        { id: userMsgId, role: "user", kind: "text", lang: prevLang, text: cleaned },
-      ]);
+        // Append user bubble immediately
+        const userMsgId = `u-${Date.now()}`;
+        setMessages((prev) => [
+          ...prev,
+          { id: userMsgId, role: "user", kind: "text", lang: prevLang, text: cleaned },
+        ]);
 
-      const avoidedIds = new Set(
-        history.filter((h) => h.result.verdict === "avoid").map((h) => h.foodName.toLowerCase())
-      );
+        const avoidedIds = new Set(
+          history.filter((h) => h.result.verdict === "avoid").map((h) => h.foodName.toLowerCase())
+        );
 
-      let response = runDietPipeline(
-        cleaned,
-        profile,
-        forcedLang ?? uiLang,
-        contextRef.current,
-        prevLang,
-        convStateRef.current,
-        companionData,
-        avoidedIds
-      );
-
-      // Force UI/reply language if user explicitly selected తెలుగు or English in header pill
-      if (forcedLang && response.kind !== "language_switch" && response.replyLang !== forcedLang) {
-        response = runDietPipeline(
+        let response = runDietPipeline(
           cleaned,
           profile,
-          forcedLang,
+          forcedLang ?? uiLang,
           contextRef.current,
-          forcedLang,
+          prevLang,
           convStateRef.current,
           companionData,
           avoidedIds
         );
-      }
 
-      convStateRef.current = response.updatedState;
-      saveConversationState(response.updatedState);
+        // Force UI/reply language if user explicitly selected తెలుగు or English in header pill
+        if (forcedLang && response.kind !== "language_switch" && response.replyLang !== forcedLang) {
+          response = runDietPipeline(
+            cleaned,
+            profile,
+            forcedLang,
+            contextRef.current,
+            forcedLang,
+            convStateRef.current,
+            companionData,
+            avoidedIds
+          );
+        }
 
-      const replyLang: LangCode =
-        response.kind === "language_switch" && response.switchToLang
-          ? response.switchToLang
-          : forcedLang ?? response.replyLang;
+        convStateRef.current = response.updatedState;
+        saveConversationState(response.updatedState);
 
-      if (langMode === "auto") {
-        setUiLang(replyLang);
-        setSpeechLang(replyLang);
-      }
-      if (response.intent.detectedScript === "te-rom") {
-        setShowTeRom(true);
-      }
+        const replyLang: LangCode =
+          response.kind === "language_switch" && response.switchToLang
+            ? response.switchToLang
+            : forcedLang ?? response.replyLang;
 
-      // Conversational AI upgrade via /api/chat when LLM_API_KEY is configured
-      const isSafetyOrRedirect =
-        response.intent.intent === "safety_escalation" ||
-        response.intent.intent === "non_diet";
-      const shouldUseConversationalChat =
-        !isSafetyOrRedirect &&
-        (response.usedUnknownFood ||
-          response.kind === "clarify" ||
-          response.kind === "chat") &&
-        providerStatus.llmConfigured &&
-        navigator.onLine;
+        if (langMode === "auto") {
+          setUiLang(replyLang);
+          setSpeechLang(replyLang);
+        }
+        if (response.intent.detectedScript === "te-rom") {
+          setShowTeRom(true);
+        }
 
-      if (shouldUseConversationalChat) {
-        try {
-          const chatRes = await fetch("/api/chat", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              message: cleaned,
-              lang: detectIndicBcp47(cleaned, replyLang === "te" ? "te-IN" : "en-IN"),
-              profile,
-              history: contextRef.current,
-              rulesSummary: response.usedUnknownFood ? undefined : response.spokenText,
-            }),
-          });
-          if (chatRes.ok) {
-            const chatData = (await chatRes.json()) as {
-              keyNotSet?: boolean;
-              reply?: string;
-            };
-            if (!chatData.keyNotSet && chatData.reply) {
-              response = {
-                ...response,
-                kind: "chat",
-                spokenText: chatData.reply,
+        // Conversational AI upgrade via /api/chat when LLM_API_KEY is configured
+        const isSafetyOrRedirect =
+          response.intent.intent === "safety_escalation" ||
+          response.intent.intent === "non_diet";
+        const shouldUseConversationalChat =
+          !isSafetyOrRedirect &&
+          (response.usedUnknownFood ||
+            response.kind === "clarify" ||
+            response.kind === "chat") &&
+          providerStatus.llmConfigured &&
+          navigator.onLine;
+
+        if (shouldUseConversationalChat) {
+          try {
+            const chatRes = await fetch("/api/chat", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                message: cleaned,
+                lang: detectIndicBcp47(cleaned, replyLang === "te" ? "te-IN" : "en-IN"),
+                profile,
+                history: contextRef.current,
+                rulesSummary: response.usedUnknownFood ? undefined : response.spokenText,
+              }),
+            });
+            if (chatRes.ok) {
+              const chatData = (await chatRes.json()) as {
+                keyNotSet?: boolean;
+                reply?: string;
               };
+              if (!chatData.keyNotSet && chatData.reply) {
+                response = {
+                  ...response,
+                  kind: "chat",
+                  spokenText: chatData.reply,
+                };
+              }
             }
+          } catch {
+            // keep deterministic response on network/LLM error
           }
-        } catch {
-          // keep deterministic response on network/LLM error
-        }
-      }
-
-      processingRef.current = false;
-      setProcessing(false);
-      const assistantId = `a-${Date.now()}`;
-
-      if (response.kind === "language_switch" && response.switchToLang) {
-        const nextLang = response.switchToLang;
-        setLangMode(nextLang);
-        setUiLang(nextLang);
-        setSpeechLang(nextLang);
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: assistantId,
-            role: "assistant",
-            kind: "chat",
-            lang: nextLang,
-            text: response.spokenText,
-            romanizedText: response.romanizedText,
-            replayText: response.spokenText,
-          },
-        ]);
-        speakMessage(response.spokenText, nextLang, 0.85, false);
-        return;
-      }
-
-      if (response.kind === "meal_plan" && response.mealPlan) {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: assistantId,
-            role: "assistant",
-            kind: "meal_plan",
-            lang: replyLang,
-            text: response.spokenText,
-            romanizedText: response.romanizedText,
-            mealPlan: response.mealPlan,
-            activeOptionIndex: response.activeOptionIndex ?? 0,
-            sourceDocId: response.sourceDocId,
-            replayText: response.spokenText,
-          },
-        ]);
-        speakMessage(response.spokenText, replyLang, 0.85, allowMicReopen);
-        return;
-      }
-
-      if (response.kind === "quantity" && response.quantityGuidance) {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: assistantId,
-            role: "assistant",
-            kind: "quantity",
-            lang: replyLang,
-            text: response.spokenText,
-            romanizedText: response.romanizedText,
-            quantityGuidance: response.quantityGuidance,
-            replayText: response.spokenText,
-          },
-        ]);
-        speakMessage(response.spokenText, replyLang, 0.85, allowMicReopen);
-        return;
-      }
-
-      if (response.kind === "pairing" && response.pairingGuidance) {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: assistantId,
-            role: "assistant",
-            kind: "pairing",
-            lang: replyLang,
-            text: response.spokenText,
-            romanizedText: response.romanizedText,
-            pairingGuidance: response.pairingGuidance,
-            replayText: response.spokenText,
-          },
-        ]);
-        speakMessage(response.spokenText, replyLang, 0.85, allowMicReopen);
-        return;
-      }
-
-      if (response.kind === "meal_clarify" && response.mealClarifySlots) {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: assistantId,
-            role: "assistant",
-            kind: "meal_clarify",
-            lang: replyLang,
-            text: response.spokenText,
-            romanizedText: response.romanizedText,
-            mealClarifySlots: response.mealClarifySlots,
-            replayText: response.spokenText,
-          },
-        ]);
-        speakMessage(response.spokenText, replyLang, 0.85, false);
-        return;
-      }
-
-      if (response.kind === "chat") {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: assistantId,
-            role: "assistant",
-            kind: "chat",
-            lang: replyLang,
-            text: response.spokenText,
-            romanizedText: response.romanizedText,
-            replayText: response.spokenText,
-          },
-        ]);
-        if (response.navigateToRecords && isHealthRecordsEnabled()) {
-          setRecordsNav({ openCaptureMode: "upload" });
-          setTab("records");
-        }
-        speakMessage(response.spokenText, replyLang, 0.85, allowMicReopen);
-        return;
-      }
-
-      if (response.kind === "clarify") {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: assistantId,
-            role: "assistant",
-            kind: "clarify",
-            lang: replyLang,
-            text: response.spokenText,
-            romanizedText: response.romanizedText,
-            suggestions: response.clarifySuggestions,
-            replayText: response.spokenText,
-          },
-        ]);
-        speakMessage(response.spokenText, replyLang, 0.85, false);
-        return;
-      }
-
-      if (response.kind === "confirm" && response.confirmOptions) {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: assistantId,
-            role: "assistant",
-            kind: "confirm",
-            lang: replyLang,
-            text: response.spokenText,
-            confirmOptions: response.confirmOptions,
-            replayText: response.spokenText,
-          },
-        ]);
-        speakMessage(response.spokenText, replyLang, 0.85, false);
-        return;
-      }
-
-      if (response.result) {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: assistantId,
-            role: "assistant",
-            kind: "verdict",
-            lang: replyLang,
-            text: response.spokenText,
-            romanizedText: response.romanizedText,
-            foodName: response.foodName,
-            result: response.result,
-            replayText: response.spokenText,
-          },
-        ]);
-
-        // Persist companion logs
-        const now = Date.now();
-        const dateKey = getTodayKey();
-        if (response.kind === "meal_log" && response.mealLog) {
-          setCompanionData((prev) => {
-            const next: CompanionData = {
-              ...prev,
-              meals: [
-                ...prev.meals,
-                {
-                  id: String(now),
-                  timestamp: now,
-                  dateKey,
-                  slot: response.mealLog!.slot,
-                  items: response.mealLog!.items,
-                  rawText: cleaned,
-                  balanceTip: response.mealLog!.balanceTip,
-                },
-              ],
-            };
-            saveCompanionData(next);
-            return next;
-          });
-        } else if (response.kind === "health_reading" && response.healthReading) {
-          setCompanionData((prev) => {
-            const next: CompanionData = {
-              ...prev,
-              readings: [
-                ...prev.readings,
-                {
-                  id: String(now),
-                  timestamp: now,
-                  dateKey,
-                  ...response.healthReading!,
-                  rawText: cleaned,
-                },
-              ],
-            };
-            saveCompanionData(next);
-            return next;
-          });
-        } else if (response.kind === "activity_log" && response.activityLog) {
-          setCompanionData((prev) => {
-            const next: CompanionData = {
-              ...prev,
-              activities: [
-                ...prev.activities,
-                {
-                  id: String(now),
-                  timestamp: now,
-                  dateKey,
-                  ...response.activityLog!,
-                  rawText: cleaned,
-                },
-              ],
-            };
-            saveCompanionData(next);
-            return next;
-          });
         }
 
-        const item: HistoryItem = {
-          id: String(now),
-          question: cleaned,
-          foodName: response.foodName || t(replyLang, "safetyEscalation"),
-          result: response.result,
-          timestamp: now,
-        };
-        setHistory((h) => [...h.slice(-49), item]);
+        const assistantId = `a-${Date.now()}`;
 
-        if (!response.result.safetyEscalation && !response.result.unknownFood) {
-          contextRef.current = [
-            ...contextRef.current.slice(-4),
+        if (response.kind === "language_switch" && response.switchToLang) {
+          const nextLang = response.switchToLang;
+          setLangMode(nextLang);
+          setUiLang(nextLang);
+          setSpeechLang(nextLang);
+          setMessages((prev) => [
+            ...prev,
             {
-              question: cleaned,
-              foodName: response.foodName,
-              verdict: response.result.verdict,
-              portion: response.result.portion,
+              id: assistantId,
+              role: "assistant",
+              kind: "chat",
+              lang: nextLang,
+              text: response.spokenText,
+              romanizedText: response.romanizedText,
+              replayText: response.spokenText,
             },
-          ];
+          ]);
+          speakMessage(response.spokenText, nextLang, 0.85, false);
+          return;
         }
 
-        const shouldReopen =
-          allowMicReopen && !response.result.safetyEscalation && autoReopenMic && !demoMode;
-        speakMessage(response.spokenText, replyLang, 0.85, shouldReopen);
+        if (response.kind === "meal_plan" && response.mealPlan) {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: assistantId,
+              role: "assistant",
+              kind: "meal_plan",
+              lang: replyLang,
+              text: response.spokenText,
+              romanizedText: response.romanizedText,
+              mealPlan: response.mealPlan,
+              activeOptionIndex: response.activeOptionIndex ?? 0,
+              sourceDocId: response.sourceDocId,
+              replayText: response.spokenText,
+            },
+          ]);
+          speakMessage(response.spokenText, replyLang, 0.85, allowMicReopen);
+          return;
+        }
+
+        if (response.kind === "quantity" && response.quantityGuidance) {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: assistantId,
+              role: "assistant",
+              kind: "quantity",
+              lang: replyLang,
+              text: response.spokenText,
+              romanizedText: response.romanizedText,
+              quantityGuidance: response.quantityGuidance,
+              replayText: response.spokenText,
+            },
+          ]);
+          speakMessage(response.spokenText, replyLang, 0.85, allowMicReopen);
+          return;
+        }
+
+        if (response.kind === "pairing" && response.pairingGuidance) {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: assistantId,
+              role: "assistant",
+              kind: "pairing",
+              lang: replyLang,
+              text: response.spokenText,
+              romanizedText: response.romanizedText,
+              pairingGuidance: response.pairingGuidance,
+              replayText: response.spokenText,
+            },
+          ]);
+          speakMessage(response.spokenText, replyLang, 0.85, allowMicReopen);
+          return;
+        }
+
+        if (response.kind === "meal_clarify" && response.mealClarifySlots) {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: assistantId,
+              role: "assistant",
+              kind: "meal_clarify",
+              lang: replyLang,
+              text: response.spokenText,
+              romanizedText: response.romanizedText,
+              mealClarifySlots: response.mealClarifySlots,
+              replayText: response.spokenText,
+            },
+          ]);
+          speakMessage(response.spokenText, replyLang, 0.85, false);
+          return;
+        }
+
+        if (response.kind === "chat") {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: assistantId,
+              role: "assistant",
+              kind: "chat",
+              lang: replyLang,
+              text: response.spokenText,
+              romanizedText: response.romanizedText,
+              replayText: response.spokenText,
+            },
+          ]);
+          if (response.navigateToRecords && isHealthRecordsEnabled()) {
+            setRecordsNav({ openCaptureMode: "upload" });
+            setTab("records");
+          }
+          speakMessage(response.spokenText, replyLang, 0.85, allowMicReopen);
+          return;
+        }
+
+        if (response.kind === "clarify") {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: assistantId,
+              role: "assistant",
+              kind: "clarify",
+              lang: replyLang,
+              text: response.spokenText,
+              romanizedText: response.romanizedText,
+              suggestions: response.clarifySuggestions,
+              replayText: response.spokenText,
+            },
+          ]);
+          speakMessage(response.spokenText, replyLang, 0.85, false);
+          return;
+        }
+
+        if (response.kind === "confirm" && response.confirmOptions) {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: assistantId,
+              role: "assistant",
+              kind: "confirm",
+              lang: replyLang,
+              text: response.spokenText,
+              confirmOptions: response.confirmOptions,
+              replayText: response.spokenText,
+            },
+          ]);
+          speakMessage(response.spokenText, replyLang, 0.85, false);
+          return;
+        }
+
+        if (response.result) {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: assistantId,
+              role: "assistant",
+              kind: "verdict",
+              lang: replyLang,
+              text: response.spokenText,
+              romanizedText: response.romanizedText,
+              foodName: response.foodName,
+              result: response.result,
+              replayText: response.spokenText,
+            },
+          ]);
+
+          // Persist companion logs
+          const now = Date.now();
+          const dateKey = getTodayKey();
+          if (response.kind === "meal_log" && response.mealLog) {
+            setCompanionData((prev) => {
+              const next: CompanionData = {
+                ...prev,
+                meals: [
+                  ...prev.meals,
+                  {
+                    id: String(now),
+                    timestamp: now,
+                    dateKey,
+                    slot: response.mealLog!.slot,
+                    items: response.mealLog!.items,
+                    rawText: cleaned,
+                    balanceTip: response.mealLog!.balanceTip,
+                  },
+                ],
+              };
+              saveCompanionData(next);
+              return next;
+            });
+          } else if (response.kind === "health_reading" && response.healthReading) {
+            setCompanionData((prev) => {
+              const next: CompanionData = {
+                ...prev,
+                readings: [
+                  ...prev.readings,
+                  {
+                    id: String(now),
+                    timestamp: now,
+                    dateKey,
+                    ...response.healthReading!,
+                    rawText: cleaned,
+                  },
+                ],
+              };
+              saveCompanionData(next);
+              return next;
+            });
+          } else if (response.kind === "activity_log" && response.activityLog) {
+            setCompanionData((prev) => {
+              const next: CompanionData = {
+                ...prev,
+                activities: [
+                  ...prev.activities,
+                  {
+                    id: String(now),
+                    timestamp: now,
+                    dateKey,
+                    ...response.activityLog!,
+                    rawText: cleaned,
+                  },
+                ],
+              };
+              saveCompanionData(next);
+              return next;
+            });
+          }
+
+          const item: HistoryItem = {
+            id: String(now),
+            question: cleaned,
+            foodName: response.foodName || t(replyLang, "safetyEscalation"),
+            result: response.result,
+            timestamp: now,
+          };
+          setHistory((h) => [...h.slice(-49), item]);
+
+          if (!response.result.safetyEscalation && !response.result.unknownFood) {
+            contextRef.current = [
+              ...contextRef.current.slice(-4),
+              {
+                question: cleaned,
+                foodName: response.foodName,
+                verdict: response.result.verdict,
+                portion: response.result.portion,
+              },
+            ];
+          }
+
+          const shouldReopen =
+            allowMicReopen && !response.result.safetyEscalation && autoReopenMic && !demoMode;
+          speakMessage(response.spokenText, replyLang, 0.85, shouldReopen);
+        }
+      } catch (err) {
+        console.error("[processQuery error]", err);
+      } finally {
+        processingRef.current = false;
+        setProcessing(false);
       }
     },
     [langMode, uiLang, profile, providerStatus.llmConfigured, speakMessage, autoReopenMic, demoMode]
@@ -617,6 +622,7 @@ export default function HomePage() {
     setReviewTranscript,
   } = useSpeech({
     bcp47: speechBcp47,
+    autoSubmit: true,
     onFinalTranscript: (text) => {
       setStatusNotice("");
       setLowConfRetryLang(null);
