@@ -142,10 +142,52 @@ export function detectLanguage(
     return { lang: tieLang, confidence: 0.55, teScore, enScore };
   }
 
+  if (teHits === 0 && enHits === 0) {
+    const fallbackLang = prevLang === "te" || settingsLang === "te" ? "te" : "en";
+    return { lang: fallbackLang, confidence: 0.5, teScore, enScore };
+  }
+
   return {
     lang: "en",
     confidence: enScore > 0 ? Math.min(0.95, 0.65 + enScore * 0.3) : 0.6,
     teScore,
     enScore,
   };
+}
+
+const HINDI_ROMANIZED_HINTS = new Set<string>([
+  "mujhe", "mera", "meri", "kya", "main", "mein", "hoon", "hai", "hain",
+  "sakta", "sakti", "khana", "kha", "karu", "karoon", "nahi", "nahin",
+  "chahiye", "kitna", "kitni", "subah", "raat", "dopahar", "aur", "par",
+]);
+
+/**
+ * Detect the best BCP-47 tag across supported Indian languages for TTS/STT:
+ * Telugu (te-IN), Hindi (hi-IN), Tamil (ta-IN), Kannada (kn-IN),
+ * Bengali (bn-IN), Marathi (mr-IN), or Indian English (en-IN).
+ */
+export function detectIndicBcp47(text: string, fallbackBcp47 = "en-IN"): string {
+  const s = text.trim();
+  if (!s) return fallbackBcp47;
+  if (/[\u0C00-\u0C7F]/.test(s)) return "te-IN"; // Telugu
+  if (/[\u0B80-\u0BFF]/.test(s)) return "ta-IN"; // Tamil
+  if (/[\u0C80-\u0CFF]/.test(s)) return "kn-IN"; // Kannada
+  if (/[\u0980-\u09FF]/.test(s)) return "bn-IN"; // Bengali
+  if (/[\u0900-\u097F]/.test(s)) {
+    // Devanagari: distinguish common Marathi markers from Hindi
+    if (/(आहे|नाही|माझं|मला|काय|जेवण|खाऊ)/.test(s)) return "mr-IN";
+    return "hi-IN";
+  }
+  const tokens = s.toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
+  let hiHits = 0;
+  for (const tok of tokens) {
+    if (HINDI_ROMANIZED_HINTS.has(tok)) hiHits++;
+  }
+  if (hiHits >= 2 || (tokens.length > 0 && hiHits / tokens.length >= 0.3)) {
+    return "hi-IN";
+  }
+  if (detectLanguage(s, "en", "en").lang === "te-rom") {
+    return "te-IN";
+  }
+  return fallbackBcp47;
 }

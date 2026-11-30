@@ -164,7 +164,7 @@ function evaluateHypertension(
   const hRules = rulesJson.conditions.hypertension;
   const sodiumPerPortion = Math.round(perPortion(food.sodiumMg, food.portionGrams));
 
-  if (sodiumPerPortion > hRules.highSodiumThreshold) {
+  if (sodiumPerPortion > hRules.highSodiumThreshold || food.sodiumMg >= 1500) {
     return {
       verdict: hRules.highSodium as Verdict,
       reason: t(lang, "reasonHighSodium", { mg: String(sodiumPerPortion) }),

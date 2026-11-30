@@ -17,7 +17,9 @@ import {
   Activity,
   HeartPulse,
   Droplets,
+  Volume2,
 } from "lucide-react";
+import { detectIndicBcp47 } from "@/lib/languageDetector";
 import { isHealthRecordsEnabled } from "@/features/health-records/featureFlag"; // [health-records]
 import RecordsTab from "@/features/health-records/ui/RecordsTab"; // [health-records]
 import { clearAllHealthDocuments } from "@/features/health-records/application/recordsStore"; // [health-records]
@@ -159,7 +161,14 @@ export default function HomePage() {
   const speechBcp47 = speechLang === "te" ? "te-IN" : "en-IN";
   const uiBcp47 = uiLang === "te" ? "te-IN" : "en-IN";
 
-  const { speak, stop, speaking, voiceAvailable } = useTTS(uiBcp47);
+  const {
+    speak,
+    stop,
+    speaking,
+    voiceAvailable,
+    fallbackNotice: ttsFallbackNotice,
+  } = useTTS(uiBcp47);
+  const processingRef = useRef(false);
 
   useEffect(() => {
     setCompanionData(loadCompanionData());
@@ -199,8 +208,9 @@ export default function HomePage() {
   };
 
   const speakMessage = useCallback(
-    (text: string, targetLang: LangCode, rate = 0.85, reopenAfter = false) => {
-      const targetBcp47 = targetLang === "te" ? "te-IN" : "en-IN";
+    (text: string, targetLang: LangCode, rate = 0.92, reopenAfter = false) => {
+      const fallbackBcp47 = targetLang === "te" ? "te-IN" : "en-IN";
+      const targetBcp47 = detectIndicBcp47(text, fallbackBcp47);
       speak(
         text,
         rate,
@@ -220,8 +230,9 @@ export default function HomePage() {
   const processQuery = useCallback(
     async (text: string, allowMicReopen = true) => {
       const cleaned = text.trim();
-      if (!cleaned) return;
+      if (!cleaned || processingRef.current) return;
 
+      processingRef.current = true;
       setProcessing(true);
       setLowConfRetryLang(null);
       setStatusNotice("");
@@ -281,36 +292,50 @@ export default function HomePage() {
         setShowTeRom(true);
       }
 
-      // Optional LLM fallback for unknown food when LLM_API_KEY is configured
-      if (response.usedUnknownFood && providerStatus.llmConfigured && navigator.onLine) {
+      // Conversational AI upgrade via /api/chat when LLM_API_KEY is configured
+      const isSafetyOrRedirect =
+        response.intent.intent === "safety_escalation" ||
+        response.intent.intent === "non_diet";
+      const shouldUseConversationalChat =
+        !isSafetyOrRedirect &&
+        (response.usedUnknownFood ||
+          response.kind === "clarify" ||
+          response.kind === "chat") &&
+        providerStatus.llmConfigured &&
+        navigator.onLine;
+
+      if (shouldUseConversationalChat) {
         try {
-          const apiRes = await fetch("/api/reason", {
+          const chatRes = await fetch("/api/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              query: cleaned,
+              message: cleaned,
+              lang: detectIndicBcp47(cleaned, replyLang === "te" ? "te-IN" : "en-IN"),
               profile,
-              lang: replyLang,
-              context: contextRef.current,
+              history: contextRef.current,
+              rulesSummary: response.usedUnknownFood ? undefined : response.spokenText,
             }),
           });
-          if (apiRes.ok) {
-            const llmData = await apiRes.json();
-            if (llmData.result && !llmData.keyNotSet) {
+          if (chatRes.ok) {
+            const chatData = (await chatRes.json()) as {
+              keyNotSet?: boolean;
+              reply?: string;
+            };
+            if (!chatData.keyNotSet && chatData.reply) {
               response = {
                 ...response,
-                kind: "verdict",
-                foodName: llmData.foodName || cleaned.slice(0, 30),
-                result: llmData.result,
-                spokenText: llmData.spokenText || llmData.result.reason,
+                kind: "chat",
+                spokenText: chatData.reply,
               };
             }
           }
         } catch {
-          // keep deterministic clarification
+          // keep deterministic response on network/LLM error
         }
       }
 
+      processingRef.current = false;
       setProcessing(false);
       const assistantId = `a-${Date.now()}`;
 
@@ -583,7 +608,14 @@ export default function HomePage() {
     speakMessage(msg, uiLang, 0.85, false);
   }, [uiLang, speakMessage]);
 
-  const { state: speechState, startListening, stopListening } = useSpeech({
+  const {
+    state: speechState,
+    startListening,
+    stopListening,
+    cancelRecording,
+    confirmTranscript,
+    setReviewTranscript,
+  } = useSpeech({
     bcp47: speechBcp47,
     onFinalTranscript: (text) => {
       setStatusNotice("");
@@ -600,16 +632,16 @@ export default function HomePage() {
     if (speechState.error === "mic_denied") {
       const msg = t(uiLang, "micDenied");
       setStatusNotice(msg);
-      speakMessage(msg, uiLang, 0.85, false);
+      speakMessage(msg, uiLang, 0.9, false);
     }
   }, [speechState.error, uiLang, speakMessage]);
 
   const handleMicClick = () => {
     setStatusNotice("");
     setLowConfRetryLang(null);
-    if (speechState.listening) {
+    if (speechState.mode === "recording") {
       stopListening();
-    } else {
+    } else if (speechState.mode === "idle") {
       stop();
       startListening();
     }
@@ -735,18 +767,23 @@ export default function HomePage() {
   const todayDate = getTodayKey();
   const todayMealsCount = companionData.meals.filter((m) => m.dateKey === todayDate).length;
 
-  const stateLabel = speechState.listening
-    ? t(uiLang, "listening")
-    : processing
-    ? t(uiLang, "thinking")
-    : speaking
-    ? t(uiLang, "speaking")
-    : t(uiLang, "tapToSpeak");
+  const stateLabel =
+    speechState.mode === "recording"
+      ? t(uiLang, "listening")
+      : speechState.mode === "processing"
+      ? "Transcribing…"
+      : speechState.mode === "review"
+      ? "Review & Send"
+      : processing
+      ? t(uiLang, "thinking")
+      : speaking
+      ? t(uiLang, "speaking")
+      : t(uiLang, "tapToSpeak");
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] w-full max-w-xl mx-auto shadow-sm border-x border-[var(--border)]">
-      {/* Compact Header (White surface + green brand accent) */}
-      <header className="bg-[var(--surface)] text-[var(--text)] border-b border-[var(--border)] px-4 py-3 flex items-center justify-between gap-2">
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] w-full max-w-xl mx-auto sm:shadow-xl sm:border-x sm:border-[var(--border-subtle)]">
+      {/* Compact Frosted Header */}
+      <header className="sticky top-0 z-30 bg-white/85 backdrop-blur-md text-[var(--text)] border-b border-[var(--border-subtle)] px-4 py-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
           <BrandLogo className="w-8 h-8 flex-shrink-0 text-[var(--brand)]" />
           <span className="font-bold text-base text-[var(--text)] truncate">
@@ -1144,27 +1181,55 @@ export default function HomePage() {
                             })}
                           </div>
                         )}
+                        <div className="flex items-center gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              stop();
+                              speakMessage(m.replayText || m.text, m.lang, 0.92, false);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:border-[var(--brand)] transition cursor-pointer"
+                          >
+                            <Volume2 className="w-3.5 h-3.5 text-[var(--brand)]" />
+                            <span>{t(m.lang, "replay")}</span>
+                          </button>
+                          {speaking && (
+                            <button
+                              type="button"
+                              onClick={stop}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--avoid-soft)] border border-[var(--avoid)]/30 text-xs font-semibold text-[var(--avoid)] cursor-pointer"
+                            >
+                              <Square className="w-3 h-3 fill-current" />
+                              <span>Stop</span>
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
                   )
                 )
               )}
 
-              {(speechState.interimTranscript || processing) && (
-                <TranscriptDisplay
-                  interim={speechState.interimTranscript}
-                  processing={processing}
-                />
-              )}
+              <TranscriptDisplay
+                mode={speechState.mode}
+                interim={speechState.interimTranscript}
+                transcript={speechState.transcript}
+                processing={processing}
+                error={speechState.error}
+                provider={speechState.provider}
+                onChangeTranscript={setReviewTranscript}
+                onConfirm={() => confirmTranscript()}
+                onCancel={cancelRecording}
+              />
 
               <div ref={threadEndRef} />
             </div>
 
             {/* Mic + Speak-In Switch + Sticky Text Input */}
-            <div className="px-4 pb-3 pt-2.5 space-y-2.5 bg-[var(--bg)] border-t border-[var(--border)]">
-              {(micDenied || statusNotice) && (
+            <div className="px-4 pb-3 pt-3.5 space-y-3 bg-white/95 backdrop-blur-md rounded-t-3xl border-t border-[var(--border-subtle)] shadow-[0_-6px_24px_rgba(15,23,42,0.04)]">
+              {(micDenied || statusNotice || ttsFallbackNotice) && (
                 <div className="p-2.5 rounded-xl bg-[var(--avoid)]/10 border border-[var(--avoid)]/40 text-xs text-[var(--text)] flex items-center justify-between gap-2">
-                  <span>{micDenied ? t(uiLang, "micDenied") : statusNotice}</span>
+                  <span>{micDenied ? t(uiLang, "micDenied") : statusNotice || ttsFallbackNotice}</span>
                   {lowConfRetryLang && (
                     <button
                       type="button"
@@ -1199,24 +1264,39 @@ export default function HomePage() {
 
                 <div className="flex flex-col items-center">
                   <MicButton
-                    listening={speechState.listening}
+                    mode={speechState.mode}
                     speaking={speaking}
                     onClick={handleMicClick}
-                    disabled={micDenied}
+                    onCancel={cancelRecording}
+                    disabled={micDenied || processing}
                     label={t(uiLang, "tapToSpeak")}
+                    durationSeconds={speechState.durationSeconds}
+                    amplitudeBars={speechState.amplitudeBars}
                   />
                   <span className="mt-1.5 text-xs font-semibold text-[var(--muted)]">
                     {stateLabel}
                   </span>
                 </div>
 
-                <div className="w-20" />
+                <div className="w-20 flex justify-end">
+                  {speaking && (
+                    <button
+                      type="button"
+                      onClick={stop}
+                      aria-label="Stop speaking"
+                      className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[var(--avoid-soft)] border border-[var(--avoid)]/30 text-xs font-bold text-[var(--avoid)] inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <Square className="w-3.5 h-3.5 fill-current" />
+                      <span>Stop</span>
+                    </button>
+                  )}
+                </div>
               </div>
 
               <TextInput
                 lang={uiLang}
                 onSubmit={(txt) => processQuery(txt, false)}
-                disabled={speechState.listening || processing}
+                disabled={speechState.mode === "recording" || speechState.mode === "processing" || processing}
               />
             </div>
           </div>
@@ -1461,7 +1541,7 @@ export default function HomePage() {
       {/* Bottom Tab Bar */}
       <nav
         aria-label="Primary"
-        className={`safe-pb bg-[var(--surface)] border-t border-[var(--border)] grid ${
+        className={`safe-pb sticky bottom-0 z-30 bg-white/90 backdrop-blur-md border-t border-[var(--border-subtle)] grid ${
           isHealthRecordsEnabled() ? "grid-cols-5" : "grid-cols-4"
         }`}
       >

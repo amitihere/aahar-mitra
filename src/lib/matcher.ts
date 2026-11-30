@@ -21,8 +21,8 @@ export interface MatchAnalysis {
  * - Lowercase and strip punctuation
  */
 export function normalizeText(input: string): string {
-  const nfkc = input.normalize("NFKC").toLowerCase();
-  const stripped = nfkc.replace(/([a-z])\p{Mn}+/gu, "$1");
+  const nfd = input.normalize("NFD").toLowerCase();
+  const stripped = nfd.replace(/([a-z])\p{Mn}+/gu, "$1").normalize("NFKC");
   return stripped
     .replace(/[?.,!'"():;।॥\-–—/\\|]+/g, " ")
     .replace(/\s+/g, " ")
@@ -287,7 +287,7 @@ export function analyzeFoodQuery(text: string): MatchAnalysis {
 
   if (uncertainPool.length === 1) {
     const top = uncertainPool[0];
-    if (top.distance === 1 && top.score <= 0.2) {
+    if (top.distance === 1 && top.score <= 0.15) {
       return { foods: [top.food], matchedTerms };
     }
     const sibling = foods.find(

@@ -86,6 +86,33 @@ const SAFETY_KEYWORDS: string[] = [
   "very high bp",
   "bp is very high",
   "palpitations",
+  // Hindi & Hinglish
+  "सीने में दर्द",
+  "सांस लेने में तकलीफ",
+  "चक्कर",
+  "बेहोशी",
+  "शुगर बहुत ज्यादा",
+  "शुगर बहुत कम",
+  "seene mein dard",
+  "saans lene mein takleef",
+  "chakkar aa raha",
+  // Tamil
+  "நெஞ்சு வலி",
+  "மூச்சு திணறல்",
+  "மயக்கம்",
+  // Kannada
+  "ಎದೆ ನೋವು",
+  "ಉಸಿರಾಟದ ತೊಂದರೆ",
+  "ತಲೆ ಸುತ್ತು",
+  // Bengali
+  "বুকে ব্যথা",
+  "শ্বাসকষ্ট",
+  "মাথা ঘোরা",
+  // Marathi
+  "छातीत दुखणे",
+  "श्वास घेण्यास त्रास",
+  "चक्कर येणे",
+  // Telugu
   "గుండె నొప్పి",
   "ఛాతీ నొప్పి",
   "మైకం",

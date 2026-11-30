@@ -26,7 +26,7 @@ describe("matchFood", () => {
   it("never matches short/random tokens or unknown words", () => {
     expect(matchFood("ela").length).toBe(0);
     expect(matchFood("xyzabc").length).toBe(0);
-    expect(matchFood("singara").length).toBe(0);
+    expect(matchFood("quinoa").length).toBe(0);
   });
 });
 

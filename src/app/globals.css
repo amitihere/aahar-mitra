@@ -3,27 +3,27 @@
 @tailwind utilities;
 
 :root {
-  --bg: #F7F8FA;
-  --bg-secondary: #EFF2F5;
+  --bg: #F6F8F6;
+  --bg-secondary: #EDF2EE;
   --surface: #FFFFFF;
-  --surface-2: #F2F4F7;
-  --border: #E2E8F0;
-  --border-subtle: #EDF1F5;
-  --text: #1E293B;
-  --text-secondary: #475569;
-  --muted: #64748B;
-  --text-muted: #94A3B8;
+  --surface-2: #F3F6F4;
+  --border: #E2E8E4;
+  --border-subtle: #ECF1EE;
+  --text: #1A2421;
+  --text-secondary: #475550;
+  --muted: #64746E;
+  --text-muted: #94A39D;
   --brand: #21865B;
   --brand-hover: #145C43;
   --brand-secondary: #2E9B6C;
   --brand-accent: #36A875;
-  --brand-soft: #EBF7F0;
+  --brand-soft: #E9F6EF;
   --safe: #21865B;
   --limit: #D99A32;
   --avoid: #D9534F;
   --info: #4385B8;
-  --radius: 1rem;
-  --shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --radius: 1.25rem;
+  --shadow: 0 4px 20px -2px rgba(20, 92, 67, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 @layer base {
@@ -36,6 +36,7 @@
 
   body {
     background-color: var(--bg);
+    background-image: radial-gradient(ellipse at top center, rgba(33, 134, 91, 0.06), transparent 55%);
     color: var(--text);
   }
 }
@@ -43,8 +44,8 @@
 @layer components {
   .hm-card {
     background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 1.25rem;
     box-shadow: var(--shadow);
   }
 
