@@ -8,10 +8,12 @@ import {
   Volume2,
   Gauge,
   ShieldAlert,
+  FileCheck2,
 } from "lucide-react";
 import type { RulesResult } from "@/lib/rulesEngine";
 import type { LangCode } from "@/i18n";
 import { t } from "@/i18n";
+import { isHealthRecordsEnabled } from "@/features/health-records/featureFlag"; // [health-records]
 
 interface Props {
   result: RulesResult;
@@ -24,6 +26,8 @@ interface Props {
   onSelectAlternative?: (altName: string) => void;
   onAskQuantity?: () => void;
   onAskPairing?: () => void;
+  onOpenDocument?: (docId: string) => void; // [health-records]
+  onOpenRecords?: () => void; // [health-records]
   speaking: boolean;
 }
 
@@ -59,6 +63,8 @@ export default function VerdictCard({
   onSelectAlternative,
   onAskQuantity,
   onAskPairing,
+  onOpenDocument,
+  onOpenRecords,
   speaking,
 }: Props) {
   const cfg = VERDICT_CONFIG[result.verdict];
@@ -101,6 +107,36 @@ export default function VerdictCard({
           <span>
             {t(lang, "portion")}: {result.portion}
           </span>
+        </div>
+      )}
+
+      {/* [health-records] Tappable report citation chip */}
+      {isHealthRecordsEnabled() && result.sourceDocId && (
+        <div>
+          <button
+            type="button"
+            onClick={() => onOpenDocument?.(result.sourceDocId!)}
+            className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-600/40 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:brightness-95 transition"
+          >
+            <FileCheck2 className="w-3.5 h-3.5" />
+            <span>
+              {result.provenance?.measuredAt
+                ? t(lang, "hrBasedOnReportDate", { date: result.provenance.measuredAt })
+                : t(lang, "hrBasedOnReport")}
+            </span>
+          </button>
+        </div>
+      )}
+      {isHealthRecordsEnabled() && !result.sourceDocId && result.noConfirmedReport && !result.safetyEscalation && (
+        <div>
+          <button
+            type="button"
+            onClick={() => onOpenRecords?.()}
+            className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--muted)] hover:border-[var(--brand)]"
+          >
+            <FileCheck2 className="w-3.5 h-3.5" />
+            <span>{t(lang, "hrNoReportChip")}</span>
+          </button>
         </div>
       )}
 

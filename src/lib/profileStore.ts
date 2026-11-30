@@ -21,6 +21,25 @@ export interface UserProfile {
   allergies: string[];
   doctorNotes: string;
   consentGiven: boolean;
+  // [health-records] Optional provenance and document-derived dietary rules
+  labsSource?: {
+    documentId: string;
+    measuredAt?: string;
+    labKeys?: Partial<
+      Record<
+        string,
+        { value: number | string; unit?: string; measuredAt?: string; documentId: string }
+      >
+    >;
+  };
+  documents?: Array<{
+    id: string;
+    title: string;
+    type: string;
+    documentDate?: string;
+    status: "needs_review" | "confirmed";
+  }>;
+  dietaryRestrictions?: string[];
   createdAt: number;
   updatedAt: number;
 }
@@ -28,8 +47,9 @@ export interface UserProfile {
 // ─── Constants ───────────────────────────────────────────────────────────────
 
 const DB_NAME = "aahar_mitra_db";
-const DB_VERSION = 1;
+const DB_VERSION = 2; // [health-records] bumped from 1 to add health_documents store
 const STORE_NAME = "profiles";
+export const HEALTH_DOCS_STORE = "health_documents"; // [health-records]
 const LS_KEY = "aahar_mitra_key";
 
 // ─── DB helpers ──────────────────────────────────────────────────────────────
@@ -40,9 +60,16 @@ async function getDB(): Promise<IDBPDatabase> {
       if (!db.objectStoreNames.contains(STORE_NAME)) {
         db.createObjectStore(STORE_NAME, { keyPath: "id" });
       }
+      // [health-records] Additive store migration in existing IndexedDB
+      if (!db.objectStoreNames.contains(HEALTH_DOCS_STORE)) {
+        const docStore = db.createObjectStore(HEALTH_DOCS_STORE, { keyPath: "id" });
+        docStore.createIndex("profileId", "profileId", { unique: false });
+      }
     },
   });
 }
+
+export const getSharedDB = getDB; // [health-records]
 
 // ─── Crypto helpers ──────────────────────────────────────────────────────────
 
@@ -182,12 +209,60 @@ export async function loadProfile(): Promise<UserProfile | null> {
 }
 
 /**
+ * [health-records] Reuse the existing AES-GCM key for any encrypted record stored in IndexedDB.
+ */
+export async function getOrCreateSharedKey(): Promise<CryptoKey> {
+  const storedB64 = localStorage.getItem(LS_KEY);
+  if (storedB64) {
+    return importKey(storedB64);
+  }
+  const key = await generateKey();
+  const b64 = await exportKey(key);
+  localStorage.setItem(LS_KEY, b64);
+  return key;
+}
+
+export async function encryptJsonWithSharedKey<T>(payload: T): Promise<string> {
+  const key = await getOrCreateSharedKey();
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const plaintext = new TextEncoder().encode(JSON.stringify(payload));
+  const ciphertext = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plaintext);
+  const combined = new Uint8Array(iv.byteLength + ciphertext.byteLength);
+  combined.set(iv, 0);
+  combined.set(new Uint8Array(ciphertext), iv.byteLength);
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < combined.length; i += chunk) {
+    binary += String.fromCharCode(...combined.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+export async function decryptJsonWithSharedKey<T>(encrypted: string): Promise<T | null> {
+  const b64Key = localStorage.getItem(LS_KEY);
+  if (!b64Key) return null;
+  const key = await importKey(b64Key);
+  const bin = atob(encrypted);
+  const combined = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) {
+    combined[i] = bin.charCodeAt(i);
+  }
+  const iv = combined.slice(0, 12);
+  const ciphertext = combined.slice(12);
+  const plaintext = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ciphertext);
+  return JSON.parse(new TextDecoder().decode(plaintext)) as T;
+}
+
+/**
  * Delete all profile records from IndexedDB and remove the key from localStorage.
  */
 export async function deleteProfile(): Promise<void> {
   localStorage.removeItem(LS_KEY);
   const db = await getDB();
   await db.clear(STORE_NAME);
+  if (db.objectStoreNames.contains(HEALTH_DOCS_STORE)) {
+    await db.clear(HEALTH_DOCS_STORE);
+  }
 }
 
 // ─── Demo Profiles ───────────────────────────────────────────────────────────

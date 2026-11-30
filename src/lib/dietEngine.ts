@@ -27,6 +27,11 @@ import type {
   HealthReadingType,
   ActivityType,
 } from "./companionStore";
+import type { DecisionProvenance } from "@/features/health-records/domain/types"; // [health-records]
+import {
+  attachReportGroundingToResponse,
+  handleHealthRecordPipelineIntent,
+} from "@/features/health-records/application/pipelineBridge"; // [health-records]
 
 export interface DietResponse {
   kind:
@@ -59,6 +64,10 @@ export interface DietResponse {
   switchToLang?: LangCode;
   usedUnknownFood?: boolean;
   lastFoodId?: string;
+  sourceDocId?: string; // [health-records]
+  provenance?: DecisionProvenance; // [health-records]
+  noConfirmedReport?: boolean; // [health-records]
+  navigateToRecords?: boolean; // [health-records]
   updatedState: ConversationState;
   healthReading?: {
     type: HealthReadingType;
@@ -247,6 +256,18 @@ export function runDietPipeline(
     };
   }
 
+  // [health-records] Report summary, lab query, upload navigation, last test date
+  const hrResponse = handleHealthRecordPipelineIntent(
+    intent,
+    query,
+    profile,
+    replyLang,
+    convState,
+    makeNextState,
+    now
+  );
+  if (hrResponse) return hrResponse;
+
   // 5. Follow-up refinements & logging on previous meal options
   if (intent.intent === "followup") {
     const action = intent.followupAction;
@@ -378,23 +399,27 @@ export function runDietPipeline(
     );
     const { spoken, romanized } = buildMealPlanSpoken(plan, 0, replyLang);
 
-    return {
-      kind: "meal_plan",
-      intent,
-      replyLang,
-      foodName: t(replyLang, "mealIdeasTitle", { meal: mealLabel(meal, replyLang) }),
-      mealPlan: plan,
-      activeOptionIndex: 0,
-      spokenText: spoken,
-      romanizedText: isTeRom || replyLang === "te" ? romanized : undefined,
-      updatedState: makeNextState({
-        lastMeal: meal,
-        lastOptions: plan.options,
+    return attachReportGroundingToResponse(
+      {
+        kind: "meal_plan",
+        intent,
+        replyLang,
+        foodName: t(replyLang, "mealIdeasTitle", { meal: mealLabel(meal, replyLang) }),
+        mealPlan: plan,
         activeOptionIndex: 0,
-        lastFoods: plan.options[0]?.items.map((i) => i.foodId) ?? [],
-        pendingQuestion: null,
-      }),
-    };
+        spokenText: spoken,
+        romanizedText: isTeRom || replyLang === "te" ? romanized : undefined,
+        updatedState: makeNextState({
+          lastMeal: meal,
+          lastOptions: plan.options,
+          activeOptionIndex: 0,
+          lastFoods: plan.options[0]?.items.map((i) => i.foodId) ?? [],
+          pendingQuestion: null,
+        }),
+      },
+      profile,
+      convState
+    );
   }
 
   // 7. Quantity Intent ("how many chapatis for dinner", "how many?", "entha?")
@@ -970,21 +995,25 @@ export function runDietPipeline(
     portion: finalResult.portion,
   });
 
-  return {
-    kind: "verdict",
-    intent,
-    replyLang,
-    foodName,
-    result: finalResult,
-    spokenText,
-    romanizedText:
-      isTeRom || replyLang === "te"
-        ? `${food.names["te-rom"] || food.names.en}: ${finalResult.verdict}. ${food.portions?.["te-rom"] || finalResult.portion}.`
-        : undefined,
-    lastFoodId: food.id,
-    updatedState: makeNextState({
-      lastFoods: [food.id],
-      lastMeal: intent.mealSlot || convState.lastMeal,
-    }),
-  };
+  return attachReportGroundingToResponse(
+    {
+      kind: "verdict",
+      intent,
+      replyLang,
+      foodName,
+      result: finalResult,
+      spokenText,
+      romanizedText:
+        isTeRom || replyLang === "te"
+          ? `${food.names["te-rom"] || food.names.en}: ${finalResult.verdict}. ${food.portions?.["te-rom"] || finalResult.portion}.`
+          : undefined,
+      lastFoodId: food.id,
+      updatedState: makeNextState({
+        lastFoods: [food.id],
+        lastMeal: intent.mealSlot || convState.lastMeal,
+      }),
+    },
+    profile,
+    convState
+  );
 }

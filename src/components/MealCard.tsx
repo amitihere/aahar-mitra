@@ -9,11 +9,13 @@ import {
   Gauge,
   Check,
   Sparkles,
+  FileCheck2,
 } from "lucide-react";
 import type { MealPlanResult } from "@/lib/mealPlanner";
 import type { MealSlot } from "@/lib/companionStore";
 import type { LangCode } from "@/i18n";
 import { t } from "@/i18n";
+import { isHealthRecordsEnabled } from "@/features/health-records/featureFlag"; // [health-records]
 
 interface Props {
   plan: MealPlanResult;
@@ -22,6 +24,8 @@ interface Props {
   romanizedText?: string;
   showRomanized?: boolean;
   speaking: boolean;
+  sourceDocId?: string; // [health-records]
+  onOpenDocument?: (docId: string) => void; // [health-records]
   onSelectMealSlot: (slot: MealSlot) => void;
   onLogOption: (index: number) => void;
   onRefine: (queryText: string) => void;
@@ -44,6 +48,8 @@ export default function MealCard({
   romanizedText,
   showRomanized,
   speaking,
+  sourceDocId,
+  onOpenDocument,
   onSelectMealSlot,
   onLogOption,
   onRefine,
@@ -148,6 +154,18 @@ export default function MealCard({
 
       {/* Reason */}
       <p className="text-base text-[var(--text)] leading-relaxed">{option.reason}</p>
+      {isHealthRecordsEnabled() && sourceDocId && (
+        <div>
+          <button
+            type="button"
+            onClick={() => onOpenDocument?.(sourceDocId)}
+            className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-600/40 text-xs font-bold text-emerald-800 dark:text-emerald-300"
+          >
+            <FileCheck2 className="w-3.5 h-3.5" />
+            <span>{t(lang, "hrBasedOnReport")}</span>
+          </button>
+        </div>
+      )}
       {showRomanized && (option.romanizedReason || romanizedText) && (
         <p className="text-sm italic text-[var(--muted)]">
           {option.romanizedReason || romanizedText}

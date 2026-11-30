@@ -1,6 +1,7 @@
 import type { LangCode } from "@/i18n";
 import type { MealSlot } from "./companionStore";
 import { detectLanguage, type DetectedScriptLang } from "./languageDetector";
+import { matchHealthRecordIntent } from "@/features/health-records/domain/grounding"; // [health-records]
 
 export type Intent =
   | "greeting"
@@ -22,6 +23,10 @@ export type Intent =
   | "activity_log"
   | "meal_log"
   | "snack_query"
+  | "report_summary"
+  | "report_lab_query"
+  | "report_upload"
+  | "report_last_date"
   | "other";
 
 export type FollowupAction =
@@ -275,6 +280,10 @@ export function classifyIntent(
       detectedScript: det.lang,
     };
   }
+
+  // [health-records] Report summary, lab value, upload, and test date intents
+  const hrMatch = matchHealthRecordIntent(text, detectedLang, det.lang);
+  if (hrMatch) return hrMatch;
 
   // 4. Greeting & Thanks BEFORE food matching
   if (GREETING_PATTERNS.some((p) => p.test(lower))) {
