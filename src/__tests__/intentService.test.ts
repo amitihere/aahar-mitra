@@ -12,20 +12,24 @@ describe("intentService", () => {
   });
 
   it("detects voice language switching commands", () => {
-    const res = classifyIntent("switch to Hindi");
-    expect(res.intent).toBe("language_switch");
-    expect(res.targetLang).toBe("hi");
+    const teRes = classifyIntent("switch to Telugu");
+    expect(teRes.intent).toBe("language_switch");
+    expect(teRes.targetLang).toBe("te");
+
+    const enRes = classifyIntent("switch to English");
+    expect(enRes.intent).toBe("language_switch");
+    expect(enRes.targetLang).toBe("en");
   });
 
   it("classifies comparison queries across languages", () => {
     expect(classifyIntent("Rice or chapati today?").intent).toBe("comparison");
-    expect(classifyIntent("चावल या चपाती – मेरे लिए कौन सा बेहतर है?").intent).toBe("comparison");
     expect(classifyIntent("అన్నం లేదా చపాతీ నాకు ఏది మంచిది?").intent).toBe("comparison");
   });
 
   it("detects utterance language for code-switching", () => {
     expect(detectUtteranceLanguage("Nenu ivvala mamidi pandu thinocha?", "en")).toBe("te");
-    expect(detectUtteranceLanguage("क्या मैं आज आम खा सकता हूँ?", "en")).toBe("hi");
+    expect(detectUtteranceLanguage("నేను ఈవేళ మామిడి పండు తినొచ్చా?", "en")).toBe("te");
+    expect(detectUtteranceLanguage("Can I eat mango today?", "en")).toBe("en");
   });
 
   it("classifies health readings, activity logs, meal logs, and snack queries", () => {

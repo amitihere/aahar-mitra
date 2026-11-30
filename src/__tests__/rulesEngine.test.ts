@@ -55,12 +55,12 @@ describe("rulesEngine", () => {
     expect(almonds.allergyAlert).toBe(true);
   });
 
-  it("returns localized Hindi and Telugu reasons", () => {
-    const hiRes = evaluateFood("mango", ravi, "hi");
-    expect(hiRes.reason).toMatch(/[\u0900-\u097F]/);
-
+  it("returns localized Telugu and English reasons", () => {
     const teRes = evaluateFood("mango", ravi, "te");
     expect(teRes.reason).toMatch(/[\u0C00-\u0C7F]/);
+
+    const enRes = evaluateFood("mango", ravi, "en");
+    expect(enRes.reason).toMatch(/[a-zA-Z]/);
   });
 
   it("gives conservative advice when profile is missing or stale", () => {
