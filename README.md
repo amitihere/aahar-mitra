@@ -1,6 +1,6 @@
 # Aahaar Mitra (ఆహార మిత్ర)
 
-A voice-first, mobile-first PWA diet companion for adults in India (ages 40–75) managing **Type 2 Diabetes**, **Hypertension**, **High Cholesterol**, and **Food Allergies**. Works completely **keyless** out of the box using browser Web Speech + a deterministic local Indian food & meal-planning engine in **English** and **Telugu** (including romanized Telugu / Tanglish).
+A voice-first, mobile-first PWA diet companion for adults in India (ages 40–75) managing **Type 2 Diabetes**, **Hypertension**, **High Cholesterol**, and **Food Allergies**. Works completely **keyless** out of the box using browser Web Speech + a deterministic local Indian food & meal-planning engine in **English** and **Telugu** (including romanized Telugu / Tanglish) [ For Prototype ].
 
 ---
 
